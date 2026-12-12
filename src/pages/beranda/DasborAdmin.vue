@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborAdmin.vue | v1.16 | 14.38.4: Beranda baru: kepala bertema dan pencarian, banner, Menu Utama geser 3 × 4 ikon 3D | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborAdmin.vue | v1.17 | 14.38.7: urutan navigasi bawah kembali (Beranda, Jurnal, Presensi, Menu, Profil); dasbor admin dirampingkan | 12/12/2026 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import {
@@ -59,50 +59,8 @@ const AKSI = [
 
     <!-- Grafik periodik (kartu statistik harian presensi, administrasi, santri, tahfizh, dll. ada di Layar Pantauan) -->
     <GrafikPeriodik />
-    <KartuPenilaianBeranda />
-
-    <section class="space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="judul-bagian">Kendali data pegawai</h2>
-      <IndikatorLangsung :waktu="stat.diperbarui" />
-    </div>
-    <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-      <KartuStatistik judul="Menunggu verifikasi" :nilai="d.menunggu_verifikasi" :ikon="PhHourglass" warna="verifikasi" ke="/verifikasi" keterangan="Ketuk untuk memeriksa" :perubahan="ch.menunggu_verifikasi" />
-      <KartuStatistik judul="Pegawai aktif" :nilai="d.pegawai_aktif" :ikon="PhUsersThree" warna="pegawai" ke="/pegawai" :keterangan="`${d.akun_aktif ?? 0} sudah memiliki akun`" :perubahan="ch.pegawai_aktif" />
-      <KartuStatistik judul="Belum punya akun" :nilai="d.tanpa_akun" :ikon="PhUserCircleDashed" warna="tahfizh" ke="/pegawai" keterangan="Ajak mendaftar mandiri" :perubahan="ch.tanpa_akun" />
-      <KartuStatistik judul="Pegawai laki-laki" :nilai="d.laki_laki" :ikon="PhGenderMale" warna="santri" :perubahan="ch.laki_laki" />
-      <KartuStatistik judul="Pegawai perempuan" :nilai="d.perempuan" :ikon="PhGenderFemale" warna="klinik" :perubahan="ch.perempuan" />
-      <KartuStatistik judul="Aktivitas hari ini" :nilai="d.audit_hari_ini" :ikon="PhPulse" warna="pengajuan" keterangan="Tercatat di audit log" :perubahan="ch.audit_hari_ini" />
-    </div>
-
-    <div class="grid gap-4 lg:grid-cols-2 lg:gap-6">
-      <section class="kartu w-verifikasi p-5">
-        <div class="mb-3 flex items-center justify-between">
-          <h3 class="judul-bagian">Antrian verifikasi</h3>
-          <router-link to="/verifikasi" class="tombol-teks h-9 min-h-0 text-sm">Lihat semua</router-link>
-        </div>
-        <ul v-if="menunggu.length" class="divide-y divide-garis">
-          <li v-for="p in menunggu" :key="p.id">
-            <router-link to="/verifikasi/menunggu" class="flex min-h-[56px] items-center gap-3 py-2">
-              <span class="chip-ikon h-10 w-10"><PhHourglass :size="20" weight="duotone" /></span>
-              <span class="min-w-0 flex-1">
-                <span class="block truncate font-semibold">{{ p.nama_lengkap }}</span>
-                <span class="block truncate text-sm text-teks3">{{ p.nama_unit }} – TMT {{ formatPendek(p.tmt_tugas) }}</span>
-              </span>
-              <PhCaretRight :size="18" class="text-teks3" />
-            </router-link>
-          </li>
-        </ul>
-        <p v-else class="py-6 text-center text-sm text-teks3">Semua pendaftaran sudah diperiksa.</p>
-      </section>
-      <section class="kartu p-5">
-        <h3 class="judul-bagian">Sebaran pegawai per bidang</h3>
-        <p class="mb-4 text-sm text-teks3">Pegawai aktif, termasuk unit di bawah bidang</p>
-        <SebaranBidang :data="d.per_bidang" />
-      </section>
-    </div>
-
-    </section>
+    <!-- 14.38.7: kartu Penilaian, kendali/ringkasan pegawai, sebaran per bidang, status kepegawaian, kesehatan layanan, dan akses
+         cepat dihapus dari beranda (tersedia di menu terkait, Layar Pantauan, dan Setelan → Integrasi). Aksi cepat tetap lewat tombol. -->
 
     <TombolAksi label="Aksi cepat" :ikon="PhLightning" @klik="lembar = true" />
     <LembarBawah v-model="lembar" judul="Aksi cepat"><AksiCepat :daftar="AKSI" @pilih="lembar = false" /></LembarBawah>

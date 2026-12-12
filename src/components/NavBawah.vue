@@ -1,12 +1,12 @@
-<!-- SIMKA PRO | src/components/NavBawah.vue | v1.7 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/NavBawah.vue | v1.8 | 14.38.7: urutan navigasi bawah kembali (Beranda, Jurnal, Presensi, Menu, Profil); dasbor admin dirampingkan | 12/12/2026 -->
 <script setup>
-// Navigasi bawah ala aplikasi Android: 5 menu (Beranda, Semua menu, Presensi, Notifikasi, Profil); lencana belum dibaca pada Notifikasi.
+// Navigasi bawah ala aplikasi Android: 5 menu (Beranda, Jurnal, Presensi, Menu, Profil). Notifikasi ada di lonceng bilah atas.
 // Presensi di tengah tampil sebagai tombol bulat menonjol (seperti tombol QRIS pada aplikasi pembayaran).
 import { useRoute } from 'vue-router'
 import { NAV_BAWAH } from '@/lib/menu'
 import { useNotifikasi } from '@/stores/notifikasi'
 const route = useRoute(); const notif = useNotifikasi()
-const BUKAN_TUGAS = ['/', '/notifikasi', '/presensi', '/profil']
+const BUKAN_TUGAS = ['/', '/jurnal', '/presensi', '/profil', '/notifikasi']
 const aktif = (t) => t.ke === '/' ? route.path === '/'
   : t.kode === 'tugas' ? !BUKAN_TUGAS.some((p) => (p === '/' ? route.path === '/' : route.path.startsWith(p)))
   : route.path.startsWith(t.ke)
