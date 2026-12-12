@@ -1,11 +1,12 @@
-<!-- SIMKA PRO | src/components/cetak/LembarKartu.vue | v2.3 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/components/cetak/LembarKartu.vue | v2.4 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
 <script setup>
 // Lembar cetak kartu pegawai TEGAK (54 × 85,6 mm) di kertas F4 (215 × 330 mm, margin 2 cm).
 // Mode bolak-balik: 9 kartu per halaman (3 kolom × 3 baris); halaman belakang dicerminkan per baris (balik tepi panjang).
 // Mode berdampingan: depan dan belakang satu pegawai bersebelahan, 3 pegawai per halaman (dilipat atau ditempel).
 // v2.1: jenis="santri" mencetak kartu pelajar (foto berdasarkan student_id).
 import { computed, ref, watch, onBeforeUnmount } from 'vue'
-import { PhPrinter, PhX } from '@phosphor-icons/vue'
+import BilahPratinjau from './BilahPratinjau.vue'
+import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
 import { namaBerkas, pasangJudul, lepasJudul, periodeBulan } from '@/lib/namaBerkas'
 import KartuPegawai from '@/components/KartuPegawai.vue'
 import KartuSantri from '@/components/KartuSantri.vue'
@@ -38,26 +39,25 @@ const halaman = computed(() => {
 let dipasang = false
 const namaPdf = computed(() => namaBerkas(props.kartu.length === 1 ? props.kartu[0].nama : `${props.kartu.length} ${santri.value ? 'santri' : 'pegawai'}`, santri.value ? 'Kartu Pelajar' : 'Kartu Pegawai', props.kartu.length === 1 ? '' : periodeBulan()))
 const skala = ref(1)
-const ukur = () => { skala.value = Math.min(1, (window.innerWidth - 32) / 812) }
 const cetak = () => window.print()
+const sumber = ref(null); const tujuan = ref(null)
+const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau, sumber, tujuan)
 const esc = (e) => e.key === 'Escape' && (pratinjau.value = false)
 watch(pratinjau, (v) => {
   document.body.style.overflow = v ? 'hidden' : ''
-  if (v) { ukur(); addEventListener('resize', ukur); addEventListener('keydown', esc); pasangJudul(namaPdf.value); dipasang = true } else { removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
+  if (v) { addEventListener('keydown', esc); pasangJudul(namaPdf.value); dipasang = true } else { removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
 }, { immediate: true })
-onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
+onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
 </script>
 <template>
   <Teleport to="body">
     <div :class="['cetak-saja', pratinjau && 'tampil munculan']" :role="pratinjau ? 'dialog' : undefined" :aria-modal="pratinjau || undefined" :aria-label="pratinjau ? 'Pratinjau ' + nama : undefined">
-      <div v-if="pratinjau" class="bilah-munculan layar-saja">
-        <div class="min-w-0 flex-1"><p class="truncate font-bold">Pratinjau {{ nama }} ({{ kartu.length }})</p>
-          <p class="text-xs opacity-80">F4 215 × 330 mm, margin 2 cm · {{ mode === 'bolak_balik' ? '9 kartu per lembar, cetak bolak-balik' : `3 ${santri ? 'santri' : 'pegawai'} per lembar, depan dan belakang berdampingan` }}</p></div>
-        <button type="button" class="tombol-cetak" @click="cetak"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
-        <button type="button" class="tombol-tutup" aria-label="Tutup pratinjau" @click="pratinjau = false"><PhX :size="22" /></button>
-      </div>
+      <BilahPratinjau v-if="pratinjau" v-model:skala="skala" :judul="`${santri ? 'Kartu Pelajar' : 'Kartu Pegawai'} (${kartu.length})`" :nama-berkas="namaPdf"
+        :siap="!!jumlahHal || halGagal" :wadah="() => (halGagal ? sumber : tujuan)" @cetak="cetak" @tutup="pratinjau = false" />
       <div :class="pratinjau && 'gulir-munculan'">
-        <section v-for="(h, i) in halaman" :key="i" class="lembar-f4 halaman-kartu" :style="pratinjau ? { zoom: skala } : null">
+        <div v-if="pratinjau" ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
+        <div ref="sumber" :class="pratinjau && !halGagal && 'sumber-halaman'" :style="pratinjau && halGagal ? { zoom: skala } : null">
+        <section v-for="(h, i) in halaman" :key="i" class="lembar-f4 halaman-kartu">
           <p class="judul-lembar">{{ santri ? 'Kartu Pelajar' : 'Kartu Pegawai' }} · {{ h.judul }} · potong mengikuti garis tepi kartu</p>
           <div :class="['kisi', h.dua && 'dua']">
             <div v-for="(s, j) in h.sel" :key="j" class="sel">
@@ -65,6 +65,7 @@ onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('
             </div>
           </div>
         </section>
+        </div>
       </div>
     </div>
   </Teleport>

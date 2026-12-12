@@ -1,10 +1,9 @@
-<!-- SIMKA PRO | src/components/cetak/DokumenCetak.vue | v1.10 | 14.38.1: pratinjau tampil per lembar seukuran kertas F4 | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/DokumenCetak.vue | v1.11 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
 <script setup>
 // Kerangka dokumen cetak F4: kop surat, judul, isi (slot), tanda tangan, catatan cetak.
 // Pratinjau tampil sebagai jendela munculan (pop-up) dengan tombol Cetak dan Tutup.
 // Dokumen selalu dipindah ke <body>, sehingga saat dicetak hanya dokumen yang tampil.
 import { computed, ref, watch, onBeforeUnmount, provide } from 'vue'
-import { PhPrinter, PhX } from '@phosphor-icons/vue'
 import { formatPanjang, formatJam, sekarang } from '@/lib/tanggal'
 import { useLembaga } from '@/stores/lembaga'
 import { useSesi } from '@/stores/sesi'
@@ -13,6 +12,7 @@ import { susunAturan } from '@/lib/aturanCetak'
 import KopSurat from './KopSurat.vue'
 import { namaDariJudul, pasangJudul, lepasJudul } from '@/lib/namaBerkas'
 import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
+import BilahPratinjau from './BilahPratinjau.vue'
 
 const lembaga = useLembaga()
 lembaga.muat()
@@ -56,16 +56,15 @@ const dicetak = computed(() => {
   return t.endsWith('.') ? t : t + '.'
 })
 
-// Skala lembar agar muat di layar HP (lebar 215 mm ≈ 812 px; mendatar 330 mm ≈ 1247 px)
+// Skala lembar diatur BilahPratinjau (pas lebar, satu halaman, perbesar/perkecil)
 const skala = ref(1)
-const ukur = () => { skala.value = Math.min(1, (window.innerWidth - 32) / (props.mendatar ? 1247 : 812)) }
 const esc = (e) => e.key === 'Escape' && (pratinjau.value = false)
 watch(pratinjau, (v) => {
   document.body.style.overflow = v ? 'hidden' : ''
-  if (v) { ukur(); addEventListener('resize', ukur); addEventListener('keydown', esc); pasangJudul(nama.value); dipasang = true } else { removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
+  if (v) { addEventListener('keydown', esc); pasangJudul(nama.value); dipasang = true } else { removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
 }, { immediate: true })
 watch(nama, (n) => { if (pratinjau.value) pasangJudul(n) })
-onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('resize', ukur); removeEventListener('keydown', esc); removeEventListener('beforeprint', sebelumCetak); removeEventListener('afterprint', sesudahCetak); if (dipasang) lepasJudul() })
+onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('keydown', esc); removeEventListener('beforeprint', sebelumCetak); removeEventListener('afterprint', sesudahCetak); if (dipasang) lepasJudul() })
 const cetak = () => window.print()
 // Pratinjau berhalaman: dokumen asli disembunyikan, yang tampil lembar-lembar F4 hasil pemenggalan
 const sumber = ref(null); const tujuan = ref(null)
@@ -74,14 +73,8 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
 <template>
   <Teleport to="body">
     <div :class="['cetak-saja', pratinjau && 'tampil munculan']" :role="pratinjau ? 'dialog' : undefined" :aria-modal="pratinjau || undefined" :aria-label="pratinjau ? 'Pratinjau ' + judul : undefined">
-      <div v-if="pratinjau" class="bilah-munculan layar-saja">
-        <div class="min-w-0 flex-1">
-          <p class="truncate font-bold">Pratinjau: {{ judul }}</p>
-          <p class="text-xs opacity-80">Kertas F4 {{ mendatar ? '330 × 215 mm (mendatar)' : '215 × 330 mm' }}, margin 2 cm{{ jumlahHal ? ` · ${jumlahHal} halaman` : '' }}</p>
-        </div>
-        <button type="button" class="tombol-cetak" @click="cetak"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
-        <button type="button" class="tombol-tutup" @click="pratinjau = false" aria-label="Tutup pratinjau"><PhX :size="22" /></button>
-      </div>
+      <BilahPratinjau v-if="pratinjau" v-model:skala="skala" :judul="judul" :nama-berkas="nama" :mendatar="mendatar" :siap="!!jumlahHal || halGagal"
+        :wadah="() => (halGagal ? sumber : tujuan)" @cetak="cetak" @tutup="pratinjau = false" />
       <div :class="pratinjau && 'gulir-munculan'">
         <div v-if="pratinjau" ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
         <div ref="sumber" :class="pratinjau && !halGagal && 'sumber-halaman'" :style="pratinjau && halGagal ? { zoom: skala } : null">
@@ -104,11 +97,7 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
 </template>
 <style>
 @media screen {
-  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .82); }
-  .bilah-munculan { display: flex; align-items: center; gap: 8px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); color: #fff; background: #2B1F22; }
-  .bilah-munculan .tombol-cetak { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #C7332F; color: #fff; font-weight: 700; }
-  .bilah-munculan .tombol-tutup { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #fff; }
-  .bilah-munculan .tombol-tutup:hover { background: rgba(255,255,255,.12); }
+  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .95); }
   .gulir-munculan { flex: 1; overflow: auto; padding: 16px; position: relative; }
   .munculan .lembar-f4 { margin: 0 auto; }
   .lembar-f4.mendatar { width: 330mm; min-height: 215mm; }

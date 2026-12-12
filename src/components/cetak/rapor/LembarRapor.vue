@@ -1,27 +1,26 @@
-<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.4 | 14.38.1: pratinjau tampil per lembar seukuran kertas F4 | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.5 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
 <script setup>
 // Pratinjau dan cetak dokumen BERHALAMAN BANYAK (rapor per santri, sampul, leger). Isi berupa beberapa <HalRapor>;
 // setiap HalRapor dimulai pada halaman baru dan kepalanya (kop + identitas) berulang di setiap halaman lanjutan.
 // Kertas F4 215 × 330 mm (mendatar 330 × 215 mm), margin 2 cm.
 import { ref, watch, onBeforeUnmount } from 'vue'
-import { PhPrinter, PhX } from '@phosphor-icons/vue'
 import { useLembaga } from '@/stores/lembaga'
 import { namaBerkas as susunNama, pasangJudul, lepasJudul } from '@/lib/namaBerkas'
 import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
+import BilahPratinjau from '../BilahPratinjau.vue'
 
 const lembaga = useLembaga(); lembaga.muat()
 const pratinjau = defineModel('pratinjau', { type: Boolean, default: false })
 const props = defineProps({ judul: String, keterangan: String, mendatar: Boolean, namaBerkas: String })
 let dipasang = false
 const nama = () => props.namaBerkas || susunNama(props.judul, props.keterangan)
-const skala = ref(1)
-const ukur = () => { skala.value = Math.min(1, (window.innerWidth - 32) / (props.mendatar ? 1247 : 812)) }
+const skala = ref(1) // diatur BilahPratinjau
 const esc = (e) => e.key === 'Escape' && (pratinjau.value = false)
 watch(pratinjau, (v) => {
   document.body.style.overflow = v ? 'hidden' : ''
-  if (v) { ukur(); addEventListener('resize', ukur); addEventListener('keydown', esc); pasangJudul(nama()); dipasang = true } else { removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
+  if (v) { addEventListener('keydown', esc); pasangJudul(nama()); dipasang = true } else { removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
 }, { immediate: true })
-onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
+onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
 const cetak = () => window.print()
 // Pratinjau berhalaman: lembar asli disembunyikan, yang tampil bingkai F4 hasil pemenggalan (kop + identitas berulang)
 const sumber = ref(null); const tujuan = ref(null)
@@ -30,15 +29,8 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
 <template>
   <Teleport to="body">
     <div v-if="pratinjau" class="cetak-saja tampil munculan" role="dialog" aria-modal="true" :aria-label="'Pratinjau ' + judul">
-      <div class="bilah-munculan layar-saja">
-        <div class="min-w-0 flex-1">
-          <p class="truncate font-bold">Pratinjau: {{ judul }}</p>
-          <p class="text-xs opacity-80">{{ keterangan || '' }}{{ keterangan ? ' · ' : '' }}Kertas F4 {{ mendatar ? '330 × 215 mm (mendatar)' : '215 × 330 mm' }}, margin 2 cm{{ jumlahHal ? ` · ${jumlahHal} halaman` : '' }}</p>
-        </div>
-        <slot name="alat" />
-        <button type="button" class="tombol-cetak" @click="cetak"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
-        <button type="button" class="tombol-tutup" aria-label="Tutup pratinjau" @click="pratinjau = false"><PhX :size="22" /></button>
-      </div>
+      <BilahPratinjau v-model:skala="skala" :judul="judul" :nama-berkas="nama()" :mendatar="mendatar" :siap="!!jumlahHal || halGagal"
+        :wadah="() => (halGagal ? sumber : tujuan)" @cetak="cetak" @tutup="pratinjau = false"><slot name="alat" /></BilahPratinjau>
       <div class="gulir-munculan">
         <div ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
         <div ref="sumber" :class="['tumpuk-rapor', mendatar && 'mendatar', !halGagal && 'sumber-halaman']" :style="halGagal ? { zoom: skala } : null"><slot /></div>
@@ -48,10 +40,7 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
 </template>
 <style>
 @media screen {
-  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .82); }
-  .bilah-munculan { display: flex; align-items: center; gap: 8px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); color: #fff; background: #2B1F22; }
-  .bilah-munculan .tombol-cetak { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #C7332F; color: #fff; font-weight: 700; }
-  .bilah-munculan .tombol-tutup { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #fff; }
+  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .95); }
   .gulir-munculan { flex: 1; overflow: auto; padding: 16px; position: relative; }
   .tumpuk-rapor .hal-rapor { margin: 0 auto 16px; }
   .tumpuk-rapor.mendatar .hal-rapor { width: 330mm; min-height: 215mm; }

@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/tema.js | v1.1 | 14.38.3: warna tema per pengguna (Merah pondok, Hijau pesantren, Biru teduh) | 12/12/2026
+// SIMKA PRO | src/stores/tema.js | v1.2 | 14.38.10: nama tema singkat: Merah, Hijau, Biru | 12/12/2026
 // Mode Terang / Gelap / Ikuti sistem, dan WARNA tema. Keduanya disimpan di peramban dan, bila tersambung server,
 // di employees.tema dan employees.warna_tema agar ikut ke perangkat lain. Pengguna yang belum memilih warna
 // memakai tema bawaan lembaga (Setelan → Identitas, identitas.tema_bawaan; bawaan Merah pondok).
@@ -6,9 +6,9 @@ import { defineStore } from 'pinia'
 import { supabase, MODE_DEMO } from '@/lib/supabase'
 
 export const WARNA_TEMA = [
-  { k: 'merah', n: 'Merah pondok', isi: '#C7332F', gelap: '#211719' },
-  { k: 'hijau', n: 'Hijau pesantren', isi: '#17714A', gelap: '#151E19' },
-  { k: 'biru', n: 'Biru teduh', isi: '#1D5BA6', gelap: '#141B27' },
+  { k: 'merah', n: 'Merah', isi: '#C7332F', gelap: '#211719' },
+  { k: 'hijau', n: 'Hijau', isi: '#17714A', gelap: '#151E19' },
+  { k: 'biru', n: 'Biru', isi: '#1D5BA6', gelap: '#141B27' },
 ]
 const ADA = WARNA_TEMA.map((w) => w.k)
 const mq = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null

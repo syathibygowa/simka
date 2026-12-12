@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/CetakKeuangan.vue | v1.4 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/components/cetak/CetakKeuangan.vue | v1.5 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
 <script setup>
 // Dokumen keuangan santri, kertas F4 tegak, satu dokumen per halaman (dapat banyak sekaligus):
 //   • KUITANSI      : kop, nomor; telah terima dari, untuk santri, tanggal, cara bayar; rincian per tagihan (tagihan,
@@ -10,7 +10,8 @@
 //                     keperluan; catatan; tanda tangan "Mengetahui" Direktur (kiri) dan Bendahara bertanda tangan elektronik (kanan).
 // Pembungkus sama dengan CetakSlip (cetak-saja/tampil) sehingga hanya dokumen yang dipratinjau yang tercetak.
 import { ref, watch, onBeforeUnmount, computed } from 'vue'
-import { PhPrinter, PhX } from '@phosphor-icons/vue'
+import BilahPratinjau from './BilahPratinjau.vue'
+import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
 import { useLembaga } from '@/stores/lembaga'
 import { formatPanjang, formatPendek, formatJam, sekarang } from '@/lib/tanggal'
 import { rupiah, terbilang, CARA_BAYAR, JENJANG } from '@/lib/keuangan'
@@ -34,14 +35,16 @@ const judul = computed(() => NAMA[props.jenis] + (props.dok.length === 1 ? ` ${p
 let dipasang = false
 const namaPdf = computed(() => namaBerkas(props.dok.length === 1 ? props.dok[0].santri?.nama : `${props.dok.length} santri`, NAMA[props.jenis], props.dok.length === 1 ? props.dok[0].nomor : '', periodeBulan(props.dok[0]?.tanggal)))
 const skala = ref(1)
-const ukur = () => { skala.value = Math.min(1, (window.innerWidth - 32) / 812) }
 const esc = (e) => e.key === 'Escape' && (pratinjau.value = false)
 watch(pratinjau, (v) => {
   document.body.style.overflow = v ? 'hidden' : ''
-  if (v) { ukur(); addEventListener('resize', ukur); addEventListener('keydown', esc); pasangJudul(namaPdf.value); dipasang = true } else { removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
+  if (v) { addEventListener('keydown', esc); pasangJudul(namaPdf.value); dipasang = true } else { removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
 }, { immediate: true })
-onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
+onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
 const cetak = () => window.print()
+// 14.38.10: pratinjau berhalaman F4, perbesaran, dan unduh PDF seperti dokumen lain
+const sumber = ref(null); const tujuan = ref(null)
+const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau, sumber, tujuan)
 
 const angka = (n) => Math.round(Number(n) || 0).toLocaleString('id-ID')
 const waktuEl = (w) => (w ? `${formatPendek(w)} ${formatJam(w)} WITA` : '')
@@ -56,13 +59,12 @@ const batal = (d) => d.status === 'batal' || d.status === 'dicabut'
 <template>
   <Teleport to="body">
     <div :class="['cetak-saja', pratinjau && 'tampil munculan']" :role="pratinjau ? 'dialog' : undefined" :aria-modal="pratinjau || undefined" :aria-label="pratinjau ? 'Pratinjau ' + judul : undefined">
-      <div v-if="pratinjau" class="bilah-munculan layar-saja">
-        <div class="min-w-0 flex-1"><p class="truncate font-bold">Pratinjau: {{ judul }}</p><p class="text-xs opacity-80">Kertas F4 215 × 330 mm, margin 2 cm, satu dokumen per halaman</p></div>
-        <button type="button" class="tombol-cetak" @click="cetak"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
-        <button type="button" class="tombol-tutup" @click="pratinjau = false" aria-label="Tutup pratinjau"><PhX :size="22" /></button>
-      </div>
+      <BilahPratinjau v-if="pratinjau" v-model:skala="skala" :judul="judul" :nama-berkas="namaPdf" :siap="!!jumlahHal || halGagal"
+        :wadah="() => (halGagal ? sumber : tujuan)" @cetak="cetak" @tutup="pratinjau = false" />
       <div :class="pratinjau && 'gulir-munculan'">
-        <article v-for="d in dok" :key="d.id" class="dok lembar-f4 dok-keuangan" :style="pratinjau ? { zoom: skala } : null">
+        <div v-if="pratinjau" ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
+        <div ref="sumber" :class="pratinjau && !halGagal && 'sumber-halaman'" :style="pratinjau && halGagal ? { zoom: skala } : null">
+        <article v-for="d in dok" :key="d.id" class="dok lembar-f4 dok-keuangan">
           <div v-if="batal(d)" class="cap-batal" aria-hidden="true">{{ kuitansi ? 'DIBATALKAN' : 'DICABUT' }}</div>
           <KopSurat :kop="lembaga.kop('pondok')" kode="pondok" />
 
@@ -202,6 +204,7 @@ const batal = (d) => d.status === 'batal' || d.status === 'dicabut'
           <p v-if="d.kode_validasi" class="catatan-keu">{{ kuitansi ? 'Kuitansi' : bebas ? 'Surat keterangan' : 'Surat tagihan' }} ini ditandatangani secara elektronik melalui SIMKA PRO. Keaslian dapat diperiksa dengan memindai QR
             atau membuka halaman Cek Keabsahan Dokumen dan memasukkan kode validasi <b>{{ d.kode_validasi }}</b>.</p>
         </article>
+        </div>
       </div>
     </div>
   </Teleport>

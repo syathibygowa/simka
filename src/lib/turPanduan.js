@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/turPanduan.js | v2.0 | 14.38.9: tur lengkap per fungsional (Security, Klinik, Ekskul, Persuratan, Keuangan, Gaji, dll.) dan tur otomatis | 12/12/2026
+// SIMKA PRO | src/lib/turPanduan.js | v2.1 | 14.38.10: nama tema Merah, Hijau, Biru pada tur Profil | 12/12/2026
 // Daftar tur panduan. Setiap langkah: rute (dibuka lebih dulu bila diisi), sasaran (selektor CSS; boleh beberapa,
 // dipakai yang pertama terlihat — mis. navigasi bawah di HP, menu samping di desktop), judul, dan isi.
 // Langkah tanpa sasaran (atau sasaran tidak ditemukan) tampil sebagai kartu di tengah layar.
@@ -262,7 +262,7 @@ export const DAFTAR_TUR = [
     id: 'profil', judul: 'Profil dan tampilan', ket: 'Tema warna, mode gelap, kartu pegawai, data diri', ikon: PhUserCircle, warna: 'profil',
     syarat: () => true,
     langkah: [
-      { rute: '/profil', sasaran: t('tema'), judul: 'Tema tampilan', isi: 'Pilih mode Terang, Gelap, atau ikuti Sistem, serta warna tema: Merah pondok, Hijau pesantren, atau Biru teduh. Pilihan tersimpan di akun dan ikut ke HP lain.' },
+      { rute: '/profil', sasaran: t('tema'), judul: 'Tema tampilan', isi: 'Pilih mode Terang, Gelap, atau ikuti Sistem, serta warna tema: Merah, Hijau, atau Biru. Pilihan tersimpan di akun dan ikut ke HP lain.' },
       { sasaran: 'main .kartu', judul: 'Menu profil', isi: 'Kartu pegawai, rekam kepegawaian, surat teguran, data kepegawaian saya (perubahan diverifikasi superadmin), ganti kata sandi, dan keluar.' },
     ],
   },

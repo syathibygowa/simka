@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/CetakSlip.vue | v1.3 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/components/cetak/CetakSlip.vue | v1.4 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
 <script setup>
 // Slip gaji F4 tegak: kop, judul SLIP GAJI, periode dan nomor; identitas (NIY, nama, jabatan, unit, status, masa kerja,
 // pendidikan, rekening); pendapatan dan potongan dengan subtotal; jumlah diterima beserta terbilang; tanda tangan
@@ -6,7 +6,8 @@
 // Banyak slip dicetak sekaligus: setiap slip satu halaman dengan kop dan kode validasinya sendiri.
 // Kelas pembungkus sama dengan DokumenCetak (cetak-saja/tampil) sehingga hanya slip yang dipratinjau yang tercetak.
 import { ref, watch, onBeforeUnmount, computed } from 'vue'
-import { PhPrinter, PhX } from '@phosphor-icons/vue'
+import BilahPratinjau from './BilahPratinjau.vue'
+import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
 import { useLembaga } from '@/stores/lembaga'
 import { formatPanjang, formatPendek, formatJam, sekarang } from '@/lib/tanggal'
 import { namaPeriode, rupiah, terbilang } from '@/lib/gaji'
@@ -26,14 +27,16 @@ const judul = computed(() => (props.slip.length === 1 ? `Slip Gaji ${props.slip[
 let dipasang = false
 const namaPdf = computed(() => props.slip.length === 1 ? namaBerkas(props.slip[0].data?.nama, 'Slip Gaji', namaPeriode(props.slip[0].periode)) : namaBerkas('Slip Gaji', namaPeriode(props.slip[0]?.periode), `${props.slip.length} pegawai`))
 const skala = ref(1)
-const ukur = () => { skala.value = Math.min(1, (window.innerWidth - 32) / 812) }
 const esc = (e) => e.key === 'Escape' && (pratinjau.value = false)
 watch(pratinjau, (v) => {
   document.body.style.overflow = v ? 'hidden' : ''
-  if (v) { ukur(); addEventListener('resize', ukur); addEventListener('keydown', esc); pasangJudul(namaPdf.value); dipasang = true } else { removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
+  if (v) { addEventListener('keydown', esc); pasangJudul(namaPdf.value); dipasang = true } else { removeEventListener('keydown', esc); if (dipasang) { lepasJudul(); dipasang = false } }
 }, { immediate: true })
-onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
+onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
 const cetak = () => window.print()
+// 14.38.10: pratinjau berhalaman F4, perbesaran, dan unduh PDF seperti dokumen lain
+const sumber = ref(null); const tujuan = ref(null)
+const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau, sumber, tujuan)
 
 const pend = (s) => (s.item || []).filter((i) => i.jenis === 'pendapatan' && Number(i.besaran) !== 0)
 const pot = (s) => (s.item || []).filter((i) => i.jenis === 'potongan' && Number(i.besaran) !== 0)
@@ -51,13 +54,12 @@ const keterangan = (i) => (i.kategori === 'honor' && i.jumlah != null ? `${Numbe
 <template>
   <Teleport to="body">
     <div :class="['cetak-saja', pratinjau && 'tampil munculan']" :role="pratinjau ? 'dialog' : undefined" :aria-modal="pratinjau || undefined" :aria-label="pratinjau ? 'Pratinjau ' + judul : undefined">
-      <div v-if="pratinjau" class="bilah-munculan layar-saja">
-        <div class="min-w-0 flex-1"><p class="truncate font-bold">Pratinjau: {{ judul }}</p><p class="text-xs opacity-80">Kertas F4 215 × 330 mm, margin 2 cm, satu slip per halaman</p></div>
-        <button type="button" class="tombol-cetak" @click="cetak"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
-        <button type="button" class="tombol-tutup" @click="pratinjau = false" aria-label="Tutup pratinjau"><PhX :size="22" /></button>
-      </div>
+      <BilahPratinjau v-if="pratinjau" v-model:skala="skala" :judul="judul" :nama-berkas="namaPdf" :siap="!!jumlahHal || halGagal"
+        :wadah="() => (halGagal ? sumber : tujuan)" @cetak="cetak" @tutup="pratinjau = false" />
       <div :class="pratinjau && 'gulir-munculan'">
-        <article v-for="s in slip" :key="s.id" class="dok lembar-f4 slip-gaji" :style="pratinjau ? { zoom: skala } : null">
+        <div v-if="pratinjau" ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
+        <div ref="sumber" :class="pratinjau && !halGagal && 'sumber-halaman'" :style="pratinjau && halGagal ? { zoom: skala } : null">
+        <article v-for="s in slip" :key="s.id" class="dok lembar-f4 slip-gaji">
           <KopSurat :kop="lembaga.kop('pondok')" kode="pondok" />
           <h1 class="judul-dok">Slip Gaji</h1>
           <p class="subjudul-dok">Periode {{ namaPeriode(s.periode) }}<template v-if="s.nomor_slip"> · Nomor {{ s.nomor_slip }}</template></p>
@@ -123,6 +125,7 @@ const keterangan = (i) => (i.kategori === 'honor' && i.jumlah != null ? `${Numbe
             atau membuka halaman Cek Keabsahan Dokumen dan memasukkan kode validasi <b>{{ s.kode_validasi }}</b>. Dokumen bersifat rahasia.</p>
           <p v-else class="catatan-slip">DRAF – slip belum diterbitkan dan belum ditandatangani.</p>
         </article>
+        </div>
       </div>
     </div>
   </Teleport>
