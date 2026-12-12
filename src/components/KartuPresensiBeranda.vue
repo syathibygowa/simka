@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/KartuPresensiBeranda.vue | v1.0 | 14.38.4: kartu Presensi hari ini di Beranda (ikon 3D, tombol Presensi, penanda sesi) | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/KartuPresensiBeranda.vue | v1.1 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Kartu Presensi hari ini: ringkasan sesi pegawai, tombol Presensi, dan penanda setiap sesi wajib hari ini.
 import { computed, onMounted } from 'vue'
@@ -23,7 +23,7 @@ const chip = computed(() => (dp.sesiHariIni || []).filter((s) => !s.opsional).sl
 })))
 </script>
 <template>
-  <router-link v-if="sesi.tingkat('presensi') >= 1" to="/presensi" class="w-presensi block rounded-[1.375rem] bg-permukaan p-4 shadow-apung ring-1 ring-garis/60">
+  <router-link v-if="sesi.tingkat('presensi') >= 1" to="/presensi" data-tur="kartu-presensi" class="w-presensi block rounded-[1.375rem] bg-permukaan p-4 shadow-apung ring-1 ring-garis/60">
     <span class="flex items-center gap-3">
       <span class="ikon-3d h-[52px] w-[52px] rounded-2xl"><PhFingerprint :size="30" weight="duotone" /></span>
       <span class="min-w-0 flex-1">

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/umum/Tugas.vue | v2.0 | 14.38.5: halaman Semua menu — pencarian, saringan kelompok, ikon 3D, Sering Anda pakai | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/umum/Tugas.vue | v2.1 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Semua menu yang terbuka bagi akun ini (Hak Akses), berkelompok, dengan pencarian dan saringan kelompok.
 // "Sering Anda pakai" berisi tombol tupoksi teratas dari Menu Utama.
@@ -35,7 +35,7 @@ const kelompok = computed(() => {
           class="cari min-w-0 flex-1 border-0 bg-transparent text-[15px] text-teks outline-none placeholder:text-teks3" />
         <button v-if="q" type="button" class="grid h-8 w-8 place-items-center rounded-full hover:bg-permukaan2" aria-label="Hapus pencarian" @click="q = ''"><PhX :size="18" /></button>
       </label>
-      <div class="geser -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="radiogroup" aria-label="Saring kelompok menu">
+      <div class="geser -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" data-tur="saring-menu" role="radiogroup" aria-label="Saring kelompok menu">
         <button v-for="g in saringan" :key="g" type="button" role="radio" :aria-checked="grup === g"
           :class="['h-9 shrink-0 rounded-xl border px-3.5 text-[13px] font-bold transition', grup === g ? 'border-transparent bg-isi text-white' : 'border-garis bg-permukaan text-teks2 hover:text-teks']"
           @click="grup = g">{{ g === 'Semua' ? g : (NAMA_GRUP[g] || g) }}</button>

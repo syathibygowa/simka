@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborFungsional.vue | v1.9 | 14.38.4: Beranda baru: kepala bertema dan pencarian, banner, Menu Utama geser 3 × 4 ikon 3D | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborFungsional.vue | v1.10 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Beranda pegawai fungsional (wali kelas, guru mapel, musyrif, muhaffizh, pembina, medis, security, staf, dll.),
 // yaitu semua pegawai di luar pimpinan tinggi, admin, dan superadmin. Tanpa kartu statistik (hasil evaluasi pondok).
@@ -23,10 +23,10 @@ const br = useBeranda()
     <Sapaan><KartuPresensiBeranda /></Sapaan>
     <BannerBeranda />
     <MenuUtama />
-    <TombolPantauan />
+    <TombolPantauan data-tur="pantauan" />
 
-    <AksiWajib />
-    <TugasHariIni />
+    <AksiWajib data-tur="aksi-wajib" />
+    <TugasHariIni data-tur="tugas-hari-ini" />
 
     <!-- Untuk Anda -->
     <section class="space-y-3" aria-labelledby="judul-untuk-anda">

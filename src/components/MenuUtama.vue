@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/MenuUtama.vue | v1.0 | 14.38.4: Menu Utama beranda — kisi 3 × 4 yang digeser ke samping, ikon 3D | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/MenuUtama.vue | v1.1 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // HP/tablet: halaman berisi 12 tombol (3 baris × 4 kolom), digeser kanan–kiri dengan titik penanda halaman.
 // Desktop (≥ 1024 px): semua tombol dalam satu kisi. Daftar tombol dari lib/menuUtama.js (tupoksi + Hak Akses).
@@ -31,7 +31,7 @@ function keHalaman(i) {
 }
 </script>
 <template>
-  <section v-if="menu.length" class="kartu px-0 pb-3 pt-4 sm:pt-5" aria-labelledby="judul-menu-utama">
+  <section v-if="menu.length" data-tur="menu-utama" class="kartu px-0 pb-3 pt-4 sm:pt-5" aria-labelledby="judul-menu-utama">
     <h2 id="judul-menu-utama" class="judul-bagian mb-1.5 px-4 sm:px-5">Menu Utama</h2>
 
     <ul v-if="lebar" class="grid gap-1 px-3 sm:px-4" style="grid-template-columns: repeat(auto-fill, minmax(108px, 1fr))">

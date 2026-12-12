@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborAdmin.vue | v1.17 | 14.38.7: urutan navigasi bawah kembali (Beranda, Jurnal, Presensi, Menu, Profil); dasbor admin dirampingkan | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborAdmin.vue | v1.18 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import {
@@ -46,10 +46,10 @@ const AKSI = [
 <template>
   <div class="space-y-5 lg:space-y-6">
     <Sapaan :keterangan="d.menunggu_verifikasi ? `Ada ${d.menunggu_verifikasi} pendaftaran pegawai yang menunggu verifikasi Anda.` : 'Tidak ada pendaftaran yang menunggu verifikasi.'" />
-    <TombolPantauan />
+    <TombolPantauan data-tur="pantauan" />
     <BannerBeranda />
     <MenuUtama />
-    <TugasHariIni />
+    <TugasHariIni data-tur="tugas-hari-ini" />
 
     <!-- Untuk Anda: tetap tersusun di atas (akses cepat), tidak masuk slider -->
     <section v-if="br.data?.pribadi" class="space-y-3" aria-labelledby="judul-untuk-anda">

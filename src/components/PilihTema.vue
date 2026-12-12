@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/PilihTema.vue | v1.2 | 14.38.3: pilihan warna tema (Merah pondok, Hijau pesantren, Biru teduh) | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/PilihTema.vue | v1.3 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Pilihan mode (Terang, Gelap, Ikuti sistem) dan warna tema. Warna yang belum dipilih mengikuti tema bawaan lembaga.
 import { PhSun, PhMoon, PhDesktop, PhCheck } from '@phosphor-icons/vue'
@@ -14,7 +14,7 @@ const PILIHAN = [
 ]
 </script>
 <template>
-  <div class="space-y-2">
+  <div class="space-y-2" data-tur="tema">
     <div class="grid grid-cols-3 gap-1 rounded-2xl bg-permukaan2 p-1" role="radiogroup" aria-label="Mode tampilan">
       <button v-for="p in PILIHAN" :key="p.k" type="button" role="radio" :aria-checked="tema.pilihan === p.k"
         :class="['flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-2 text-sm font-semibold transition',

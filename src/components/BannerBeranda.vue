@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/BannerBeranda.vue | v1.0 | 14.38.4: banner pengumuman, agenda, dan libur di Beranda (dapat digeser) | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/BannerBeranda.vue | v1.1 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Banner geser di Beranda dari data ringkasan beranda yang sudah dimuat (tanpa permintaan baru ke server):
 // pengumuman terbaru, dua agenda terdekat, dan libur berikutnya. Berganti sendiri tiap 7 detik kecuali pengguna
@@ -41,7 +41,7 @@ watch(() => slide.value.length, mulai)
 onBeforeUnmount(() => clearInterval(detak))
 </script>
 <template>
-  <section v-if="slide.length" class="relative" aria-roledescription="carousel" aria-label="Pengumuman dan agenda">
+  <section v-if="slide.length" data-tur="banner" class="relative" aria-roledescription="carousel" aria-label="Pengumuman dan agenda">
     <div ref="geser" class="geser flex snap-x snap-mandatory overflow-x-auto rounded-[1.375rem]" @scroll.passive="gulir"
       @pointerdown="disentuh = true" @pointerup="disentuh = false" @pointerleave="disentuh = false">
       <router-link v-for="(s, i) in slide" :key="s.id" :to="s.ke" :class="['banner w-full shrink-0 snap-start p-4 sm:p-5', 'w-' + s.w]"

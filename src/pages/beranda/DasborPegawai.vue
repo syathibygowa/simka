@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborPegawai.vue | v1.22 | 14.38.4: Beranda baru: kepala bertema dan pencarian, banner, Menu Utama geser 3 × 4 ikon 3D | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborPegawai.vue | v1.23 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 import KartuPersuratanBeranda from '@/components/KartuPersuratanBeranda.vue'
 import KartuSantriBeranda from '@/components/KartuSantriBeranda.vue'
@@ -36,12 +36,12 @@ const pimpinan = computed(() => sesi.isAdmin || sesi.tingkat('pantauan') >= 1)
 <template>
   <div class="space-y-5 lg:space-y-6">
     <Sapaan><KartuPresensiBeranda /></Sapaan>
-    <TombolPantauan />
+    <TombolPantauan data-tur="pantauan" />
     <BannerBeranda />
     <MenuUtama />
 
-    <AksiWajib />
-    <TugasHariIni />
+    <AksiWajib data-tur="aksi-wajib" />
+    <TugasHariIni data-tur="tugas-hari-ini" />
     <!-- Untuk Anda: tetap tersusun di atas (akses cepat), tidak masuk slider -->
     <section v-if="br.data?.pribadi" class="space-y-3" aria-labelledby="judul-untuk-anda">
       <h2 id="judul-untuk-anda" class="judul-bagian flex items-center gap-2 px-1"><PhSparkle :size="20" weight="duotone" class="text-utama" /> Untuk Anda</h2>

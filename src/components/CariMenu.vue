@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/CariMenu.vue | v1.1 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/CariMenu.vue | v1.2 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Kotak "Cari menu atau keperluan…": mencari di semua menu yang terbuka bagi akun ini (Hak Akses) dan tombol tupoksi,
 // termasuk kata sehari-hari (izin, cuti, rapor, slip, hafalan, surat, …). Panah atas/bawah memilih, Enter membuka.
@@ -44,7 +44,7 @@ function tombol(e) {
 }
 </script>
 <template>
-  <div class="relative" @focusout="(e) => { if (!e.currentTarget.contains(e.relatedTarget)) buka = false }">
+  <div class="relative" data-tur="cari" @focusout="(e) => { if (!e.currentTarget.contains(e.relatedTarget)) buka = false }">
     <label class="flex h-[50px] items-center gap-2.5 rounded-2xl bg-white px-4 text-[#544245] shadow-apung">
       <PhMagnifyingGlass :size="20" weight="bold" class="shrink-0" />
       <input v-model="q" type="search" :placeholder="placeholder" aria-label="Cari menu atau keperluan" autocomplete="off"

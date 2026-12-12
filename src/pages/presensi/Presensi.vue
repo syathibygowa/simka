@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.8 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.9 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Halaman presensi pegawai (Bagian 9 blueprint): kartu lokasi besar, satu tombol bulat,
 // selfie wajib dari kamera langsung dengan watermark, dan deretan sesi hari ini.
@@ -179,14 +179,14 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
     <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-6">
       <!-- Kolom kiri: jam, lokasi, tombol -->
       <section class="space-y-4">
-        <div class="kepala relative overflow-hidden rounded-[1.5rem] p-5 text-white shadow-apung">
+        <div class="kepala relative overflow-hidden rounded-[1.5rem] p-5 text-white shadow-apung" data-tur="presensi-jam">
           <p class="text-sm font-semibold opacity-90">{{ formatHari(kini) }}</p>
           <p class="mt-1 text-5xl font-extrabold tabular-nums tracking-tight">{{ formatJam(kini) }}<span class="ml-1 text-xl font-bold opacity-80">.{{ String(kini.getSeconds()).padStart(2, '0') }}</span></p>
           <p class="text-sm opacity-90">Waktu server · WITA</p>
           <PhFingerprint :size="120" weight="duotone" class="absolute -right-4 -bottom-6 opacity-15" aria-hidden="true" />
         </div>
 
-        <div :class="['kartu flex items-start gap-3 p-4', 'w-' + kartuLokasi.w]" role="status" aria-live="polite">
+        <div :class="['kartu flex items-start gap-3 p-4', 'w-' + kartuLokasi.w]" role="status" aria-live="polite" data-tur="presensi-lokasi">
           <span class="ikon-3d h-12 w-12 rounded-2xl"><component :is="kartuLokasi.ikon" :size="28" weight="duotone" /></span>
           <div class="min-w-0 flex-1">
             <p class="text-lg font-extrabold leading-tight" style="color: var(--c)">{{ kartuLokasi.judul }}</p>
@@ -203,7 +203,7 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
         </div>
 
         <div class="kartu flex flex-col items-center px-4 py-6 text-center">
-          <button :class="['tombol-bulat grid h-44 w-44 place-items-center rounded-full text-white transition active:scale-95 disabled:opacity-60', !aksiTampil.aktif && 'redup']"
+          <button data-tur="presensi-tombol" :class="['tombol-bulat grid h-44 w-44 place-items-center rounded-full text-white transition active:scale-95 disabled:opacity-60', !aksiTampil.aktif && 'redup']"
             :disabled="tahap !== 'siap'" @click="mulai" :aria-label="`Presensi ${aksiTampil.label}`">
             <span class="flex flex-col items-center gap-1">
               <PhFingerprint :size="64" weight="duotone" />
@@ -217,7 +217,7 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
 
       <!-- Kolom kanan: sesi hari ini dan riwayat -->
       <section class="space-y-4">
-        <div class="kartu p-4 sm:p-5">
+        <div class="kartu p-4 sm:p-5" data-tur="presensi-sesi">
           <div class="mb-2 flex items-center gap-2">
             <h2 class="judul-bagian flex-1">Sesi hari ini</h2>
             <span v-if="dp.jumlahWajib" class="lencana">{{ dp.selesaiWajib }} dari {{ dp.jumlahWajib }} sesi</span>

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/layouts/TataLetakAplikasi.vue | v1.3 | 14.38.6: bilah aplikasi HP berwarna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/layouts/TataLetakAplikasi.vue | v1.4 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Tata letak responsif: desktop = sidebar + bilah atas; mobile = bilah aplikasi ringkas,
 // navigasi bawah, kartu, FAB, dan bottom sheet (ala aplikasi Android).
@@ -8,6 +8,8 @@ import { PhArrowLeft } from '@phosphor-icons/vue'
 import NavSamping from '@/components/NavSamping.vue'
 import NavBawah from '@/components/NavBawah.vue'
 import PanelNotifikasi from '@/components/PanelNotifikasi.vue'
+import TombolTur from '@/components/TombolTur.vue'
+import TurPanduan from '@/components/TurPanduan.vue'
 import MenuAkun from '@/components/MenuAkun.vue'
 import TombolCetak from '@/components/TombolCetak.vue'
 import AvatarPengguna from '@/components/AvatarPengguna.vue'
@@ -33,23 +35,25 @@ const kembali = () => (history.length > 1 ? router.back() : router.push(route.me
       <!-- Bilah atas desktop -->
       <header class="layar-saja sticky top-0 z-20 hidden h-[72px] items-center gap-4 border-b border-garis bg-latar/90 px-8 backdrop-blur lg:flex">
         <div class="min-w-0 flex-1">
-          <h1 class="truncate text-xl font-extrabold">{{ judul }}</h1>
+          <h1 class="truncate text-xl font-extrabold" data-tur="judul">{{ judul }}</h1>
           <p class="text-sm text-teks3">{{ formatHari(jam) }}, {{ formatHijriah(jam) }} – pukul {{ formatJam(jam) }} WITA</p>
         </div>
         <span v-if="MODE_DEMO" class="lencana w-tahfizh">Mode demo</span>
         <TombolCetak v-if="route.meta.cetak" ringkas />
-        <PanelNotifikasi />
-        <MenuAkun />
+        <TombolTur />
+        <PanelNotifikasi data-tur="notifikasi" />
+        <MenuAkun data-tur="profil-atas" />
       </header>
 
       <!-- Bilah aplikasi mobile -->
       <header class="kepala-tema layar-saja sticky top-0 z-20 flex items-center gap-1 px-2 text-white lg:hidden"
         style="padding-top: env(safe-area-inset-top); min-height: 60px">
         <button v-if="route.meta.kembali" class="tombol-ikon" @click="kembali" aria-label="Kembali"><PhArrowLeft :size="24" /></button>
-        <h1 :class="['min-w-0 flex-1 truncate text-lg font-bold', !route.meta.kembali && 'pl-2']">{{ judul }}</h1>
+        <h1 :class="['min-w-0 flex-1 truncate text-lg font-bold', !route.meta.kembali && 'pl-2']" data-tur="judul">{{ judul }}</h1>
         <TombolCetak v-if="route.meta.cetak" ringkas />
-        <PanelNotifikasi />
-        <router-link to="/profil" class="ml-0.5 mr-1 rounded-full" aria-label="Profil"><AvatarPengguna :size="34" /></router-link>
+        <TombolTur />
+        <PanelNotifikasi data-tur="notifikasi" />
+        <router-link to="/profil" class="ml-0.5 mr-1 rounded-full" aria-label="Profil" data-tur="profil-atas"><AvatarPengguna :size="34" /></router-link>
       </header>
 
       <main class="isi-utama mx-auto max-w-[1280px] px-4 pb-[calc(110px+env(safe-area-inset-bottom))] pt-4 sm:px-6 lg:px-8 lg:pb-12 lg:pt-6">
@@ -61,5 +65,6 @@ const kembali = () => (history.length > 1 ? router.back() : router.push(route.me
     <NavBawah />
     <DaftarToast />
     <DialogKonfirmasi />
+    <TurPanduan />
   </div>
 </template>

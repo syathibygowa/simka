@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/Sapaan.vue | v2.0 | 14.38.4: kepala Beranda baru — salam, jam, pencarian menu; kartu presensi menumpang di bawahnya | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/Sapaan.vue | v2.1 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Kepala Beranda: gradasi warna tema dengan pola khatam, salam, nama, jabatan, jam dan tanggal Masehi/Hijriah,
 // kotak "Cari menu atau keperluan…". Isi slot (kartu presensi) tampil menumpang di tepi bawah kepala.
@@ -15,7 +15,7 @@ onBeforeUnmount(() => clearInterval(t))
 const PERAN = { superadmin: 'Superadmin', admin: 'Admin', pegawai: 'Pegawai' }
 </script>
 <template>
-  <section>
+  <section data-tur="sapaan">
     <div :class="['sapaan relative rounded-[1.75rem] px-4 pt-4 text-white sm:px-6 sm:pt-6', slots.default ? 'pb-16 sm:pb-[4.5rem]' : 'pb-5 sm:pb-6']">
       <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.75rem]"><PolaKhatam :opasitas="0.12" :ukuran="58" /></div>
       <div class="relative flex items-start justify-between gap-4">

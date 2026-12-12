@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/NavSamping.vue | v1.10 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/NavSamping.vue | v1.11 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
 <script setup>
 // Sidebar desktop: menu berkelompok, setiap menu dengan ikon dan warna sendiri.
 // Setiap kelompok dapat dibuka-tutup dengan mengeklik judulnya (pilihan tersimpan di perangkat); bawaan pertama kali:
@@ -32,7 +32,7 @@ const tertutup = (k) => !k.adaAktif && (ui.grupTutup === null ? k.g !== 'Utama' 
 const tampilItem = (k) => !lebar.value || !tertutup(k)
 </script>
 <template>
-  <aside :class="['layar-saja fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-garis bg-permukaan transition-[width,box-shadow] duration-200 lg:flex', lebar ? 'w-[272px]' : 'w-[76px]', ui.sidebarCiut && melayang && 'shadow-apung']"
+  <aside data-tur="sidebar" :class="['layar-saja fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-garis bg-permukaan transition-[width,box-shadow] duration-200 lg:flex', lebar ? 'w-[272px]' : 'w-[76px]', ui.sidebarCiut && melayang && 'shadow-apung']"
     @mouseenter="masuk" @mouseleave="keluar" @focusin="masuk" @focusout="keluar">
     <div class="relative overflow-hidden px-4 pb-4 pt-5 text-utama">
       <PolaKhatam :opasitas="0.08" :ukuran="44" />
