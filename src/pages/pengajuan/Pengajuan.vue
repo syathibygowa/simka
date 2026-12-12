@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengajuan/Pengajuan.vue | v1.7 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengajuan/Pengajuan.vue | v1.8 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 // Pengajuan izin, sakit, dinas luar, dan cuti. Tab: Pengajuan saya (semua pegawai), Persetujuan (pejabat
 // penyetuju dan Plt), Semua (admin ber-izin lihat_pengajuan/superadmin: rekap, Excel, cetak F4), Ketentuan (dibaca semua).
@@ -85,7 +85,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => s.sumber_jabatan
   <div class="w-pengajuan mx-auto max-w-4xl">
     <div class="layar-saja">
       <nav class="bilah-tab -mx-4 mb-4 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Bagian pengajuan">
-        <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="tab === t.k" @click="tab = t.k"
+        <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="tab === t.k" @click="tab = t.k"
           :class="['tab-garis', 'w-' + t.w, tab === t.k && 'aktif']">
           <component :is="t.ikon" :size="20" weight="duotone" /><span>{{ t.n }}</span>
           <span v-if="t.k === 'persetujuan' && pg.menungguSaya" class="lencana-tab">{{ pg.menungguSaya }}</span>

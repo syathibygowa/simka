@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/verval/VervalPresensi.vue | v1.3 | Perbaikan 13.5.0: tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/verval/VervalPresensi.vue | v1.4 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 // Verval Presensi (admin ber-izin verval_presensi dan superadmin):
 //   Antrian verval (luar area, pulang luar area, izin sesi) → keputusan final beralasan
@@ -86,7 +86,7 @@ function tinjauC(c, status) {
 <template>
   <div class="w-verval">
     <nav class="bilah-tab -mx-4 mb-4 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Bagian verval presensi">
-      <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/verval-presensi/${t.k}`)"
+      <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/verval-presensi/${t.k}`)"
         :class="['tab-garis', 'w-' + t.w, aktif.k === t.k && 'aktif']">
         <component :is="t.ikon" :size="20" weight="duotone" /><span>{{ t.n }}</span>
         <span v-if="vv.jumlah[t.k === 'kecurigaan' ? 'curiga' : t.k]" class="lencana-tab">{{ vv.jumlah[t.k === 'kecurigaan' ? 'curiga' : t.k] }}</span>

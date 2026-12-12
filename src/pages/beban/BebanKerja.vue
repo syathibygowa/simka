@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beban/BebanKerja.vue | v1.7 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/beban/BebanKerja.vue | v1.8 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 // Ekuivalensi jam beban kerja per pekan.
 //   Beban saya   : rincian jam pegawai yang masuk, total, jam wajib, kelebihan/kekurangan.
@@ -122,7 +122,7 @@ const KELOMPOK = { struktural: 'Jabatan struktural', fungsional: 'Jabatan fungsi
   <div class="w-gaji mx-auto max-w-6xl">
     <div class="layar-saja">
       <nav class="bilah-tab -mx-4 mb-4 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Bagian beban kerja">
-        <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/beban-kerja/${t.k}`)"
+        <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/beban-kerja/${t.k}`)"
           :class="['tab-garis', 'w-' + t.w, aktif.k === t.k && 'aktif']">
           <component :is="t.i" :size="20" weight="duotone" /><span>{{ t.n }}</span></button>
       </nav>

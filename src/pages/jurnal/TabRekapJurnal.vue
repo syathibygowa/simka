@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/jurnal/TabRekapJurnal.vue | v1.7 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/jurnal/TabRekapJurnal.vue | v1.8 | 14.38.9: tabel ceklist tanpa kolom dan baris persentase | 12/12/2026 -->
 <script setup>
 import { namaBerkas, periodeRentang } from '@/lib/namaBerkas'
 // Rekap jurnal per periode: persentase pengisian (hari terisi ÷ hari wajib), butir ceklist, dan kegiatan per status.
@@ -73,7 +73,7 @@ async function tabelCeklist(r) {
     pratinjauM.value = true
   } catch (e) { ui.toast(e.message, 'galat') }
 }
-const lebarTgl = computed(() => (matriks.value ? `${(58 / Math.max(1, matriks.value.hari.length)).toFixed(2)}%` : '2%'))
+const lebarTgl = computed(() => (matriks.value ? `${(63 / Math.max(1, matriks.value.hari.length)).toFixed(2)}%` : '2%'))
 const jam = (v) => String(v || '').slice(0, 5).replace(':', '.')
 const STATUS = { menunggu: 'menunggu verval', disetujui: 'disetujui', dikembalikan: 'dikembalikan' }
 const direktur = computed(() => lembaga.signatories.find((s) => s.sumber_jabatan === 'DIREKTUR' || /^direktur/i.test(s.jabatan_tertulis)) || lembaga.signatories[0] || {})
@@ -180,21 +180,18 @@ const namaUnit = computed(() => (unit.value ? org.cariUnit(unit.value)?.nama : '
         </tbody>
       </table>
       <table class="tabel kecil matriks-cetak">
-        <colgroup><col style="width:3%"><col style="width:28%"><col v-for="h in matriks.hari" :key="h.tanggal" :style="{ width: lebarTgl }"><col style="width:5%"><col style="width:6%"></colgroup>
-        <thead><tr><th>No.</th><th>Kegiatan/butir ceklist</th><th v-for="h in matriks.hari" :key="h.tanggal" :style="!h.wajib ? 'background:#e6e6e6' : ''">{{ Number(h.tanggal.slice(8)) }}</th><th>Jml.</th><th>%</th></tr></thead>
+        <colgroup><col style="width:3%"><col style="width:28%"><col v-for="h in matriks.hari" :key="h.tanggal" :style="{ width: lebarTgl }"><col style="width:6%"></colgroup>
+        <thead><tr><th>No.</th><th>Kegiatan/butir ceklist</th><th v-for="h in matriks.hari" :key="h.tanggal" :style="!h.wajib ? 'background:#e6e6e6' : ''">{{ Number(h.tanggal.slice(8)) }}</th><th>Jml.</th></tr></thead>
         <tbody>
           <template v-for="(b, i) in matriks.butir" :key="b.item_id">
-            <tr v-if="i === 0 || matriks.butir[i - 1].kelompok !== b.kelompok"><td :colspan="matriks.hari.length + 4" style="font-style: italic">{{ b.kelompok }}</td></tr>
+            <tr v-if="i === 0 || matriks.butir[i - 1].kelompok !== b.kelompok"><td :colspan="matriks.hari.length + 3" style="font-style: italic">{{ b.kelompok }}</td></tr>
             <tr><td class="tengah">{{ i + 1 }}</td><td>{{ b.uraian }}</td>
-              <td v-for="(v, j) in b.hari" :key="j" class="tengah" :style="!matriks.hari[j].wajib ? 'background:#f0f0f0' : ''">{{ v ? '✓' : '' }}</td><td class="tengah">{{ b.n }}</td><td class="tengah">{{ persen(b.persen) }}</td></tr>
+              <td v-for="(v, j) in b.hari" :key="j" class="tengah" :style="!matriks.hari[j].wajib ? 'background:#f0f0f0' : ''">{{ v ? '✓' : '' }}</td><td class="tengah">{{ b.n }}</td></tr>
           </template>
-          <tr v-if="matriks.butir.length"><td colspan="2" style="font-weight: 700">Persentase terceklist per hari</td>
-            <td v-for="(v, j) in matriks.perHari" :key="j" class="tengah" style="font-size: 6.5pt" :style="!matriks.hari[j].wajib ? 'background:#f0f0f0' : ''">{{ matriks.hari[j].wajib ? Math.round(v ?? 0) : '' }}</td>
-            <td /><td class="tengah" style="font-weight: 700">{{ persen(matriks.total) }}</td></tr>
-          <tr v-if="!matriks.butir.length"><td :colspan="matriks.hari.length + 4" class="tengah">Belum ada butir ceklist template untuk pegawai ini.</td></tr>
+          <tr v-if="!matriks.butir.length"><td :colspan="matriks.hari.length + 3" class="tengah">Belum ada butir ceklist template untuk pegawai ini.</td></tr>
         </tbody>
       </table>
-      <p style="margin-top: 4pt; font-size: 8.5pt">✓ = butir dikerjakan (dicentang) pada tanggal itu. Kolom berarsir = bukan hari wajib (libur atau izin/sakit/cuti yang disetujui). Kolom % = hari wajib terceklist ÷ {{ matriks.wajib }} hari wajib; baris akhir = persentase butir terceklist setiap hari (%); pojok kanan bawah = persentase keseluruhan.</p>
+      <p style="margin-top: 4pt; font-size: 8.5pt">✓ = butir dikerjakan (dicentang) pada tanggal itu. Kolom berarsir = bukan hari wajib (libur atau izin/sakit/cuti yang disetujui). Jml. = banyaknya hari butir itu dicentang.</p>
       <template #ttd>
         <TandaTangan :kiri="{ pengantar: 'Mengetahui,', jabatan: 'Atasan Langsung', nama: '.....................................' }" :kanan="{ jabatan: 'Pegawai', nama: matriks.r.nama, niy: matriks.r.niy }" />
       </template>

@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/slidePantauan.js | v1.7 | 14.22.0: kehadiran guru, wali kelas, muhaffizh, musyrif per jenis tugas sesi; daftar hadir dan tidak hadir | 25/10/2026
+// SIMKA PRO | src/lib/slidePantauan.js | v1.8 | 14.38.9: slide Komposisi Pegawai (pegawai aktif per bidang dan status kepegawaian) | 12/12/2026
 // Penyusun slide Layar Pantauan dari muatan pantauan_langsung(): setiap slide berisi kartu statistik (dengan daftar
 // nama untuk detail admin/superadmin) dan grafik (batang/lingkaran). Saringan: jenis kelamin, jenjang, bidang.
 // Urutan slide: lihat URUT di akhir susunSlide (Pondok di depan).
@@ -24,7 +24,7 @@ import {
   PhBriefcase, PhHouse, PhTimer, PhEnvelopeSimpleOpen, PhCalendarStar, PhMegaphone, PhExam, PhNotebook,
   PhSun, PhUsersFour, PhCheckCircle, PhXCircle, PhPlayCircle, PhListChecks, PhPercent, PhUserList, PhBookBookmark, PhCalendarX, PhFlag, PhDoorOpen, PhQuestion,
   PhChalkboard, PhPresentationChart, PhNotePencil, PhChartLine, PhFileText, PhSealCheck, PhFiles, PhSignature, PhFolderOpen, PhEnvelopeSimple, PhTray,
-  PhTarget, PhArrowsLeftRight, PhPaperPlaneTilt, PhCashRegister, PhCoins, PhReceipt, PhInvoice, PhIdentificationCard, PhClockCounterClockwise, PhUserGear, PhCake,
+  PhTarget, PhArrowsLeftRight, PhPaperPlaneTilt, PhCashRegister, PhCoins, PhReceipt, PhInvoice, PhIdentificationCard, PhClockCounterClockwise, PhUserGear, PhCake, PhTreeStructure,
 } from '@phosphor-icons/vue'
 import { formatJam, formatWaktu } from './tanggal'
 import { JENIS_TITIPAN, PENGAMBIL } from './security'
@@ -228,6 +228,33 @@ export function susunSlide(d, f, x = {}) {
           { n: 'Dinas luar', nilai: n((p) => p.status === 'dinas_luar').length, warna: W.biru }, { n: 'Izin/sakit/cuti', nilai: n(isc).length, warna: W.ungu },
           { n: 'Belum/tanpa keterangan', nilai: n(belum).length + n((p) => ['akan_datang', 'tanpa_keterangan'].includes(p.status)).length, warna: W.abu }] },
         { tipe: 'batang', judul: 'Kehadiran per bidang', sumbuY: 'Jumlah pegawai', label: perBidang.map((b) => b.n), seri: [{ n: 'Hadir', warna: W.hijau, nilai: perBidang.map((b) => b.h) }, { n: 'Belum/tidak hadir', warna: W.abu, nilai: perBidang.map((b) => b.t) }] },
+      ] })
+  }
+
+  // 2b. Komposisi pegawai (14.38.9): jumlah pegawai aktif per bidang dan status kepegawaian (tetap, kontrak, honorer)
+  {
+    const SK = [['tetap', 'Tetap', W.hijau, 'presensi'], ['kontrak', 'Kontrak', W.biru, 'pegawai'], ['honorer', 'Honorer', W.jingga, 'laporan']]
+    const per = (k) => pegawai.filter((p) => (k ? p.sk === k : !SK.some((x) => x[0] === p.sk)))
+    const lain = per(null)
+    const perBidangSk = d.bidang.filter((b) => !f.bidang || b.id === f.bidang).map((b) => ({ n: b.nama.replace(/^Bidang /, ''), x: pegawai.filter((p) => p.bidang_id === b.id) })).filter((b) => b.x.length)
+    const tanpaBidang = pegawai.filter((p) => !p.bidang_id)
+    if (tanpaBidang.length) perBidangSk.push({ n: 'Tanpa bidang', x: tanpaBidang })
+    const KOL = [['nama', 'Nama pegawai', 30], ['bidang', 'Bidang', 22], ['jabatan', 'Jabatan', 26], ['ket', 'Status kepegawaian', 22]]
+    const namaSk = (p) => (SK.find((x) => x[0] === p.sk) || [null, 'Belum diisi'])[1]
+    const daftarSk = (judul, xs) => ({ judul, kolom: KOL, baris: xs.map((p) => ({ nama: p.nama, bidang: p.bidang || '–', jabatan: p.jabatan || '–', ket: namaSk(p) })) })
+    slide.push({ k: 'komposisi', judul: 'Komposisi Pegawai', ikon: PhUsersFour, w: 'pegawai', sub: 'Pegawai aktif per bidang dan status kepegawaian',
+      kartu: [
+        kartu('Pegawai aktif', pegawai.length, PhUsersFour, 'pegawai', ketLP(pegawai), daftarSk('Pegawai aktif', pegawai)),
+        ...SK.map(([k, n, , w]) => kartu(`Pegawai ${n.toLowerCase()}`, per(k).length, PhIdentificationCard, w, `${pr(per(k).length, pegawai.length)} dari pegawai aktif · ${ketLP(per(k))}`, daftarSk(`Pegawai ${n.toLowerCase()}`, per(k)))),
+        ...(lain.length ? [kartu('Status belum diisi', lain.length, PhQuestion, 'hakakses', 'Lengkapi di Data Pegawai', daftarSk('Status kepegawaian belum diisi', lain))] : []),
+        kartu('Jumlah bidang', perBidangSk.length, PhTreeStructure, 'santri', `Rata-rata ${perBidangSk.length ? Math.round(pegawai.length / perBidangSk.length) : 0} pegawai per bidang`,
+          { judul: 'Pegawai aktif per bidang', kolom: [['nama', 'Bidang', 34], ['jml', 'Jumlah', 12], ['tetap', 'Tetap', 12], ['kontrak', 'Kontrak', 12], ['honorer', 'Honorer', 12], ['ket', 'Belum diisi', 12]],
+            baris: perBidangSk.map((b) => ({ nama: b.n, jml: b.x.length, tetap: b.x.filter((p) => p.sk === 'tetap').length, kontrak: b.x.filter((p) => p.sk === 'kontrak').length, honorer: b.x.filter((p) => p.sk === 'honorer').length, ket: b.x.filter((p) => !SK.some((y) => y[0] === p.sk)).length })) }),
+      ],
+      grafik: [
+        { tipe: 'batang', judul: 'Pegawai aktif per bidang', sumbuY: 'Jumlah pegawai', label: perBidangSk.map((b) => b.n),
+          seri: SK.map(([k, n, warna]) => ({ n, warna, nilai: perBidangSk.map((b) => b.x.filter((p) => p.sk === k).length) })) },
+        { tipe: 'lingkaran', judul: 'Status kepegawaian', satuan: 'pegawai', data: [...SK.map(([k, n, warna]) => ({ n, nilai: per(k).length, warna })), ...(lain.length ? [{ n: 'Belum diisi', nilai: lain.length, warna: W.abu }] : [])] },
       ] })
   }
 
@@ -705,7 +732,7 @@ export function susunSlide(d, f, x = {}) {
   if (!d.lalu && x.kinerja) slide.push(slideKinerja(x.kinerja))
 
   // Urutan slide: Pondok di depan, unit kerja menyusul sesuai alur
-  const URUT = ['pondok', 'santri', 'santrisesi', 'pegawai', 'presensisesi', 'kinerja', 'smp', 'sma', 'walikelas', 'gurumapel', 'tahfizh', 'hafalan', 'tahfizhringkas', 'musyrif', 'kegiatan', 'klinik', 'security', 'ekskul', 'perizinan', 'lapor', 'dokumen', 'surat', 'keuangan', 'adminpeg', 'administrasi']
+  const URUT = ['pondok', 'santri', 'santrisesi', 'pegawai', 'komposisi', 'presensisesi', 'kinerja', 'smp', 'sma', 'walikelas', 'gurumapel', 'tahfizh', 'hafalan', 'tahfizhringkas', 'musyrif', 'kegiatan', 'klinik', 'security', 'ekskul', 'perizinan', 'lapor', 'dokumen', 'surat', 'keuangan', 'adminpeg', 'administrasi']
   slide.sort((a, b) => URUT.indexOf(a.k) - URUT.indexOf(b.k))
 
   // Hari sebelumnya: ungkapan "hari ini" menjadi "hari itu"

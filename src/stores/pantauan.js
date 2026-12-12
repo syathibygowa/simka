@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/pantauan.js | v1.5 | 14.22.0: data contoh sesi pegawai per jenis tugas (sekolah, halaqah, asrama) | 25/10/2026
+// SIMKA PRO | src/stores/pantauan.js | v1.6 | 14.38.9: data contoh status kepegawaian (sk) untuk slide Komposisi Pegawai | 12/12/2026
 // v1.3: muatan memuat pegawai_sesi (kehadiran pegawai per sesi kerja) dan grup (rekap kelompok aktif L/P dan pengasuh).
 // v1.2: muat(tanggal) — hari sebelumnya = keadaan pada akhir hari itu (23.59 WITA); Realtime/berkala hanya untuk hari ini.
 // Pantauan Langsung (Blueprint Bagian 28): satu muatan kondisi hari ini (santri, pegawai, sesi kegiatan, Security),
@@ -27,7 +27,7 @@ async function demo(tanggal) {
     'Khadijah, S.Kep.', 'Umar Faruq, S.Pd.', 'Aminah, S.E.', 'Ilham Syah, S.Kom.', 'Rahmawati, S.Pd.']
   const ST = ['hadir', 'hadir', 'terlambat', 'hadir', 'dinas_luar', 'izin', 'hadir', 'hadir', 'libur', 'sakit', 'belum', 'hadir', 'cuti', 'belum']
   const lalu = !!tanggal && tanggal < new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10)
-  const pegawai = NAMA.map((n, i) => ({ id: 'p' + i, nama: n, jk: /Nurhayati|Fatimah|Khadijah|Aminah|Rahmawati/.test(n) ? 'P' : 'L', bidang_id: BID[i % 4].id, bidang: BID[i % 4].nama, unit: BID[i % 4].nama,
+  const pegawai = NAMA.map((n, i) => ({ id: 'p' + i, nama: n, jk: /Nurhayati|Fatimah|Khadijah|Aminah|Rahmawati/.test(n) ? 'P' : 'L', sk: ['tetap', 'tetap', 'kontrak', 'tetap', 'honorer'][i % 5], bidang_id: BID[i % 4].id, bidang: BID[i % 4].nama, unit: BID[i % 4].nama,
     bidang_kode: BID[i % 4].kode, unit_kode: i === 7 || i === 8 ? 'SECURITY' : i === 9 ? 'KLINIK' : null, musyrif: i % 2 === 1, muhaffizh: i % 4 === 1,
     jabatan: i === 1 ? 'Kepala Bidang' : i === 7 || i === 8 ? 'Petugas keamanan (security)' : i % 2 ? 'Musyrif' : 'Guru mapel', status: ST[i],
     ket: ST[i] === 'terlambat' ? 'Terlambat 12 menit' : ST[i] === 'hadir' ? 'Datang 06.5' + i : ST[i] === 'cuti' ? 'Cuti tahunan' : ST[i] === 'izin' ? 'Izin' : ST[i] === 'sakit' ? 'Sakit' : null,

@@ -1,13 +1,16 @@
-<!-- SIMKA PRO | src/components/TurPanduan.vue | v1.0 | 14.38.8: lapisan tur panduan — sorotan bagian layar dan kartu penjelasan | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/TurPanduan.vue | v1.1 | 14.38.9: tur otomatis saat aplikasi dibuka, tombol Jangan tampilkan lagi, gulir tab ke sasaran | 12/12/2026 -->
 <script setup>
 // Menjalankan tur dari stores/tur.js: membuka rute langkah (bila ada), menunggu sasaran tampil, menggulirnya ke tengah,
 // menyorotnya, dan menampilkan kartu penjelasan dengan Sebelumnya / Berikutnya / Lewati. Esc menutup, panah kiri/kanan berpindah.
+// 14.38.9: sekali per pembukaan aplikasi (sessionStorage), di Beranda, tur utama yang belum selesai dimulai otomatis
+// selama tur panduan aktif. Tab yang disorot digulir mendatar ke tengah bilah tab.
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { PhX, PhArrowLeft, PhArrowRight, PhCheck } from '@phosphor-icons/vue'
 import { useTur } from '@/stores/tur'
+import { useSesi } from '@/stores/sesi'
 
-const tur = useTur(); const router = useRouter(); const route = useRoute()
+const tur = useTur(); const sesi = useSesi(); const router = useRouter(); const route = useRoute()
 const kotak = ref(null) // { x, y, w, h } sasaran yang disorot, null = kartu di tengah
 const kartu = ref(null); const posisi = ref({})
 const memuat = ref(false)
@@ -51,6 +54,7 @@ async function tampilkan() {
   let el = null
   for (let i = 0; i < 30 && ke === urutan; i++) { el = cariSasaran(l.sasaran); if (el || !l.sasaran) break; await tunggu(120) }
   if (ke !== urutan) return
+  if (el && el.closest('.bilah-tab')) { el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); await tunggu(320) }
   if (el) {
     const r = el.getBoundingClientRect(); const posTetap = ['fixed', 'sticky'].includes(getComputedStyle(el).position) || el.closest('header, nav, aside')
     if (!posTetap && (r.top < 70 || r.bottom > window.innerHeight - 90)) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await tunggu(380) }
@@ -60,6 +64,13 @@ async function tampilkan() {
   kartu.value?.querySelector('[data-fokus]')?.focus({ preventScroll: true })
 }
 watch(() => [tur.berjalan, tur.langkah], () => { if (tur.berjalan) tampilkan(); else { kotak.value = null; urutan++ } })
+// ---------- Tur otomatis: sekali setiap aplikasi dibuka ----------
+const kunciOto = () => `simka.tur.oto.${sesi.pengguna?.id || ''}`
+watch(() => [tur.dimuat, sesi.siap, sesi.pengguna?.id, route.path, sesi.wajibGantiSandi], () => {
+  if (!tur.dimuat || !sesi.pengguna?.id || route.path !== '/' || sesi.wajibGantiSandi || !tur.aktif || tur.berjalan) return
+  try { if (sessionStorage.getItem(kunciOto())) return; sessionStorage.setItem(kunciOto(), '1') } catch { return }
+  setTimeout(() => { if (route.path === '/' && !document.querySelector('[role="dialog"][aria-modal="true"]')) tur.mulaiOtomatis() }, 1500)
+}, { immediate: true })
 function segarkan() { if (!tur.berjalan || memuat.value) return; ukur(cariSasaran(langkah.value?.sasaran)); aturKartu() }
 function tombol(e) {
   if (!tur.berjalan) return
@@ -101,6 +112,9 @@ onBeforeUnmount(() => { window.removeEventListener('resize', segarkan); window.r
             <template v-else><PhCheck :size="18" /> Selesai</template>
           </button>
         </div>
+        <button v-if="tur.aktif" type="button" class="mt-2 w-full rounded-lg py-1.5 text-center text-xs font-semibold text-teks3 hover:bg-permukaan2" @click="tur.nonaktifkan()">
+          Jangan tampilkan tur otomatis lagi
+        </button>
       </div>
     </div>
   </Teleport>

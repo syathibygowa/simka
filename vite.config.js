@@ -1,4 +1,4 @@
-// SIMKA PRO | vite.config.js | v1.4 | Perbaikan: warna latar layar pembuka PWA merah | 14/10/2026
+// SIMKA PRO | vite.config.js | v1.5 | 14.38.9: warna manifest netral agar bilah tombol sistem HP tidak merah | 12/12/2026
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -26,8 +26,11 @@ export default defineConfig(({ mode }) => {
               short_name: 'SIMKA PRO',
               description: 'Sistem Manajemen Kepegawaian Terintegrasi Pondok Pesantren Imam Asy-Syathiby',
               lang: 'id',
-              theme_color: '#C7332F',
-              background_color: '#C7332F',   // layar pembuka bawaan HP menyatu dengan layar pembuka beranimasi
+              // 14.38.9: netral (warna permukaan terang), bukan merah. Chrome Android memakai theme_color manifest untuk
+              // bilah tombol sistem HP (kembali, beranda, terbaru) dan tidak dapat diubah per tema dari halaman.
+              // Warna bilah status tetap mengikuti tema lewat <meta name="theme-color"> yang diatur saat aplikasi berjalan.
+              theme_color: '#FFFFFF',
+              background_color: '#FAF6F3',
               display: 'standalone',
               orientation: 'portrait',
               id: './',               // identitas aplikasi tetap (tidak berubah antarversi)

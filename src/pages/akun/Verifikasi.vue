@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/akun/Verifikasi.vue | v1.5 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/akun/Verifikasi.vue | v1.6 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 // Verifikasi pendaftaran dan pengelolaan akun pegawai (admin dengan izin, superadmin).
 import { ref, computed, onMounted } from 'vue'
@@ -120,7 +120,7 @@ const tutupSemua = () => { v.value = null; k.value = null; hasil.value = null }
 <template>
   <div>
     <nav class="bilah-tab -mx-4 mb-4 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Bagian verifikasi akun">
-      <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/verifikasi/${t.k}`)"
+      <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/verifikasi/${t.k}`)"
         :class="['tab-garis', 'w-' + t.w, aktif.k === t.k && 'aktif']">
         <component :is="t.ikon" :size="20" weight="duotone" />
         <span>{{ t.n }}</span><span class="angka-tab">{{ t.j }}</span>

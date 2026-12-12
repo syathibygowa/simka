@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/hakakses/HakAkses.vue | v2.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/hakakses/HakAkses.vue | v2.2 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 // Hak akses fitur (superadmin): Semua pegawai (bawaan) → per jabatan → per bidang → per individu (tertinggi).
 // v2.0 (14.0.0): SETIAP menu SIMKA punya baris di sini. Baris "Semua pegawai" di tab Per jabatan memberi hak bawaan
@@ -106,7 +106,7 @@ const pilihanJabatan = (kode) => [{ v: 'ikut', n: `Bawaan (${TINGKAT[akses.bawaa
 <template>
   <div>
     <nav class="bilah-tab -mx-4 mb-4 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Lapis hak akses">
-      <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/hak-akses/${t.k}`)"
+      <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/hak-akses/${t.k}`)"
         :class="['tab-garis', 'w-' + t.w, aktif.k === t.k && 'aktif']">
         <component :is="t.ikon" :size="20" weight="duotone" /><span>{{ t.n }}</span>
       </button>

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/organisasi/Organisasi.vue | v1.5 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/organisasi/Organisasi.vue | v1.6 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 import { computed, onMounted, ref, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
@@ -34,7 +34,7 @@ const induk = (u) => org.cariUnit(u.parent_id)?.nama || '–'
     <div class="layar-saja">
       <div class="mb-4 flex flex-wrap items-center gap-2">
         <nav class="bilah-tab -mx-4 flex-1 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Bagian struktur organisasi">
-          <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/organisasi/${t.k}`)"
+          <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/organisasi/${t.k}`)"
             :class="['tab-garis', 'w-' + t.w, aktif.k === t.k && 'aktif']">
             <component :is="t.ikon" :size="20" weight="duotone" /><span>{{ t.n }}</span>
           </button>

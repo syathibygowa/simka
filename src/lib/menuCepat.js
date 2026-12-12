@@ -1,52 +1,108 @@
-// SIMKA PRO | src/lib/menuCepat.js | v1.8 | Perbaikan 14.0.0: menu umum mengikuti Hak Akses (fitur yang dicabut tidak ditampilkan) | 17/10/2026
-// Menu cepat beranda pegawai fungsional: tombol langsung ke menu kerja sesuai tupoksi masing-masing
-// (musyrif → Musyrif, muhaffizh → Setoran Tahfizh, wali kelas → Absensi Kelas, medis → Klinik, security → Gerbang, dst.).
-// Tupoksi didahulukan, lalu dilengkapi menu umum sampai 8 tombol (2 baris × 4 kolom).
+// SIMKA PRO | src/lib/menuCepat.js | v2.0 | 14.38.9: Menu Utama per fungsional — tombol langsung ke fitur yang paling sering dibuka | 12/12/2026
+// Menu cepat beranda: tombol langsung ke fitur kerja sesuai tupoksi, diurutkan menurut yang paling mungkin dibuka lebih dulu.
+// Contoh: Security → Gerbang, Santri di Luar, Titipan, Tamu, Kunjungan, Riwayat; Medis → Antrean, Dirawat, Rujukan, Riwayat.
+// Pegawai merangkap: tupoksi lapangan (Security/Medis) dulu, lalu asrama, halaqah, kelas, mengajar, ekskul, penguji,
+// persuratan, keuangan, gaji, shift. Menu umum melengkapi sampai kelipatan 4 (sedikitnya 8 tombol).
 import {
   PhBuildings, PhBookOpenText, PhCheckSquareOffset, PhMedal, PhChalkboardTeacher, PhCalendarDots, PhFirstAidKit, PhShieldCheck,
-  PhGraduationCap, PhCalendarStar, PhSignOut, PhUsersThree, PhFileText, PhMegaphone, PhCalendarCheck, PhFolderOpen, PhClockCountdown, PhNotebook, PhEnvelopeSimple, PhWallet, PhCashRegister, PhChalkboard, PhPresentationChart,
+  PhGraduationCap, PhCalendarStar, PhSignOut, PhUsersThree, PhFileText, PhMegaphone, PhCalendarCheck, PhFolderOpen, PhClockCountdown,
+  PhEnvelopeSimple, PhWallet, PhCashRegister, PhChalkboard, PhPresentationChart, PhDoorOpen, PhPackage, PhIdentificationBadge,
+  PhClockCounterClockwise, PhBed, PhPaperPlaneTilt, PhHourglass, PhListChecks, PhChartBar, PhExam, PhMicrophoneStage, PhTrophy,
+  PhUserList, PhSun, PhTray, PhEnvelopeOpen, PhBookBookmark, PhPaperPlaneRight, PhReceipt, PhInvoice, PhWarningCircle, PhChartPieSlice,
+  PhNotebook,
 } from '@phosphor-icons/vue'
 
-/** @param {object} t profil tugas (sesi.tugas), @param {object} c ciri tambahan: { shift, persuratan, gaji, tingkat(kode) } */
+/** @param {object} t profil tugas (sesi.tugas), @param {object} c ciri tambahan: { shift, persuratan, gaji, gajiLihat, keuangan, beban, tingkat(kode) } */
 export function menuCepat(t = {}, c = {}) {
   const fungsi = new Set(t.fungsional || []); const kel = new Set(t.kelompok || [])
   const d = []
   const tambah = (x) => { if (!d.some((y) => y.ke === x.ke)) d.push(x) }
-  // ---------- Sesuai tupoksi ----------
-  if (fungsi.has('MEDIS') || (t.klinik || []).length) tambah({ kode: 'klinik', label: 'Klinik', ket: 'Antrean pasien', ikon: PhFirstAidKit, warna: 'klinik', ke: '/klinik/antrean' })
-  if (fungsi.has('SECURITY') || t.gerbang) tambah({ kode: 'gerbang', label: 'Gerbang', ket: 'Catat keluar/masuk', ikon: PhShieldCheck, warna: 'security', ke: '/security/gerbang' })
-  if (kel.has('kamar')) tambah({ kode: 'musyrif', label: 'Musyrif', ket: 'Kamar asuhan', ikon: PhBuildings, warna: 'musyrif', ke: '/musyrif' })
-  if (kel.has('halaqah')) tambah({ kode: 'setoran', label: 'Setoran Tahfizh', ket: 'Halaqah asuhan', ikon: PhBookOpenText, warna: 'tahfizh', ke: '/tahfizh/setoran' })
+  const m = (kode, label, ket, ikon, warna, ke) => tambah({ kode, label, ket, ikon, warna, ke })
+  const asuh = kel.has('kamar') || kel.has('kelas') || kel.has('halaqah')
+
+  // ---------- Security ----------
+  if (fungsi.has('SECURITY') || t.gerbang) {
+    m('gerbang', 'Gerbang', 'Catat keluar dan masuk santri', PhDoorOpen, 'security', '/security/gerbang')
+    m('diluar', 'Santri di Luar', 'Santri yang belum kembali', PhSignOut, 'shift', '/security/diluar')
+    m('titipan', 'Titipan', 'Barang titipan di pos', PhPackage, 'pengajuan', '/security/titipan')
+    m('tamu', 'Tamu', 'Buku tamu pondok', PhIdentificationBadge, 'pegawai', '/security/tamu')
+    m('kunjungan', 'Kunjungan', 'Kunjungan wali santri', PhUsersThree, 'tahfizh', '/security/kunjungan')
+    m('riwayatgerbang', 'Riwayat Gerbang', 'Catatan gerbang terdahulu', PhClockCounterClockwise, 'rekap', '/security/riwayat')
+  }
+  // ---------- Medis (klinik) ----------
+  if (fungsi.has('MEDIS') || (t.klinik || []).length) {
+    m('antreanklinik', 'Antrean Klinik', 'Santri menunggu diperiksa', PhHourglass, 'klinik', '/klinik/antrean')
+    m('dirawat', 'Dirawat', 'Santri dalam perawatan', PhBed, 'santri', '/klinik/dirawat')
+    m('rujukan', 'Rujukan', 'Rujukan ke fasilitas kesehatan', PhPaperPlaneTilt, 'pengajuan', '/klinik/rujukan')
+    m('riwayatklinik', 'Riwayat Klinik', 'Catatan pemeriksaan', PhClockCounterClockwise, 'laporan', '/klinik/riwayat')
+  }
+  // ---------- Musyrif (asrama) ----------
+  if (kel.has('kamar')) {
+    m('musyrif', 'Kontrol Asrama', 'Sesi dan kontrol kamar asuhan', PhBuildings, 'musyrif', '/musyrif/kontrol')
+    m('kamar', 'Kamar Asuhan', 'Ringkasan kamar asuhan', PhUsersThree, 'kelompoksantri', '/musyrif/ringkasan')
+    m('rekapasrama', 'Rekap Asrama', 'Kehadiran sesi asrama', PhChartBar, 'rekap', '/musyrif/rekap')
+  }
+  // ---------- Muhaffizh (halaqah) ----------
+  if (kel.has('halaqah')) {
+    m('setoran', 'Setoran Tahfizh', 'Catat setoran halaqah', PhBookOpenText, 'tahfizh', '/tahfizh/setoran')
+    m('tahsin', 'Tahsin', 'Catatan tahsin santri', PhMicrophoneStage, 'tahsin', '/tahfizh/tahsin')
+    m('capaian', 'Capaian Hafalan', 'Hafalan santri halaqah', PhTrophy, 'prestasi', '/tahfizh/capaian')
+  }
+  // ---------- Wali kelas ----------
   if (kel.has('kelas')) {
-    tambah({ kode: 'absensikelas', label: 'Absensi Kelas', ket: 'Kelas perwalian', ikon: PhCheckSquareOffset, warna: 'absensi', ke: '/absensi-santri/sesi' })
-    tambah({ kode: 'walikelas', label: 'Wali Kelas', ket: 'Santri, rapor, catatan', ikon: PhChalkboard, warna: 'walikelas', ke: '/wali-kelas' })
+    m('absensikelas', 'Absensi Kelas', 'Isi kehadiran kelas', PhCheckSquareOffset, 'absensi', '/absensi-santri/sesi')
+    m('walikelas', 'Wali Kelas', 'Santri dan catatan kelas', PhChalkboard, 'walikelas', '/wali-kelas/ringkasan')
+    m('kehadirankelas', 'Kehadiran Kelas', 'Rekap kehadiran perwalian', PhUserList, 'datapresensi', '/wali-kelas/kehadiran')
+    m('rapor', 'Rapor Kelas', 'Rapor santri perwalian', PhExam, 'rapor', '/wali-kelas/rapor')
   }
-  if (kel.has('ekskul')) tambah({ kode: 'ekskul', label: 'Ekskul', ket: 'Ekskul binaan', ikon: PhMedal, warna: 'ekskul', ke: '/ekskul' })
+  // ---------- Guru mata pelajaran ----------
   if (fungsi.has('GURU') || t.mengajar) {
-    tambah({ kode: 'mengajar', label: 'Jurnal Mengajar', ket: 'Jam pelajaran Anda', ikon: PhChalkboardTeacher, warna: 'jadwal', ke: '/jurnal/mengajar' })
-    tambah({ kode: 'gurumapel', label: 'Guru Mapel', ket: 'Kelas, nilai, rekap', ikon: PhPresentationChart, warna: 'gurumapel', ke: '/guru-mapel' })
-    tambah({ kode: 'jadwal', label: 'Jadwal Mengajar', ket: 'Jadwal Anda', ikon: PhCalendarDots, warna: 'kelompoksantri', ke: '/jadwal-pelajaran/guru' })
+    m('harimengajar', 'Mengajar Hari Ini', 'Jam pelajaran hari ini', PhSun, 'gurumapel', '/guru-mapel/hari')
+    m('mengajar', 'Jurnal Mengajar', 'Isi jurnal setiap jam', PhChalkboardTeacher, 'jadwal', '/jurnal/mengajar')
+    m('nilai', 'Nilai', 'Nilai rapor mata pelajaran', PhPresentationChart, 'penilaian', '/guru-mapel/nilai')
+    m('jadwal', 'Jadwal Mengajar', 'Jadwal pelajaran Anda', PhCalendarDots, 'agenda', '/guru-mapel/jadwal')
   }
-  if (t.penguji) tambah({ kode: 'ujian', label: 'Ujian Tahfizh', ket: 'Daftar tunggu penguji', ikon: PhGraduationCap, warna: 'verifikasi', ke: '/tahfizh/ujian' })
-  if (kel.has('kamar') || kel.has('kelas') || kel.has('halaqah')) {
-    tambah({ kode: 'asuhan', label: 'Santri Asuhan', ket: 'Kelompok yang Anda ampu', ikon: PhUsersThree, warna: 'santri', ke: '/kelompok-santri' })
-    tambah({ kode: 'izin', label: 'Izin Santri', ket: 'Usulan izin', ikon: PhSignOut, warna: 'pengajuan', ke: '/izin-santri/menunggu' })
+  // ---------- Pembina ekskul ----------
+  if (kel.has('ekskul')) {
+    m('ekskul', 'Pertemuan Ekskul', 'Kehadiran ekskul binaan', PhMedal, 'ekskul', '/ekskul/pertemuan')
+    m('jadwalekskul', 'Jadwal Ekskul', 'Jadwal ekskul binaan', PhCalendarCheck, 'jadwal', '/ekskul/jadwal')
+    m('nilaiekskul', 'Nilai Ekskul', 'Nilai rapor ekskul', PhExam, 'rapor', '/ekskul/nilai')
   }
-  if ((t.struktural || []).includes('TATA_USAHA') || c.persuratan) tambah({ kode: 'persuratan', label: 'Persuratan', ket: 'Surat dan disposisi', ikon: PhEnvelopeSimple, warna: 'tatausaha', ke: '/persuratan' })
-  if (c.keuangan) tambah({ kode: 'keuangan', label: 'Keuangan', ket: 'Tagihan dan pembayaran santri', ikon: PhCashRegister, warna: 'keuangan', ke: '/keuangan' })
-  if (c.gaji) tambah({ kode: 'gaji', label: 'Gaji', ket: c.gajiLihat ? 'Periode, slip, laporan' : 'Slip gaji Anda', ikon: PhWallet, warna: 'gaji', ke: '/gaji' })
-  if (c.shift) tambah({ kode: 'shift', label: 'Jadwal Shift', ket: 'Giliran tugas', ikon: PhCalendarStar, warna: 'shift', ke: '/jadwal-shift' })
-  // ---------- Menu umum setiap pegawai ----------
+  // ---------- Penguji tahfizh ----------
+  if (t.penguji) m('ujian', 'Ujian Tahfizh', 'Daftar tunggu penguji', PhGraduationCap, 'verifikasi', '/tahfizh/ujian')
+  // ---------- Pengasuh santri (izin) ----------
+  if (asuh) m('izin', 'Izin Santri', 'Usulan izin santri asuhan', PhSignOut, 'pengajuan', '/izin-santri/menunggu')
+  // ---------- Tata usaha / persuratan ----------
+  if ((t.struktural || []).includes('TATA_USAHA') || c.persuratan) {
+    m('suratsaya', 'Surat untuk Saya', 'Disposisi dan tindak lanjut', PhTray, 'tatausaha', '/persuratan/untuk-saya')
+    m('suratmasuk', 'Surat Masuk', 'Catat surat masuk', PhEnvelopeOpen, 'pengumuman', '/persuratan/masuk')
+    m('suratkeluar', 'Surat Keluar', 'Buat dan ajukan surat', PhPaperPlaneRight, 'shift', '/persuratan/keluar')
+    m('bukuagenda', 'Buku Agenda', 'Agenda surat', PhBookBookmark, 'rekap', '/persuratan/agenda')
+  }
+  // ---------- Keuangan santri ----------
+  if (c.keuangan) {
+    m('pembayaran', 'Pembayaran', 'Catat pembayaran santri', PhReceipt, 'keuangan', '/keuangan/pembayaran')
+    m('tagihan', 'Tagihan', 'Tagihan santri', PhInvoice, 'agenda', '/keuangan/tagihan')
+    m('tunggakan', 'Tunggakan', 'Santri menunggak', PhWarningCircle, 'klinik', '/keuangan/tunggakan')
+    m('ringkasankeu', 'Ringkasan Keuangan', 'Posisi kas dan penerimaan', PhChartPieSlice, 'rekap', '/keuangan/ringkasan')
+  }
+  // ---------- Gaji ----------
+  if (c.gaji) m('gaji', 'Gaji', c.gajiLihat ? 'Periode, slip, laporan' : 'Slip gaji Anda', PhWallet, 'gaji', '/gaji')
+  if (c.shift) m('shift', 'Jadwal Shift', 'Giliran tugas', PhCalendarStar, 'shift', '/jadwal-shift')
+  if (asuh) m('asuhan', 'Santri Asuhan', 'Kelompok yang Anda ampu', PhUsersThree, 'santri', '/kelompok-santri')
+
+  // ---------- Menu umum setiap pegawai (Jurnal Harian sudah ada di navigasi bawah) ----------
   const umum = [
     { kode: 'pengajuan', label: 'Pengajuan', ket: 'Izin, sakit, cuti', ikon: PhFileText, warna: 'pengajuan', ke: '/pengajuan', fitur: 'pengajuan' },
     { kode: 'lapor', label: 'Laporan', ket: 'Sampaikan laporan', ikon: PhMegaphone, warna: 'laporan', ke: '/lapor', fitur: 'lapor_bidang' },
-    { kode: 'jurnal', label: 'Jurnal Harian', ket: 'Ceklist tugas', ikon: PhNotebook, warna: 'tatausaha', ke: '/jurnal', fitur: 'jurnal_harian' },
     { kode: 'agenda', label: 'Agenda', ket: 'Kegiatan pondok', ikon: PhCalendarCheck, warna: 'agenda', ke: '/agenda', fitur: 'agenda' },
     { kode: 'berkas', label: 'Berkas Saya', ket: 'SK, formulir', ikon: PhFolderOpen, warna: 'berkas', ke: '/berkas', fitur: 'berkas_pegawai' },
+    { kode: 'jurnalrekap', label: 'Rekap Jurnal', ket: 'Rekap jurnal harian Anda', ikon: PhNotebook, warna: 'tatausaha', ke: '/jurnal/rekap', fitur: 'jurnal_harian' },
     c.beban?.saya && { kode: 'beban', label: 'Beban Kerja', ket: 'Jam per pekan', ikon: PhClockCountdown, warna: 'gaji', ke: '/beban-kerja' },
+    { kode: 'rapat', label: 'Rapat', ket: 'Undangan dan notulen', ikon: PhListChecks, warna: 'rapat', ke: '/rapat' },
   ].filter((u) => u && (!u.fitur || !c.tingkat || c.tingkat(u.fitur) >= 1))
   // Tombol tupoksi tidak pernah dipotong; menu umum melengkapi sampai kelipatan 4 (sedikitnya 8 tombol)
   const target = Math.max(8, Math.ceil(d.length / 4) * 4)
   for (const u of umum) { if (d.length >= target) break; tambah(u) }
-  return d.slice(0, Math.max(target, Math.floor(d.length / 4) * 4))
+  return d
 }

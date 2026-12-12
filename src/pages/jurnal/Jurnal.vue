@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/jurnal/Jurnal.vue | v1.4 | 14.2.0: tab Pengaturan (jurnal mengajar + template ceklist) | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/jurnal/Jurnal.vue | v1.5 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
 <script setup>
 // Jurnal harian pegawai. Tab: Jurnal saya (semua pegawai), Verval (admin ber-izin verval_jurnal),
 // Rekap (pegawai: dirinya; pimpinan: anggota unit; admin: semua), Pengaturan: jurnal mengajar (admin ber-izin atur_jadwal)
@@ -31,7 +31,7 @@ onMounted(async () => { await nextTick(); document.querySelector('[role=tab][ari
 <template>
   <div class="mx-auto max-w-5xl">
     <nav class="bilah-tab -mx-4 mb-4 px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Bagian jurnal harian">
-      <button v-for="t in TAB" :key="t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/jurnal/${t.k}`)"
+      <button v-for="t in TAB" :key="t.k" :data-tur="'tab-' + t.k" role="tab" :aria-selected="aktif.k === t.k" @click="router.replace(`/jurnal/${t.k}`)"
         :class="['tab-garis', 'w-' + t.w, aktif.k === t.k && 'aktif']">
         <component :is="t.ikon" :size="20" weight="duotone" /><span>{{ t.n }}</span>
       </button>
