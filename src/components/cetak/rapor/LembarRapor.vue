@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.3 | 14.17.0: slot alat di bilah pratinjau | 20/10/2026 -->
+<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.4 | 14.38.1: pratinjau tampil per lembar seukuran kertas F4 | 12/12/2026 -->
 <script setup>
 // Pratinjau dan cetak dokumen BERHALAMAN BANYAK (rapor per santri, sampul, leger). Isi berupa beberapa <HalRapor>;
 // setiap HalRapor dimulai pada halaman baru dan kepalanya (kop + identitas) berulang di setiap halaman lanjutan.
@@ -7,6 +7,7 @@ import { ref, watch, onBeforeUnmount } from 'vue'
 import { PhPrinter, PhX } from '@phosphor-icons/vue'
 import { useLembaga } from '@/stores/lembaga'
 import { namaBerkas as susunNama, pasangJudul, lepasJudul } from '@/lib/namaBerkas'
+import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
 
 const lembaga = useLembaga(); lembaga.muat()
 const pratinjau = defineModel('pratinjau', { type: Boolean, default: false })
@@ -22,6 +23,9 @@ watch(pratinjau, (v) => {
 }, { immediate: true })
 onBeforeUnmount(() => { document.body.style.overflow = ''; removeEventListener('resize', ukur); removeEventListener('keydown', esc); if (dipasang) lepasJudul() })
 const cetak = () => window.print()
+// Pratinjau berhalaman: lembar asli disembunyikan, yang tampil bingkai F4 hasil pemenggalan (kop + identitas berulang)
+const sumber = ref(null); const tujuan = ref(null)
+const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau, sumber, tujuan)
 </script>
 <template>
   <Teleport to="body">
@@ -29,14 +33,15 @@ const cetak = () => window.print()
       <div class="bilah-munculan layar-saja">
         <div class="min-w-0 flex-1">
           <p class="truncate font-bold">Pratinjau: {{ judul }}</p>
-          <p class="text-xs opacity-80">{{ keterangan || '' }}{{ keterangan ? ' · ' : '' }}Kertas F4 {{ mendatar ? '330 × 215 mm (mendatar)' : '215 × 330 mm' }}, margin 2 cm</p>
+          <p class="text-xs opacity-80">{{ keterangan || '' }}{{ keterangan ? ' · ' : '' }}Kertas F4 {{ mendatar ? '330 × 215 mm (mendatar)' : '215 × 330 mm' }}, margin 2 cm{{ jumlahHal ? ` · ${jumlahHal} halaman` : '' }}</p>
         </div>
         <slot name="alat" />
         <button type="button" class="tombol-cetak" @click="cetak"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
         <button type="button" class="tombol-tutup" aria-label="Tutup pratinjau" @click="pratinjau = false"><PhX :size="22" /></button>
       </div>
       <div class="gulir-munculan">
-        <div :class="['tumpuk-rapor', mendatar && 'mendatar']" :style="{ zoom: skala }"><slot /></div>
+        <div ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
+        <div ref="sumber" :class="['tumpuk-rapor', mendatar && 'mendatar', !halGagal && 'sumber-halaman']" :style="halGagal ? { zoom: skala } : null"><slot /></div>
       </div>
     </div>
   </Teleport>
@@ -47,7 +52,7 @@ const cetak = () => window.print()
   .bilah-munculan { display: flex; align-items: center; gap: 8px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); color: #fff; background: #2B1F22; }
   .bilah-munculan .tombol-cetak { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #C7332F; color: #fff; font-weight: 700; }
   .bilah-munculan .tombol-tutup { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #fff; }
-  .gulir-munculan { flex: 1; overflow: auto; padding: 16px; }
+  .gulir-munculan { flex: 1; overflow: auto; padding: 16px; position: relative; }
   .tumpuk-rapor .hal-rapor { margin: 0 auto 16px; }
   .tumpuk-rapor.mendatar .hal-rapor { width: 330mm; min-height: 215mm; }
 }

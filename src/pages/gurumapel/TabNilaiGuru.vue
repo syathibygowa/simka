@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gurumapel/TabNilaiGuru.vue | v1.3 | 14.27.0: urutan Sebelumnya/Berikutnya untuk halaman isian | 26/10/2026 -->
+<!-- SIMKA PRO | src/pages/gurumapel/TabNilaiGuru.vue | v1.4 | 14.38.1: pesan galat tanpa petunjuk migrasi lama, tombol Coba lagi | 12/12/2026 -->
 <script setup>
 // Tab Nilai di menu Guru Mapel: kelas–mapel yang diampu (guru) atau semua (pengelola nilai/pimpinan) untuk satu semester,
 // beserta status periode, cara menentukan nilai, dan kemajuan pengisian (nilai rapor dan sikap). Ketuk kartu → lembar nilai.
@@ -38,7 +38,10 @@ const buka = (x) => { aturUrutan('nilai', [...milik.value, ...lain.value].map((y
       <div v-if="nl.daftar.length > 6" class="relative min-w-[200px] flex-1"><PhMagnifyingGlass :size="18" class="absolute left-3 top-1/2 -translate-y-1/2 text-teks3" />
         <input v-model="cari" type="search" class="isian pl-10" placeholder="Cari kelas, mapel, atau guru" aria-label="Cari" /></div>
     </div>
-    <div v-if="galat" class="kartu w-klinik p-5 text-sm font-semibold" style="color: var(--c)">Data nilai gagal dimuat: {{ galat }} Pastikan migrasi SQL 8300 sudah dijalankan.</div>
+    <div v-if="galat" class="kartu w-klinik flex flex-wrap items-center gap-3 p-5 text-sm font-semibold" style="color: var(--c)">
+      <span class="min-w-0 flex-1">Data nilai gagal dimuat: {{ galat }}</span>
+      <button type="button" class="tombol-garis" @click="muat(semester || nl.semester)">Coba lagi</button>
+    </div>
     <template v-else>
       <template v-for="kel in [{ n: 'Mapel yang saya ampu', d: milik }, { n: 'Semua kelas dan mapel', d: lain }]" :key="kel.n">
         <section v-if="kel.d.length">
