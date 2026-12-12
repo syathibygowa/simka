@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborSuperadmin.vue | v1.14 | Perbaikan 13.7.0: slider kartu statistik diganti grafik periodik (kartu pindah ke Layar Pantauan) | 16/10/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborSuperadmin.vue | v1.15 | 14.38.4: Beranda baru: kepala bertema dan pencarian, banner, Menu Utama geser 3 × 4 ikon 3D | 12/12/2026 -->
 <script setup>
 import { ref, computed } from 'vue'
 import {
@@ -9,6 +9,8 @@ import {
 import { useStatistik } from '@/stores/statistik'
 import { formatRelatif, formatWaktu } from '@/lib/tanggal'
 import Sapaan from './Sapaan.vue'
+import BannerBeranda from '@/components/BannerBeranda.vue'
+import MenuUtama from '@/components/MenuUtama.vue'
 import TombolPantauan from '@/components/TombolPantauan.vue'
 import { PhSparkle } from '@phosphor-icons/vue'
 import GrafikPeriodik from './GrafikPeriodik.vue'
@@ -53,11 +55,13 @@ const AKSI = [
   <div class="space-y-5 lg:space-y-6">
     <Sapaan keterangan="Anda memegang kendali penuh atas data dan pengaturan sistem SIMKA PRO." />
     <TombolPantauan />
+    <BannerBeranda />
+    <MenuUtama />
     <TugasHariIni />
 
     <!-- Untuk Anda: tetap tersusun di atas (akses cepat), tidak masuk slider -->
     <section v-if="br.data?.pribadi" class="space-y-3" aria-labelledby="judul-untuk-anda">
-      <h2 id="judul-untuk-anda" class="judul-bagian flex items-center gap-2 px-1"><PhSparkle :size="20" weight="duotone" class="text-[rgb(var(--merah))]" /> Untuk Anda</h2>
+      <h2 id="judul-untuk-anda" class="judul-bagian flex items-center gap-2 px-1"><PhSparkle :size="20" weight="duotone" class="text-utama" /> Untuk Anda</h2>
       <RingkasanPribadi :d="br.data.pribadi" />
     </section>
 
