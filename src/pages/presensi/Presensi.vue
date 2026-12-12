@@ -1,10 +1,10 @@
-<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.5 | Fase 8 – Sesi hari ini hanya tanggal hari ini (kemarin di Riwayat 14 hari) | 10/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.6 | 14.38.2: menunggu GPS akurat sebelum memeriksa lokasi (lokasi kasar menara seluler tidak dipakai) | 12/12/2026 -->
 <script setup>
 // Halaman presensi pegawai (Bagian 9 blueprint): kartu lokasi besar, satu tombol bulat,
 // selfie wajib dari kamera langsung dengan watermark, dan deretan sesi hari ini.
 // Alur: baca GPS → periksa lokasi di server → (konfirmasi pulang cepat) → (di luar area: pilih & alasan)
 //       → selfie → kirim. Gagal karena sinyal → "Coba lagi" dengan permintaan yang sama (tidak dobel).
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { PhFingerprint, PhMapPin, PhWarningCircle, PhCheckCircle, PhNavigationArrow, PhClock, PhArrowClockwise, PhGearSix, PhCalendarStar, PhHourglassMedium, PhXCircle, PhInfo } from '@phosphor-icons/vue'
 import { useDataPresensi } from '@/stores/presensi'
@@ -39,11 +39,16 @@ onMounted(() => {
 })
 onBeforeUnmount(() => { clearInterval(detak); if (pantau !== null) navigator.geolocation.clearWatch(pantau) })
 
+// Akurasi GPS: ≤ AKURASI_BAIK langsung dipakai; > AKURASI_MAKS dianggap lokasi kasar (menara seluler/Wi-Fi, bisa meleset
+// ratusan meter sampai beberapa km) sehingga tidak dipakai untuk memutuskan "di luar area" tanpa persetujuan pegawai.
+const AKURASI_BAIK = 30; const AKURASI_MAKS = 100; const TUNGGU_GPS = 20000
+const menungguGps = ref(false)
 const lokasi = computed(() => posisi.value ? titikTerdekat(dp.titik, posisi.value.lat, posisi.value.lng) : null)
 const kartuLokasi = computed(() => {
   if (galatGps.value) return { w: 'beranda', ikon: PhWarningCircle, judul: 'Lokasi tidak terbaca', ket: galatGps.value }
   if (!posisi.value) return { w: 'hakakses', ikon: PhNavigationArrow, judul: 'Membaca lokasi…', ket: 'Tunggu sebentar, GPS sedang mencari posisi Anda.' }
   if (!dp.titik.length) return { w: 'laporan', ikon: PhWarningCircle, judul: 'Titik GPS belum diatur', ket: 'Presensi akan tercatat di luar area dan diverifikasi admin.' }
+  if (posisi.value.akurasi > AKURASI_MAKS && !lokasi.value?.diArea) return { w: 'hakakses', ikon: PhNavigationArrow, judul: 'Sinyal GPS belum akurat', ket: `Akurasi ±${posisi.value.akurasi} m, posisi belum dapat dipastikan. Tunggu sebentar di tempat terbuka atau dekat jendela; lokasi diperbarui otomatis.` }
   if (lokasi.value?.diArea) return { w: 'presensi', ikon: PhCheckCircle, judul: `Anda di ${lokasi.value.nama}`, ket: `${formatJarak(lokasi.value.jarak)} dari titik · akurasi ±${posisi.value.akurasi} m` }
   return { w: 'laporan', ikon: PhMapPin, judul: 'Di luar area pondok', ket: `${formatJarak(lokasi.value?.jarak ?? 0)} dari ${lokasi.value?.nama} · akurasi ±${posisi.value.akurasi} m` }
 })
@@ -65,17 +70,32 @@ const kamera = ref(false); const selfie = ref(null); const permintaan = ref('');
 const nama = computed(() => (sesi.pengguna?.nama_lengkap || '').split(',')[0])
 
 async function bacaPosisiSegar() {
-  if (posisi.value && Date.now() - posisi.value.waktu < 20000) return posisi.value
-  return await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(
-    (p) => { posisi.value = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: Math.round(p.coords.accuracy), waktu: Date.now() }; res(posisi.value) },
-    (e) => rej(new Error(e.code === 1 ? 'Izin lokasi ditolak. Izinkan lokasi lalu coba lagi.' : 'Lokasi belum terbaca. Pastikan GPS menyala lalu coba lagi.')),
-    { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }))
+  const segar = (p) => p && Date.now() - p.waktu < 20000
+  if (segar(posisi.value) && posisi.value.akurasi <= AKURASI_BAIK) return posisi.value
+  if (pantau === null) mulaiGps()
+  // Tunggu pembacaan akurat dari pemantau GPS. Pembacaan pertama sering berasal dari menara seluler (±500 m – beberapa km).
+  menungguGps.value = true
+  try {
+    return await new Promise((res, rej) => {
+      let selesai = false; let hentiPosisi = null; let hentiGalat = null
+      const akhiri = (fn, v) => { if (selesai) return; selesai = true; clearTimeout(batas); hentiPosisi?.(); hentiGalat?.(); fn(v) }
+      const batas = setTimeout(() => (posisi.value && Date.now() - posisi.value.waktu < 120000 ? akhiri(res, posisi.value) : akhiri(rej, new Error('Lokasi belum terbaca. Pastikan GPS menyala, pindah ke tempat terbuka, lalu coba lagi.'))), TUNGGU_GPS)
+      hentiPosisi = watch(posisi, (p) => { if (segar(p) && p.akurasi <= AKURASI_BAIK) akhiri(res, p) }, { immediate: true })
+      hentiGalat = watch(galatGps, (g) => { if (g && /ditolak/.test(g)) akhiri(rej, new Error('Izin lokasi ditolak. Izinkan lokasi lalu coba lagi.')) }, { immediate: true })
+      if (selesai) { hentiPosisi?.(); hentiGalat?.() }
+    })
+  } finally { menungguGps.value = false }
 }
 async function mulai() {
   if (!navigator.onLine) return ui.toast('Tidak ada sinyal internet. Presensi memerlukan koneksi; coba lagi saat sinyal tersedia.', 'galat')
   tahap.value = 'memeriksa'; konfirmasi.value = false; pilihan.value = 'hadir'; alasan.value = ''; selfie.value = null; galatKirim.value = null
   try {
     const p = await bacaPosisiSegar()
+    if (p.akurasi > AKURASI_MAKS && !lokasi.value?.diArea) {
+      const lanjut = await ui.konfirmasi({ judul: 'Sinyal GPS lemah', ya: 'Lanjut, diverifikasi admin',
+        pesan: `Akurasi lokasi ±${p.akurasi} m, jadi posisi Anda belum dapat dipastikan dan akan tercatat di luar area. Bila Anda di pondok, pilih Batal, pindah ke tempat terbuka atau dekat jendela, tunggu sebentar, lalu tekan tombol presensi lagi.` })
+      if (!lanjut) { tahap.value = 'siap'; return }
+    }
     cek.value = await dp.periksa(p.lat, p.lng, p.akurasi)
     if (!cek.value.rencana?.length) {
       tahap.value = 'siap'
@@ -170,7 +190,7 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
             :disabled="tahap !== 'siap'" @click="mulai" :aria-label="`Presensi ${aksiTampil.label}`">
             <span class="flex flex-col items-center gap-1">
               <PhFingerprint :size="64" weight="duotone" />
-              <span class="text-lg font-extrabold">{{ tahap === 'memeriksa' ? 'Memeriksa…' : tahap === 'mengirim' ? 'Mengirim…' : aksiTampil.label }}</span>
+              <span class="text-lg font-extrabold">{{ tahap === 'memeriksa' ? (menungguGps ? 'Mencari GPS…' : 'Memeriksa…') : tahap === 'mengirim' ? 'Mengirim…' : aksiTampil.label }}</span>
             </span>
           </button>
           <p class="mt-4 max-w-xs text-sm font-semibold text-teks2">{{ aksiTampil.ket }}</p>
