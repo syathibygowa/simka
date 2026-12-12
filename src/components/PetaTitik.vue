@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/PetaTitik.vue | v1.0 | Fase 2 – Tahap 3 Pengaturan presensi | 03/10/2026 -->
+<!-- SIMKA PRO | src/components/PetaTitik.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Peta titik GPS (Leaflet + OpenStreetMap / citra satelit Esri, tanpa kunci API).
 // Menampilkan semua titik beserta radiusnya. Bila prop "pilihan" diisi, peta dapat diketuk
@@ -86,9 +86,9 @@ defineExpose({ pas })
   <div class="relative isolate overflow-hidden rounded-2xl border border-garis">
     <div ref="wadah" :style="{ height: tinggi }" :class="['peta z-0', pilihan && 'cursor-crosshair']" role="application" aria-label="Peta titik lokasi presensi" />
     <div class="absolute right-2 top-2 z-[400] flex gap-1 rounded-xl bg-permukaan/95 p-1 shadow-kartu">
-      <button type="button" @click="gantiLapisan('peta')" :class="['flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold', lapisan === 'peta' ? 'bg-[#C7332F] text-white' : 'text-teks2']">
+      <button type="button" @click="gantiLapisan('peta')" :class="['flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold', lapisan === 'peta' ? 'bg-isi text-white' : 'text-teks2']">
         <PhMapTrifold :size="16" weight="duotone" /> Peta</button>
-      <button type="button" @click="gantiLapisan('satelit')" :class="['flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold', lapisan === 'satelit' ? 'bg-[#C7332F] text-white' : 'text-teks2']">
+      <button type="button" @click="gantiLapisan('satelit')" :class="['flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold', lapisan === 'satelit' ? 'bg-isi text-white' : 'text-teks2']">
         <PhGlobeHemisphereEast :size="16" weight="duotone" /> Satelit</button>
       <button type="button" @click="pas" class="flex min-h-[36px] items-center rounded-lg px-2 text-teks2" aria-label="Pusatkan peta" title="Pusatkan peta">
         <PhCrosshair :size="18" weight="duotone" /></button>

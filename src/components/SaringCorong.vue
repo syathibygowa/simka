@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/SaringCorong.vue | v1.0 | 14.2.0: saringan ringkas bertombol corong di HP | 17/10/2026 -->
+<!-- SIMKA PRO | src/components/SaringCorong.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Wadah saringan halaman. Desktop/tablet (≥ 768 px): isi saringan tampil sebaris seperti biasa.
 // HP: hanya kolom cari (slot "cari", bila ada) + tombol corong berlencana jumlah saringan aktif; saringan lain
@@ -40,9 +40,9 @@ const adaCari = computed(() => !!slots.cari)
         <div v-if="adaCari" class="min-w-0 flex-1"><slot name="cari" /></div>
         <p v-else class="min-w-0 flex-1 truncate text-xs text-teks3">{{ ringkasan || 'Semua data' }}</p>
         <button type="button" :class="['relative inline-flex h-[44px] shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold',
-          jumlah ? 'border-[#C7332F]/50 text-merah' : 'border-garis text-teks2']" :aria-label="`Saringan${jumlah ? ` (${jumlah} aktif)` : ''}`" @click="buka = true">
+          jumlah ? 'border-utama/50 text-utama' : 'border-garis text-teks2']" :aria-label="`Saringan${jumlah ? ` (${jumlah} aktif)` : ''}`" @click="buka = true">
           <PhFunnel :size="20" :weight="jumlah ? 'fill' : 'duotone'" /><span v-if="!adaCari">Saring</span>
-          <span v-if="jumlah" class="absolute -right-1.5 -top-1.5 grid h-5 min-w-[20px] place-items-center rounded-full bg-[#C7332F] px-1 text-[11px] font-bold text-white">{{ jumlah }}</span>
+          <span v-if="jumlah" class="absolute -right-1.5 -top-1.5 grid h-5 min-w-[20px] place-items-center rounded-full bg-isi px-1 text-[11px] font-bold text-white">{{ jumlah }}</span>
         </button>
       </div>
       <p v-if="adaCari && ringkasan" class="mt-1 truncate px-1 text-xs text-teks3">{{ ringkasan }}</p>

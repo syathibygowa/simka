@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabPinjamanSimpanan.vue | v1.1 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabPinjamanSimpanan.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Pinjaman pegawai (cicilan otomatis dipotong setiap periode sampai lunas) dan simpanan program (umrah, kurban, dll.:
 // dipotong tiap bulan, disimpan yayasan atas nama pegawai, dicairkan pada waktunya). Pengelola gaji mengubah;
@@ -267,7 +267,7 @@ function ekspor() {
         <p class="text-sm text-teks2">Saldo saat ini {{ rupiah(fTx.a.saldo) }}.</p>
         <div class="grid grid-cols-3 gap-2">
           <button v-for="(n, k) in JENIS_TX" :key="k" type="button" @click="fTx.jenis = k" :aria-pressed="fTx.jenis === k"
-            :class="['min-h-[44px] rounded-xl border px-2 text-sm font-semibold', fTx.jenis === k ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis text-teks2']">{{ n }}</button>
+            :class="['min-h-[44px] rounded-xl border px-2 text-sm font-semibold', fTx.jenis === k ? 'border-transparent bg-isi text-white' : 'border-garis text-teks2']">{{ n }}</button>
         </div>
         <div><label class="label-isian" for="tx-nil">Nominal{{ fTx.jenis === 'koreksi' ? ' (awali tanda minus untuk mengurangi)' : '' }}</label>
           <input id="tx-nil" v-model="fTx.nilai" inputmode="numeric" class="isian tabular-nums" /></div>

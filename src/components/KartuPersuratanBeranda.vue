@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/KartuPersuratanBeranda.vue | v1.0 | Fase 10 – Penutup: statistik persuratan di Beranda | 11/10/2026 -->
+<!-- SIMKA PRO | src/components/KartuPersuratanBeranda.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Kartu statistik langsung persuratan di Beranda (Tata Usaha, pengelola persuratan, pimpinan penyusun surat):
 // perlu tindakan saya, tanda tangan surat menunggu saya, surat masuk menunggu disposisi, disposisi lewat batas,
@@ -49,7 +49,7 @@ const kartu = computed(() => {
   <section v-if="kartu.length">
     <div class="mb-3 flex items-center justify-between gap-2">
       <h2 class="judul-bagian">Persuratan</h2>
-      <router-link to="/persuratan" class="text-sm font-semibold text-merah">Buka Persuratan</router-link>
+      <router-link to="/persuratan" class="text-sm font-semibold text-utama">Buka Persuratan</router-link>
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
       <KartuStatistik v-for="x in kartu" :key="x.j" :judul="x.j" :nilai="x.v ?? 0" :ikon="x.i" :warna="x.w" :ke="x.ke" :keterangan="x.ket" />

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/KartuSecurityBeranda.vue | v1.2 | 14.36.0: pembaruan langsung dihentikan saat kartu ditutup (hemat beban server) | 30/10/2026 -->
+<!-- SIMKA PRO | src/components/KartuSecurityBeranda.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Kartu statistik langsung Security di Beranda (petugas Security, pimpinan, yayasan, admin, superadmin):
 // gerbang (siap keluar, di luar, terlambat, catatan hari ini) dan layanan pos (titipan, tamu, kunjungan).
@@ -26,7 +26,7 @@ const kartu = computed(() => !d.value ? [] : [
   <section v-if="kartu.length">
     <div class="mb-3 flex items-center justify-between gap-2">
       <h2 class="judul-bagian">Security dan gerbang</h2>
-      <router-link to="/security" class="text-sm font-semibold text-merah">Buka Security</router-link>
+      <router-link to="/security" class="text-sm font-semibold text-utama">Buka Security</router-link>
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <KartuStatistik v-for="x in kartu" :key="x.j" :judul="x.j" :nilai="x.v ?? 0" :ikon="x.i" :warna="x.w" :ke="x.ke" :keterangan="x.ket" />

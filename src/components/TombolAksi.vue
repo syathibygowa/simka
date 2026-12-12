@@ -1,3 +1,4 @@
+<!-- SIMKA PRO | src/components/TombolAksi.vue | v1.1 | 14.38.3: tombol aksi mengambang mengikuti warna tema | 12/12/2026 -->
 <script setup>
 // Tombol aksi melayang (FAB) ala Android — hanya di layar kecil, di atas navigasi bawah.
 defineProps({ label: String, ikon: Object, warna: { type: String, default: 'beranda' }, diperluas: { type: Boolean, default: true } })
@@ -11,6 +12,6 @@ defineEmits(['klik'])
   </button>
 </template>
 <style scoped>
-.fab { bottom: calc(84px + env(safe-area-inset-bottom)); background: linear-gradient(135deg, #9A2320, #C7332F); }
+.fab { bottom: calc(84px + env(safe-area-inset-bottom)); background: linear-gradient(135deg, rgb(var(--isi-tua)), rgb(var(--isi))); }
 .fab:active { transform: scale(.97); }
 </style>

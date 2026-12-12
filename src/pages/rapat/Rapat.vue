@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/rapat/Rapat.vue | v1.3 | 14.33.0: rentang data 10 bulan (batas daftar_rapat satu tahun) agar rapat mendatang, lewat, dan notulen terbaca kembali | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/rapat/Rapat.vue | v1.4 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Menu Rapat. Semua pegawai melihat rapat yang mengundangnya (dari Agenda jenis Rapat atau dibuat admin), konfirmasi hadir/izin,
 // lalu membaca notulen. Admin dan superadmin melihat seluruh rapat, membuat/mengubah rapat, dan membuka Rekap kehadiran rapat.
@@ -106,7 +106,7 @@ function ekspor() {
     </div>
 
     <div class="my-4 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Saring jenis rapat">
-      <button type="button" role="radio" :aria-checked="!jenis" :class="['min-h-[38px] rounded-full border px-3 text-sm font-semibold', !jenis ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis text-teks2']" @click="jenis = ''">Semua jenis</button>
+      <button type="button" role="radio" :aria-checked="!jenis" :class="['min-h-[38px] rounded-full border px-3 text-sm font-semibold', !jenis ? 'border-transparent bg-isi text-white' : 'border-garis text-teks2']" @click="jenis = ''">Semua jenis</button>
       <button v-for="(v, k) in JENIS_RAPAT" :key="k" type="button" role="radio" :aria-checked="jenis === k" :class="['min-h-[38px] rounded-full border px-3 text-sm font-semibold', 'w-' + v.w, jenis === k ? 'text-teks' : 'border-garis text-teks2']"
         :style="jenis === k ? 'border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent)' : ''" @click="jenis = k">{{ v.n }}</button>
     </div>

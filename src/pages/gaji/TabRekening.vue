@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabRekening.vue | v1.4 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabRekening.vue | v1.5 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Rekening penerimaan gaji setiap pegawai aktif: cara bayar (transfer/tunai), bank, nomor rekening, atas nama.
 // Tampil di slip gaji. Diubah pengelola gaji (satu per satu atau impor Excel); pembaca gaji hanya melihat.
@@ -164,7 +164,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => /^direktur$/i.te
         <div><p class="label-isian">Cara bayar</p>
           <div class="grid grid-cols-2 gap-2">
             <button v-for="c in [['transfer', 'Transfer bank', PhBank], ['tunai', 'Tunai', PhMoney]]" :key="c[0]" type="button" @click="f.cara_bayar = c[0]" :aria-pressed="f.cara_bayar === c[0]"
-              :class="['flex min-h-[48px] items-center justify-center gap-2 rounded-xl border font-semibold', f.cara_bayar === c[0] ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis text-teks2']">
+              :class="['flex min-h-[48px] items-center justify-center gap-2 rounded-xl border font-semibold', f.cara_bayar === c[0] ? 'border-transparent bg-isi text-white' : 'border-garis text-teks2']">
               <component :is="c[2]" :size="20" weight="duotone" /> {{ c[1] }}</button>
           </div></div>
         <template v-if="f.cara_bayar === 'transfer'">

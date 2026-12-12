@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabKalender.vue | v1.0 | Fase 1 – Pengaturan | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabKalender.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { PhPlus, PhCheckCircle, PhPencilSimple, PhTrash, PhCalendarPlus, PhFloppyDisk } from '@phosphor-icons/vue'
@@ -99,7 +99,7 @@ async function simpanKoreksi() {
           </div>
           <div v-if="t.aktif" class="flex rounded-full bg-permukaan p-1" role="radiogroup" aria-label="Semester aktif">
             <button v-for="s in [1, 2]" :key="s" role="radio" :aria-checked="t.semester === s" @click="gantiSemester(t, s)"
-              :class="['min-h-[36px] rounded-full px-3 text-sm font-semibold', t.semester === s ? 'bg-[#C7332F] text-white' : 'text-teks2']">{{ s === 1 ? 'Ganjil' : 'Genap' }}</button>
+              :class="['min-h-[36px] rounded-full px-3 text-sm font-semibold', t.semester === s ? 'bg-isi text-white' : 'text-teks2']">{{ s === 1 ? 'Ganjil' : 'Genap' }}</button>
           </div>
           <button v-else class="tombol-teks text-sm" @click="aktifkan(t)">Jadikan aktif</button>
           <button class="tombol-ikon" @click="bukaTahun(t)" :aria-label="`Ubah ${t.nama}`"><PhPencilSimple :size="20" /></button>
@@ -184,7 +184,7 @@ async function simpanKoreksi() {
           <p class="label-isian">Berlaku untuk</p>
           <div class="flex flex-wrap gap-1.5">
             <button v-for="k in ['semua', ...lembaga.holiday_calendars.map((x) => x.jenis_tugas)]" :key="k" type="button" @click="ubahBerlaku(k)"
-              :class="['min-h-[36px] rounded-full border px-3 text-sm font-semibold', fLibur.berlaku_untuk?.includes(k) ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis text-teks2']">
+              :class="['min-h-[36px] rounded-full border px-3 text-sm font-semibold', fLibur.berlaku_untuk?.includes(k) ? 'border-transparent bg-isi text-white' : 'border-garis text-teks2']">
               {{ k === 'semua' ? 'Semua' : lembaga.holiday_calendars.find((x) => x.jenis_tugas === k)?.nama }}</button>
           </div>
         </div>

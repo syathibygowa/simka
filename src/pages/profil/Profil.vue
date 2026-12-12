@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/profil/Profil.vue | v1.12 | 14.8.0: tautan Rekam kepegawaian saya | 18/10/2026 -->
+<!-- SIMKA PRO | src/pages/profil/Profil.vue | v1.13 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -98,7 +98,7 @@ function ganti(p) { sesi.masukDemo(p); notif.berhenti(); pengumuman.berhenti(); 
       <div class="mb-3 flex items-center gap-3"><span class="chip-ikon h-10 w-10"><PhInfo :size="22" weight="duotone" /></span>
         <div><h3 class="judul-bagian">Mode demo</h3><p class="text-sm text-teks3">Coba tampilan sebagai peran lain</p></div></div>
       <div class="grid grid-cols-3 gap-2">
-        <button v-for="(n, k) in PERAN" :key="k" :class="['min-h-[44px] rounded-xl text-sm font-bold', sesi.peran === k ? 'bg-[#C7332F] text-white' : 'bg-permukaan2 text-teks2']" @click="ganti(k)">{{ n }}</button>
+        <button v-for="(n, k) in PERAN" :key="k" :class="['min-h-[44px] rounded-xl text-sm font-bold', sesi.peran === k ? 'bg-isi text-white' : 'bg-permukaan2 text-teks2']" @click="ganti(k)">{{ n }}</button>
       </div>
     </section>
 

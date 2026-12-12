@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pegawai/DaftarPegawai.vue | v1.9 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/pegawai/DaftarPegawai.vue | v1.10 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
@@ -116,7 +116,7 @@ const saringanTeks = computed(() => [jk.value === 'L' ? 'Laki-laki' : jk.value =
       <div class="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
         <button v-for="s in SARING" :key="s.k" :aria-pressed="saring === s.k"
           :class="['min-h-[40px] shrink-0 rounded-full border px-4 text-sm font-semibold transition',
-                   saring === s.k ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis bg-permukaan text-teks2 hover:text-teks']" @click="saring = s.k">{{ s.n }}</button>
+                   saring === s.k ? 'border-transparent bg-isi text-white' : 'border-garis bg-permukaan text-teks2 hover:text-teks']" @click="saring = s.k">{{ s.n }}</button>
       </div>
 
       <p v-if="peg.galat" class="mt-4 rounded-xl bg-[#C7332F]/10 p-3 text-sm font-semibold text-merah">{{ peg.galat }}</p>

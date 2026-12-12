@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/KartuLayananBeranda.vue | v1.2 | 14.36.0: pembaruan langsung dihentikan saat kartu ditutup (hemat beban server) | 30/10/2026 -->
+<!-- SIMKA PRO | src/components/KartuLayananBeranda.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Kartu statistik langsung layanan santri di Beranda: Klinik (antrean, lewat batas, dirawat, kontrol), Perizinan
 // (menunggu keputusan, di luar pondok, terlambat kembali), dan Laporan (laporan baru, mendesak, laporan saya).
@@ -35,7 +35,7 @@ const kartu = computed(() => {
   <section v-if="kartu.length">
     <div class="mb-3 flex items-center justify-between gap-2">
       <h2 class="judul-bagian">Layanan santri</h2>
-      <router-link to="/lapor" class="text-sm font-semibold text-merah">Lapor ke bidang</router-link>
+      <router-link to="/lapor" class="text-sm font-semibold text-utama">Lapor ke bidang</router-link>
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
       <KartuStatistik v-for="x in kartu" :key="x.j" :judul="x.j" :nilai="x.v ?? 0" :ikon="x.i" :warna="x.w" :ke="x.ke" :keterangan="x.ket" />

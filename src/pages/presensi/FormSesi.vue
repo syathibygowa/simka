@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/FormSesi.vue | v1.0 | Fase 2 – Tahap 3 Pengaturan presensi | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/FormSesi.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Lembar ubah/tambah sesi: jam, hari, jendela buka, toleransi terlambat, batas datang,
 // presensi pulang (jendela, toleransi cepat pulang, batas), sesi opsional.
@@ -83,7 +83,7 @@ const MENIT_PULANG = [
         <p class="label-isian">Berlaku pada hari</p>
         <div class="flex flex-wrap gap-1.5">
           <button v-for="h in URUT_HARI" :key="h" type="button" @click="ubahHari(h)" :aria-pressed="f.hari.includes(h)"
-            :class="['min-h-[40px] rounded-full border px-3 text-sm font-semibold', f.hari.includes(h) ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis text-teks2']">{{ HARI_PENUH[h] }}</button>
+            :class="['min-h-[40px] rounded-full border px-3 text-sm font-semibold', f.hari.includes(h) ? 'border-transparent bg-isi text-white' : 'border-garis text-teks2']">{{ HARI_PENUH[h] }}</button>
         </div>
         <p class="mt-1 text-xs text-teks3">Hari libur menurut kalender {{ lembaga.holiday_calendars.find((k) => k.jenis_tugas === pola?.kalender)?.nama || 'umum' }} tetap dilewati otomatis. Bila jam berbeda pada hari tertentu, buat sesi lain dengan kode yang sama untuk hari tersebut.</p>
       </div>

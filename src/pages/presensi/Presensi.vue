@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.6 | 14.38.2: menunggu GPS akurat sebelum memeriksa lokasi (lokasi kasar menara seluler tidak dipakai) | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.7 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Halaman presensi pegawai (Bagian 9 blueprint): kartu lokasi besar, satu tombol bulat,
 // selfie wajib dari kamera langsung dengan watermark, dan deretan sesi hari ini.
@@ -283,8 +283,8 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
         <fieldset>
           <legend class="label-isian">Keterangan</legend>
           <div class="grid gap-2">
-            <label v-for="p in PILIHAN" :key="p.k" :class="['flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3 font-semibold', pilihan === p.k ? 'border-[#C7332F] bg-[#C7332F]/5' : 'border-garis']">
-              <input v-model="pilihan" type="radio" :value="p.k" class="h-5 w-5 accent-[#C7332F]" /> {{ p.n }}</label>
+            <label v-for="p in PILIHAN" :key="p.k" :class="['flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3 font-semibold', pilihan === p.k ? 'border-utama bg-utama/5' : 'border-garis']">
+              <input v-model="pilihan" type="radio" :value="p.k" class="h-5 w-5 accent-[var(--tab-aktif)]" /> {{ p.n }}</label>
           </div>
         </fieldset>
         <div><label class="label-isian" for="pr-alasan">Alasan <span class="text-merah">*</span></label>
@@ -298,8 +298,8 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
       <div v-if="izin" class="space-y-4 pb-2">
         <p class="rounded-xl bg-permukaan2 p-3 text-sm"><b>{{ izin.s.nama_sesi }}</b> · {{ izin.s.nama_pola }} · {{ formatJam(izin.s.mulai) }}–{{ formatJam(izin.s.selesai) }}</p>
         <div class="flex gap-2">
-          <label v-for="j in [{ k: 'izin', n: 'Izin' }, { k: 'sakit', n: 'Sakit' }]" :key="j.k" :class="['flex min-h-[48px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border font-semibold', izin.jenis === j.k ? 'border-[#C7332F] bg-[#C7332F]/5' : 'border-garis']">
-            <input v-model="izin.jenis" type="radio" :value="j.k" class="h-5 w-5 accent-[#C7332F]" /> {{ j.n }}</label>
+          <label v-for="j in [{ k: 'izin', n: 'Izin' }, { k: 'sakit', n: 'Sakit' }]" :key="j.k" :class="['flex min-h-[48px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border font-semibold', izin.jenis === j.k ? 'border-utama bg-utama/5' : 'border-garis']">
+            <input v-model="izin.jenis" type="radio" :value="j.k" class="h-5 w-5 accent-[var(--tab-aktif)]" /> {{ j.n }}</label>
         </div>
         <div><label class="label-isian" for="iz-alasan">Alasan <span class="text-merah">*</span></label>
           <textarea id="iz-alasan" v-model="izin.alasan" rows="3" class="isian py-2.5" placeholder="Contoh: mengantar orang tua berobat" /></div>

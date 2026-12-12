@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/KartuSantriBeranda.vue | v1.1 | 14.36.0: pembaruan langsung dihentikan saat kartu ditutup (hemat beban server) | 30/10/2026 -->
+<!-- SIMKA PRO | src/components/KartuSantriBeranda.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Kartu statistik santri langsung di beranda (admin, superadmin, dan pimpinan pemegang hak data santri).
 // Diperbarui otomatis (Realtime) saat data santri atau absensi berubah.
@@ -17,7 +17,7 @@ const h = computed(() => d.value.hari_ini || {})
   <section>
     <div class="mb-3 flex items-center justify-between gap-2">
       <h2 class="judul-bagian">Santri hari ini</h2>
-      <router-link to="/statistik-santri" class="text-sm font-semibold text-merah">Statistik lengkap</router-link>
+      <router-link to="/statistik-santri" class="text-sm font-semibold text-utama">Statistik lengkap</router-link>
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
       <KartuStatistik judul="Santri aktif" :nilai="d.aktif ?? '…'" :ikon="PhStudent" warna="santri" ke="/santri" :keterangan="`Wustha ${d.wustha ?? 0} · SMA ${d.sma ?? 0}`" />

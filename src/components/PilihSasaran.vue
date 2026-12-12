@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/PilihSasaran.vue | v1.3 | Perbaikan: pilihan jenis kelamin "Semua" tidak tertandai sebelum dipilih | 12/10/2026 -->
+<!-- SIMKA PRO | src/components/PilihSasaran.vue | v1.4 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Pemilih sasaran bersama (pengumuman, berkas pegawai, agenda): semua pegawai, atau gabungan
 // kelompok pegawai (PH, PI, panitia, dll.), bidang/unit (beserta cabangnya), jabatan fungsional, jabatan struktural, saringan jenis kelamin,
@@ -53,7 +53,7 @@ watch(ringkasan, (v) => emit('ringkasan', v), { immediate: true })
   <div class="space-y-3">
     <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Jenis sasaran">
       <button v-for="j in [{ k: 'semua', n: 'Semua pegawai', i: PhUsersThree }, { k: 'pilihan', n: 'Pilih sasaran', i: PhFunnel }]" :key="j.k" type="button" role="radio" :aria-checked="s.jenis === j.k"
-        :class="['flex min-h-[48px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold', s.jenis === j.k ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis bg-permukaan text-teks2']"
+        :class="['flex min-h-[48px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold', s.jenis === j.k ? 'border-transparent bg-isi text-white' : 'border-garis bg-permukaan text-teks2']"
         @click="atur({ jenis: j.k })"><component :is="j.i" :size="20" weight="duotone" />{{ j.n }}</button>
     </div>
 

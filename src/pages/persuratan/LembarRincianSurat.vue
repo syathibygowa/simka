@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/persuratan/LembarRincianSurat.vue | v1.2 | Perbaikan 13.8.0: ringkasan dan catatan disposisi tampil dengan gaya teks | 16/10/2026 -->
+<!-- SIMKA PRO | src/pages/persuratan/LembarRincianSurat.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Rincian surat masuk: data surat, pindaian, alur disposisi berjenjang, dan tindakan sesuai peran:
 //   pimpinan penerima : Disposisikan, Cukup diketahui (tutup tanpa disposisi)
@@ -111,7 +111,7 @@ const JUDUL_TEKS = { selesai: 'Tandai disposisi selesai', tutup: 'Cukup diketahu
           {{ s.status === 'diteruskan' ? 'Menunggu disposisi pimpinan.' : 'Tidak ada disposisi.' }}</p>
         <ol v-else class="space-y-2">
           <li v-for="d in alur" :key="d.id" :style="{ marginLeft: Math.min(d.tingkat, 3) * 1.25 + 'rem' }"
-            :class="['rounded-2xl border p-3 text-sm', d.saya_penerima && d.status !== 'selesai' ? 'border-[#C7332F] bg-[#C7332F]/5' : 'border-garis']">
+            :class="['rounded-2xl border p-3 text-sm', d.saya_penerima && d.status !== 'selesai' ? 'border-utama bg-utama/5' : 'border-garis']">
             <p class="flex flex-wrap items-center gap-1.5">
               <PhArrowBendDownRight v-if="d.tingkat" :size="16" class="text-teks3" />
               <b>{{ d.dari }}</b><span class="text-teks3">→</span><b>{{ d.kepada }}</b>

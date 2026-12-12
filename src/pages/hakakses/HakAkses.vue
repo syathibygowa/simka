@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/hakakses/HakAkses.vue | v2.0 | Perbaikan 14.0.0: semua menu dapat diatur, baris Semua pegawai, Bawaan/Tidak ada per jabatan, fitur terkunci | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/hakakses/HakAkses.vue | v2.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Hak akses fitur (superadmin): Semua pegawai (bawaan) → per jabatan → per bidang → per individu (tertinggi).
 // v2.0 (14.0.0): SETIAP menu SIMKA punya baris di sini. Baris "Semua pegawai" di tab Per jabatan memberi hak bawaan
@@ -160,11 +160,11 @@ const pilihanJabatan = (kode) => [{ v: 'ikut', n: `Bawaan (${TINGKAT[akses.bawaa
                   <span v-else-if="f.kunci" class="lencana w-hakakses">Khusus {{ ['beranda', 'notifikasi', 'profil'].includes(f.kode) ? 'setiap akun' : 'superadmin' }}</span>
                   <div v-else-if="modeSemua" class="flex flex-wrap rounded-full bg-permukaan2 p-1" role="radiogroup" :aria-label="`Bawaan ${f.nama}`">
                     <button v-for="t in [0, 1, 2, 3]" :key="t" :title="t ? f.arti?.[t] : 'Tanpa akses bawaan'" role="radio" :aria-checked="nilai(f.kode) === t" :disabled="menyimpan === f.kode" @click="ubah(f.kode, t)"
-                      :class="['min-h-[36px] rounded-full px-3 text-xs font-semibold', nilai(f.kode) === t ? (t ? 'bg-[#C7332F] text-white' : 'bg-permukaan text-teks shadow-kartu') : 'text-teks2']">{{ TINGKAT[t] }}</button>
+                      :class="['min-h-[36px] rounded-full px-3 text-xs font-semibold', nilai(f.kode) === t ? (t ? 'bg-isi text-white' : 'bg-permukaan text-teks shadow-kartu') : 'text-teks2']">{{ TINGKAT[t] }}</button>
                   </div>
                   <div v-else-if="modeJabatan" class="flex flex-wrap rounded-2xl bg-permukaan2 p-1 sm:rounded-full" role="radiogroup" :aria-label="`Tingkat akses ${f.nama}`">
                     <button v-for="o in pilihanJabatan(f.kode)" :key="o.v" :title="o.v === 'ikut' ? 'Mengikuti bawaan Semua pegawai' : o.v ? f.arti?.[o.v] : 'Tidak ada akses (menimpa bawaan)'" role="radio" :aria-checked="nilai(f.kode) === o.v" :disabled="menyimpan === f.kode" @click="ubah(f.kode, o.v)"
-                      :class="['min-h-[36px] rounded-full px-3 text-xs font-semibold', nilai(f.kode) === o.v ? (o.v === 'ikut' ? 'bg-permukaan text-teks shadow-kartu ring-1 ring-garis' : o.v ? 'bg-[#C7332F] text-white' : 'bg-[#5B4A4D] text-white') : 'text-teks2']">{{ o.n }}</button>
+                      :class="['min-h-[36px] rounded-full px-3 text-xs font-semibold', nilai(f.kode) === o.v ? (o.v === 'ikut' ? 'bg-permukaan text-teks shadow-kartu ring-1 ring-garis' : o.v ? 'bg-isi text-white' : 'bg-[#5B4A4D] text-white') : 'text-teks2']">{{ o.n }}</button>
                   </div>
                   <select v-else class="isian w-full text-sm sm:w-64" :value="nilai(f.kode)" :disabled="menyimpan === f.kode" @change="ubah(f.kode, $event.target.value)" :aria-label="`Pengecualian ${f.nama}`">
                     <option v-for="o in PENGECUALIAN" :key="o.v" :value="o.v">{{ o.n }}</option>

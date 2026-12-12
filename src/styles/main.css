@@ -1,4 +1,4 @@
-/* SIMKA PRO | src/styles/main.css | v1.6 | 14.30.0: kelas .tanpa-label (label saringan disembunyikan) | 29/10/2026 */
+/* SIMKA PRO | src/styles/main.css | v1.7 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 */
 @import './token.css';
 @import './cetak.css';
 @tailwind base;
@@ -14,8 +14,8 @@
     min-height: 100dvh;
   }
   h1, h2, h3 { @apply text-teks; letter-spacing: -0.012em; }
-  :focus-visible { outline: 2px solid rgb(var(--merah)); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: rgb(var(--merah) / .22); }
+  :focus-visible { outline: 2px solid rgb(var(--utama)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--utama) / .22); }
   /* Anak grid bawaan min-width:auto → nama panjang, teks truncate, atau baris chip melebarkan kolom melebihi layar HP.
      Dengan min-width:0 setiap kartu/daftar menyusut mengikuti lebar layar (teks terpotong rapi atau turun baris). */
   .grid > * { min-width: 0; }
@@ -45,7 +45,7 @@
            transition-colors disabled:opacity-50 disabled:cursor-not-allowed select-none;
     min-height: 44px;
   }
-  .tombol-utama { @apply tombol text-white; background: #C7332F; }
+  .tombol-utama { @apply tombol text-white; background: rgb(var(--isi)); }
   .tombol-utama:hover { background: #A82824; }
   .tombol-garis { @apply tombol border border-garis text-teks bg-permukaan hover:bg-permukaan2; }
   /* 14.3.0: kehadiran di bawah ambang (layar). Baris tabel/kartu bernuansa merah; angka persen merah tebal. */
@@ -57,7 +57,7 @@
   .tombol-wa:hover { background: #157A3E; }
   .tombol-wa-garis { @apply tombol border bg-permukaan hover:bg-permukaan2; color: #157A3E; border-color: color-mix(in srgb, #1A8F4A 55%, transparent); }
   .dark .tombol-wa-garis { color: #5BD69A; border-color: color-mix(in srgb, #5BD69A 45%, transparent); }
-  .tombol-teks  { @apply tombol px-3 text-merah hover:bg-permukaan2; }
+  .tombol-teks  { @apply tombol px-3 text-utama hover:bg-permukaan2; }
   .tombol-ikon {
     @apply inline-flex items-center justify-center rounded-full text-teks2 hover:bg-permukaan2 transition-colors;
     width: 44px; height: 44px;
@@ -67,7 +67,7 @@
   .tanpa-label .label-isian { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .isian {
     @apply w-full rounded-xl border border-garis bg-permukaan px-3.5 text-teks placeholder:text-teks3
-           focus:outline-none focus:border-merah focus:ring-2 focus:ring-merah/20 transition;
+           focus:outline-none focus:border-utama focus:ring-2 focus:ring-utama/20 transition;
     min-height: 46px;
   }
   .lencana {
@@ -101,7 +101,7 @@
   .tab-garis.aktif, .tab-garis[aria-selected="true"] { color: var(--tab-aktif); border-bottom-color: var(--tab-aktif); }
   .tab-garis.aktif:hover, .tab-garis[aria-selected="true"]:hover { background: transparent; }
   .tab-garis .angka-tab { @apply rounded-full px-1.5 text-xs font-bold tabular-nums; color: rgb(var(--teks-2)); background: rgb(var(--permukaan-2)); }
-  .tab-garis .lencana-tab { @apply grid h-5 min-w-[1.25rem] place-items-center rounded-full px-1.5 text-[11px] font-bold text-white; background: #C7332F; }
+  .tab-garis .lencana-tab { @apply grid h-5 min-w-[1.25rem] place-items-center rounded-full px-1.5 text-[11px] font-bold text-white; background: rgb(var(--isi)); }
   .bilah-tab.kecil { gap: .125rem; }
   .bilah-tab.kecil .tab-garis { min-height: 40px; padding-left: .75rem; padding-right: .75rem; font-size: .8125rem; border-bottom-width: 2.5px; }
 }

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/SliderStatistik.vue | v1.1 | Perbaikan 13.5.0: tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/components/SliderStatistik.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Kelompok kartu statistik beranda ditampilkan satu per satu (slider), bukan menumpuk ke bawah.
 // Pindah kelompok: ketuk chip nama kelompok, tombol panah kiri/kanan, geser layar (HP), atau tombol panah papan ketik.
@@ -65,7 +65,7 @@ const tombol = (e) => { if (e.key === 'ArrowRight') ke(indeks.value + 1); else i
       </div>
     </div>
     <div v-show="terlihat.length > 1" class="flex justify-center gap-1.5" aria-hidden="true">
-      <span v-for="p in terlihat" :key="p.k" :class="['h-1.5 rounded-full transition-all', aktif === p.k ? 'w-6 bg-[#C7332F]' : 'w-1.5 bg-garis']" />
+      <span v-for="p in terlihat" :key="p.k" :class="['h-1.5 rounded-full transition-all', aktif === p.k ? 'w-6 bg-isi' : 'w-1.5 bg-garis']" />
     </div>
   </section>
 </template>

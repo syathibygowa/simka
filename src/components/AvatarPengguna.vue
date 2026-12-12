@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/AvatarPengguna.vue | v1.1 | Fase 3 – Perbaikan P4 (kartu pegawai portrait) | 04/10/2026 -->
+<!-- SIMKA PRO | src/components/AvatarPengguna.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Avatar akun: foto profil bila ada (sama dengan foto kartu pegawai), bila tidak inisial nama.
 import { ref, watch } from 'vue'
@@ -13,4 +13,4 @@ watch(() => sesi.fotoUrl, () => { gagal.value = false })
     {{ sesi.inisial }}
   </span>
 </template>
-<style scoped>.avatar { background: linear-gradient(135deg, #8E1C19, #C7332F); }</style>
+<style scoped>.avatar { background: linear-gradient(135deg, rgb(var(--isi-tua)), rgb(var(--isi))); }</style>

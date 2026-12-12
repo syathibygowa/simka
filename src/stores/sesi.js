@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/sesi.js | v1.37 | 14.37.0: keluar membersihkan seluruh data di memori (tidak terbawa ke akun berikutnya) dan hanya berlaku di perangkat ini | 30/10/2026
+// SIMKA PRO | src/stores/sesi.js | v1.38 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026
 // Sesi pengguna: masuk/keluar, data pegawai, peran sistem, dan hak akses fitur.
 // v1.35: aplikasi tidak lagi meminta masuk ulang setiap dibuka. Sebelumnya galat sementara saat memuat data pegawai (sinyal lemah,
 //        token sedang diperbarui) langsung memutus sesi (signOut) atau menampilkan halaman Masuk. Kini: data pegawai dicoba ulang,
@@ -9,6 +9,7 @@ import { defineStore } from 'pinia'
 import { supabase, MODE_DEMO, panggilFungsi } from '@/lib/supabase'
 import { aturSelisihServer } from '@/lib/tanggal'
 import { PENGGUNA_DEMO } from '@/lib/demo'
+import { useTema } from './tema'
 import { KATALOG_FITUR, PETA_IZIN } from '@/lib/hakAkses'
 
 const TUGAS_DEMO = {
@@ -112,6 +113,7 @@ export const useSesi = defineStore('sesi', {
       const jabatan = [data.jabatan_struktural, ...(data.jabatan_fungsional || [])].filter(Boolean).join(', ')
         || (data.peran === 'superadmin' ? 'Pengelola sistem' : data.peran === 'admin' ? 'Admin' : 'Pegawai')
       this.pengguna = { ...data, jabatan }
+      try { useTema().dariAkun(data) } catch { /* abaikan */ }
       this.wajibGantiSandi = data.wajib_ganti_sandi
       this.muatFoto()
       // 14.36.0: data hak akun dimuat BERSAMAAN (sebelumnya berurutan ±12 permintaan, terasa lambat saat banyak pegawai masuk bersamaan).

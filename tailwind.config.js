@@ -1,3 +1,4 @@
+// SIMKA PRO | tailwind.config.js | v1.1 | 14.38.3: warna tema utama, isi, isitua | 12/12/2026
 /** Warna memakai variabel CSS (src/styles/token.css) agar tema terang/gelap cukup ditukar di satu tempat. */
 const v = (n) => `rgb(var(--${n}) / <alpha-value>)`
 export default {
@@ -10,6 +11,7 @@ export default {
         latar: v('latar'), permukaan: v('permukaan'), permukaan2: v('permukaan-2'),
         garis: v('garis'), teks: v('teks'), teks2: v('teks-2'), teks3: v('teks-3'),
         merah: v('merah'), aksen: v('aksen'),
+        utama: v('utama'), isi: v('isi'), isitua: v('isi-tua'),
       },
       borderRadius: { kartu: '1.125rem' },
       boxShadow: {

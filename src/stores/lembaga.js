@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/lembaga.js | v1.6 | 14.36.0: pesan galat server ramai/koneksi putus dalam bahasa yang jelas | 30/10/2026
+// SIMKA PRO | src/stores/lembaga.js | v1.7 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026
 // Pengaturan lembaga: identitas, kalender, kop surat, penanda tangan, penomoran, integrasi.
 // Dibaca semua pengguna masuk (kop dan penanda tangan dipakai saat mencetak);
 // diubah hanya oleh superadmin (dijaga RLS di server).
@@ -8,6 +8,7 @@ import { LEMBAGA_DEMO } from '@/lib/demo'
 import { unggahSupabase } from '@/lib/penyimpanan'
 import { daftarLogo, urlLogo } from '@/lib/logo'
 import { aturDomainAplikasi } from '@/lib/alamat'
+import { useTema } from './tema'
 
 /** Pesan galat database dalam bahasa Indonesia. */
 export function pesanGalat(e) {
@@ -51,6 +52,7 @@ export const useLembaga = defineStore('lembaga', {
         const { data: set } = await supabase.from('institution_settings').select('kunci, nilai')
         for (const r of set || []) if (['identitas', 'hijriah', 'integrasi', 'ttd_tahfizh'].includes(r.kunci)) this[r.kunci] = r.nilai || {}
         aturDomainAplikasi(this.integrasi?.domain_aplikasi)
+        useTema().aturBawaan(this.identitas?.tema_bawaan)
         const hasil = await Promise.all(TABEL.map((t) => supabase.from(t).select('*').order(URUT[t])))
         TABEL.forEach((t, i) => { if (!hasil[i].error) this[t] = hasil[i].data || [] })
       } finally { this.memuat = false; this.dimuat = true }
@@ -61,7 +63,7 @@ export const useLembaga = defineStore('lembaga', {
       if (this.identitas?.nama_lengkap) return
       if (MODE_DEMO) { this.identitas = LEMBAGA_DEMO().identitas; return }
       const { data } = await supabase.from('institution_settings').select('nilai').eq('kunci', 'identitas').maybeSingle()
-      if (data?.nilai) this.identitas = data.nilai
+      if (data?.nilai) { this.identitas = data.nilai; useTema().aturBawaan(data.nilai.tema_bawaan) }
     },
 
     /** Simpan satu kelompok pengaturan (identitas / hijriah / integrasi). */
@@ -72,6 +74,7 @@ export const useLembaga = defineStore('lembaga', {
       }
       this[kunci] = { ...nilai }
       if (kunci === 'integrasi') aturDomainAplikasi(nilai?.domain_aplikasi)
+      if (kunci === 'identitas') useTema().aturBawaan(nilai?.tema_bawaan)
     },
 
     /** Tambah atau ubah satu baris. pk = nama kolom kunci; baru = true untuk baris baru. */

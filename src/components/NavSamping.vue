@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/NavSamping.vue | v1.9 | Fase 8 – Perbaikan: tombol buka/tutup semua kelompok dihapus | 10/10/2026 -->
+<!-- SIMKA PRO | src/components/NavSamping.vue | v1.10 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Sidebar desktop: menu berkelompok, setiap menu dengan ikon dan warna sendiri.
 // Setiap kelompok dapat dibuka-tutup dengan mengeklik judulnya (pilihan tersimpan di perangkat); bawaan pertama kali:
@@ -34,7 +34,7 @@ const tampilItem = (k) => !lebar.value || !tertutup(k)
 <template>
   <aside :class="['layar-saja fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-garis bg-permukaan transition-[width,box-shadow] duration-200 lg:flex', lebar ? 'w-[272px]' : 'w-[76px]', ui.sidebarCiut && melayang && 'shadow-apung']"
     @mouseenter="masuk" @mouseleave="keluar" @focusin="masuk" @focusout="keluar">
-    <div class="relative overflow-hidden px-4 pb-4 pt-5 text-[#C7332F] dark:text-[#FF8070]">
+    <div class="relative overflow-hidden px-4 pb-4 pt-5 text-utama">
       <PolaKhatam :opasitas="0.08" :ukuran="44" />
       <router-link to="/" class="relative flex items-center gap-3" aria-label="SIMKA PRO, ke beranda">
         <LogoSimka :size="42" class="shrink-0" />

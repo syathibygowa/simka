@@ -1,3 +1,4 @@
+<!-- SIMKA PRO | src/components/MenuAkun.vue | v1.1 | 14.38.3: tombol peran aktif mengikuti warna tema | 12/12/2026 -->
 <script setup>
 // Avatar dan menu akun (desktop): profil, tema, keluar; di mode demo dapat berganti peran.
 import { ref, onMounted, onBeforeUnmount } from 'vue'
@@ -40,7 +41,7 @@ const PERAN = { superadmin: 'Superadmin', admin: 'Admin', pegawai: 'Pegawai' }
         <template v-if="MODE_DEMO">
           <p class="mt-2 px-2 text-xs font-semibold text-teks3">Mode demo: coba sebagai</p>
           <div class="mt-1 flex gap-1 px-1">
-            <button v-for="(n, k) in PERAN" :key="k" :class="['flex-1 rounded-lg py-2 text-xs font-bold', sesi.peran === k ? 'bg-[#C7332F] text-white' : 'bg-permukaan2 text-teks2 hover:text-teks']" @click="ganti(k)">
+            <button v-for="(n, k) in PERAN" :key="k" :class="['flex-1 rounded-lg py-2 text-xs font-bold', sesi.peran === k ? 'bg-isi text-white' : 'bg-permukaan2 text-teks2 hover:text-teks']" @click="ganti(k)">
               {{ n }}
             </button>
           </div>

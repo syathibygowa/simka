@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/shift/LembarTukar.vue | v1.0 | Fase 2 – Tahap 5 Jadwal shift | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/shift/LembarTukar.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Ajukan tukar shift: bertukar dengan shift rekan, atau rekan menggantikan.
 // Alur: pemohon → rekan menyetujui → admin memutuskan → jadwal ditukar otomatis.
@@ -51,10 +51,10 @@ async function kirim() {
         <select id="tk-rekan" v-model="rekan" class="isian"><option value="">Pilih rekan…</option>
           <option v-for="p in rekanList" :key="p.id" :value="p.id">{{ p.nama }}</option></select></div>
       <div class="grid gap-2 sm:grid-cols-2">
-        <label :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', mode === 'tukar' ? 'border-[#C7332F] bg-[#C7332F]/5' : 'border-garis']">
+        <label :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', mode === 'tukar' ? 'border-utama bg-utama/5' : 'border-garis']">
           <input v-model="mode" type="radio" value="tukar" class="mt-1 h-4 w-4 accent-[#C7332F]" />
           <span><span class="block text-sm font-semibold">Bertukar shift</span><span class="block text-xs text-teks3">Anda mengambil salah satu shift rekan.</span></span></label>
-        <label :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', mode === 'ganti' ? 'border-[#C7332F] bg-[#C7332F]/5' : 'border-garis']">
+        <label :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', mode === 'ganti' ? 'border-utama bg-utama/5' : 'border-garis']">
           <input v-model="mode" type="radio" value="ganti" class="mt-1 h-4 w-4 accent-[#C7332F]" />
           <span><span class="block text-sm font-semibold">Rekan menggantikan</span><span class="block text-xs text-teks3">Rekan mengambil shift ini tanpa tukar balik.</span></span></label>
       </div>

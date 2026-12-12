@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/KartuTahfizhBeranda.vue | v1.1 | 14.36.0: pembaruan langsung dihentikan saat kartu ditutup (hemat beban server) | 30/10/2026 -->
+<!-- SIMKA PRO | src/components/KartuTahfizhBeranda.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Kartu statistik tahfizh langsung di beranda (muhaffizh: halaqah asuhannya; pimpinan/admin: seluruh pondok).
 // Diperbarui otomatis (Realtime) saat setoran disimpan atau ujian berubah.
@@ -16,7 +16,7 @@ const persenCapai = computed(() => (d.value.terdata ? `${Math.round(((d.value.te
   <section v-if="tz.beranda">
     <div class="mb-3 flex items-center justify-between gap-2">
       <h2 class="judul-bagian">Tahfizh {{ d.cakupan_semua ? 'hari ini' : 'halaqah saya' }}</h2>
-      <router-link to="/tahfizh/laporan" class="text-sm font-semibold text-merah">Laporan tahfizh</router-link>
+      <router-link to="/tahfizh/laporan" class="text-sm font-semibold text-utama">Laporan tahfizh</router-link>
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
       <KartuStatistik judul="Setoran hari ini" :nilai="`${d.setoran_terisi ?? 0}/${d.setoran_dibuka ?? 0}`" :ikon="PhNotebook" warna="presensi" ke="/tahfizh/setoran"

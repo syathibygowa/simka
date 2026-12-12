@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/shift/JadwalShift.vue | v1.5 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/shift/JadwalShift.vue | v1.6 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Jadwal shift pekanan (medis, security). Admin ber-izin atur_presensi menyusun jadwal
 // (manual per sel atau pembuat jadwal bergilir); petugas melihat jadwal dan mengajukan tukar shift.
@@ -174,7 +174,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => /^direktur$/i.te
                 <td class="p-3"><p class="font-semibold">{{ s.nama }}</p><p class="text-xs text-teks3">{{ rentangJam(s) }}</p></td>
                 <td v-for="t in hari" :key="t" :class="['p-1.5 align-top', t === hariIni && 'bg-[color-mix(in_srgb,var(--c)_6%,transparent)]']">
                   <button :class="['flex min-h-[52px] w-full flex-col items-stretch gap-1 rounded-lg p-1.5 text-left', bolehUbah ? 'hover:bg-permukaan2' : 'cursor-default']" @click="bukaSel(t, s)" :aria-label="`${s.nama} ${formatHari(t)}`">
-                    <span v-for="r in isi(t, s)" :key="r.employee_id" :class="['rounded-md px-1.5 py-1 text-xs font-semibold', r.employee_id === saya ? 'bg-[#C7332F] text-white' : 'chip-ikon justify-start']">
+                    <span v-for="r in isi(t, s)" :key="r.employee_id" :class="['rounded-md px-1.5 py-1 text-xs font-semibold', r.employee_id === saya ? 'bg-isi text-white' : 'chip-ikon justify-start']">
                       {{ pendek(r.employee_id) }}<span v-if="r.baru" class="font-normal"> (baru)</span></span>
                     <span v-if="!isi(t, s).length" class="text-xs font-semibold text-merah">Kosong</span>
                   </button>
@@ -194,7 +194,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => /^direktur$/i.te
                 <button class="flex min-h-[48px] flex-1 items-center gap-2 rounded-xl border border-garis px-3 py-1.5 text-left" @click="bukaSel(t, s)" :disabled="!bolehUbah">
                   <span class="w-24 shrink-0"><span class="block text-sm font-semibold">{{ s.nama }}</span><span class="block text-xs text-teks3">{{ rentangJam(s) }}</span></span>
                   <span class="flex flex-1 flex-wrap gap-1">
-                    <span v-for="r in isi(t, s)" :key="r.employee_id" :class="['rounded-md px-2 py-0.5 text-xs font-semibold', r.employee_id === saya ? 'bg-[#C7332F] text-white' : 'chip-ikon']">{{ pendek(r.employee_id) }}</span>
+                    <span v-for="r in isi(t, s)" :key="r.employee_id" :class="['rounded-md px-2 py-0.5 text-xs font-semibold', r.employee_id === saya ? 'bg-isi text-white' : 'chip-ikon']">{{ pendek(r.employee_id) }}</span>
                     <span v-if="!isi(t, s).length" class="text-xs font-semibold text-merah">Kosong</span>
                   </span>
                 </button>

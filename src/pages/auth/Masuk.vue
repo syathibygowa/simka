@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/auth/Masuk.vue | v1.6 | 14.19.0: sesi tersimpan yang tertunda karena koneksi dapat dilanjutkan tanpa masuk ulang | 21/10/2026 -->
+<!-- SIMKA PRO | src/pages/auth/Masuk.vue | v1.7 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // v1.6: bila sesi masih tersimpan di perangkat tetapi data akun belum dapat dimuat (sinyal lemah/server sibuk), tampil kotak
 //       "Lanjutkan sesi" dengan tombol Coba lagi; begitu koneksi kembali, aplikasi otomatis masuk tanpa mengetik sandi.
@@ -114,7 +114,7 @@ const PERAN_DEMO = [
           </div>
           <div class="flex items-center justify-between gap-3">
             <label class="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm font-semibold">
-              <input v-model="ingat" type="checkbox" class="h-5 w-5 accent-[#C7332F]" :disabled="MODE_DEMO" /> Ingat saya di perangkat ini</label>
+              <input v-model="ingat" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" :disabled="MODE_DEMO" /> Ingat saya di perangkat ini</label>
             <button v-if="tersimpan?.username" type="button" class="text-sm font-semibold text-teks3 hover:text-teks" @click="lupakan">Lupakan</button>
           </div>
           <p v-if="galat" class="rounded-xl bg-[#C7332F]/10 px-3.5 py-2.5 text-sm font-semibold text-merah" role="alert">{{ galat }}</p>

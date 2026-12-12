@@ -1,12 +1,13 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabIdentitas.vue | v1.2 | 14.21.0: nama yayasan (kepala sertifikat tahfizh) | 24/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabIdentitas.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
+import { WARNA_TEMA } from '@/stores/tema'
 import { ref } from 'vue'
 import { PhFloppyDisk, PhCopySimple } from '@phosphor-icons/vue'
 import { useLembaga } from '@/stores/lembaga'
 import { useUI } from '@/stores/ui'
 
 const lembaga = useLembaga(); const ui = useUI()
-const f = ref({ ...lembaga.identitas })
+const f = ref({ tema_bawaan: 'merah', ...lembaga.identitas })
 const proses = ref(false); const menyalin = ref('')
 
 const ISIAN = [
@@ -61,6 +62,17 @@ async function salin(k) {
             <PhCopySimple :size="20" weight="duotone" /> {{ menyalin === g.k ? 'Menyalin…' : 'Salin ke sistem' }}
           </button>
         </div>
+      </div>
+    </div>
+
+    <div class="kartu p-5">
+      <h3 class="judul-bagian">Tema bawaan aplikasi</h3>
+      <p class="mb-4 text-sm text-teks3">Dipakai di halaman masuk, Portal Wali, dan oleh pegawai yang belum memilih warna sendiri di Profil → Tampilan.</p>
+      <div class="grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Tema bawaan aplikasi">
+        <label v-for="w in WARNA_TEMA" :key="w.k" :class="['flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3 text-sm font-semibold', (f.tema_bawaan || 'merah') === w.k ? 'border-utama bg-permukaan2' : 'border-garis']">
+          <input v-model="f.tema_bawaan" type="radio" :value="w.k" class="h-5 w-5 accent-[var(--tab-aktif)]" />
+          <span class="h-5 w-5 rounded-full" :style="{ background: w.isi }" aria-hidden="true" /> {{ w.n }}
+        </label>
       </div>
     </div>
 

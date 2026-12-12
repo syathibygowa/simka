@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabPenetapan.vue | v1.0 | Fase 11 – Tahap 2 Penetapan gaji oleh yayasan | 11/10/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabPenetapan.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Penetapan gaji oleh Ketua Yayasan (hak prerogatif) per pegawai, bertanggal berlaku. Dipakai otomatis setiap periode:
 //   • Jumlah tetap : jumlah pendapatan pegawai ditetapkan, berapa pun hasil skema (penyesuaian = penetapan − skema).
@@ -96,12 +96,12 @@ async function hapus(x) {
           <div class="grid gap-2 sm:grid-cols-2">
             <button v-for="m in [['total', 'Jumlah tetap', 'Gaji ditetapkan sekian, berapa pun hasil skema'], ['selisih', 'Selisih dari skema', 'Ditambah atau dikurangi sekian setiap bulan']]" :key="m[0]"
               type="button" @click="f.mode = m[0]" :aria-pressed="f.mode === m[0]"
-              :class="['rounded-xl border p-3 text-left', f.mode === m[0] ? 'border-[#C7332F] bg-[#C7332F]/10' : 'border-garis']">
+              :class="['rounded-xl border p-3 text-left', f.mode === m[0] ? 'border-utama bg-utama/10' : 'border-garis']">
               <p class="font-bold">{{ m[1] }}</p><p class="text-xs text-teks3">{{ m[2] }}</p></button>
           </div></div>
         <div v-if="f.mode === 'selisih'" class="grid grid-cols-2 gap-2">
           <button v-for="a in [['+', 'Ditambah'], ['-', 'Dikurangi']]" :key="a[0]" type="button" @click="f.arah = a[0]" :aria-pressed="f.arah === a[0]"
-            :class="['min-h-[44px] rounded-xl border font-semibold', f.arah === a[0] ? 'border-transparent bg-[#C7332F] text-white' : 'border-garis text-teks2']">{{ a[1] }}</button>
+            :class="['min-h-[44px] rounded-xl border font-semibold', f.arah === a[0] ? 'border-transparent bg-isi text-white' : 'border-garis text-teks2']">{{ a[1] }}</button>
         </div>
         <div><label class="label-isian" for="pt-nil">{{ f.mode === 'total' ? 'Jumlah pendapatan per bulan' : 'Besar selisih per bulan' }}</label>
           <input id="pt-nil" v-model="f.nilaiTeks" inputmode="numeric" class="isian text-lg font-bold tabular-nums" placeholder="Contoh: 3500000" />

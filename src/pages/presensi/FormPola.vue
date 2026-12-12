@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/FormPola.vue | v1.2 | Perbaikan 13.6.0: nama tab Setelan baru (Lembaga, Kalender, Logo, Nomor Surat) | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/FormPola.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Lembar ubah/tambah pola tugas. Pola pribadi (employee_id terisi) dipakai untuk jadwal khusus satu pegawai.
 import { ref, watch } from 'vue'
@@ -49,7 +49,7 @@ async function hapus() {
       <div>
         <p class="label-isian">Jenis pola</p>
         <div class="grid gap-2 sm:grid-cols-2">
-          <label v-for="(info, k) in JENIS_POLA" :key="k" :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', f.jenis === k ? 'border-[#C7332F] bg-[#C7332F]/5' : 'border-garis']">
+          <label v-for="(info, k) in JENIS_POLA" :key="k" :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', f.jenis === k ? 'border-utama bg-utama/5' : 'border-garis']">
             <input v-model="f.jenis" type="radio" :value="k" class="mt-1 h-4 w-4 accent-[#C7332F]" />
             <span><span class="block text-sm font-semibold">{{ info.n }}</span><span class="block text-xs text-teks3">{{ info.ket }}</span></span>
           </label>

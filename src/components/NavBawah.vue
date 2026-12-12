@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/NavBawah.vue | v1.5 | Fase 4 – Perbaikan P3 (navigasi bawah 5 menu) | 05/10/2026 -->
+<!-- SIMKA PRO | src/components/NavBawah.vue | v1.6 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Navigasi bawah ala aplikasi Android: 5 menu (Beranda, Jurnal, Presensi, Tugas, Profil).
 // Presensi di tengah tampil sebagai tombol bulat menonjol (seperti tombol QRIS pada aplikasi pembayaran).
@@ -33,8 +33,8 @@ const aktif = (t) => t.ke === '/' ? route.path === '/'
 </template>
 <style scoped>
 .pil.aktif { background: color-mix(in srgb, var(--c) 16%, rgb(var(--permukaan))); }
-.tombol-tengah { background: linear-gradient(145deg, #C7332F 0%, #E0603A 55%, #F08A45 100%);
+.tombol-tengah { background: var(--gradasi-fab);
   box-shadow: 0 10px 22px -8px rgba(199, 51, 47, .65), inset 0 1px 0 rgba(255, 255, 255, .35); }
-.tombol-tengah.aktif { background: linear-gradient(145deg, #A82824 0%, #C7332F 60%, #E0603A 100%); }
+.tombol-tengah.aktif { background: linear-gradient(145deg, rgb(var(--isi-tua)) 0%, rgb(var(--isi)) 70%); }
 :global(html.dark) .tombol-tengah { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8); }
 </style>

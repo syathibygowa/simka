@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/PanelNotifikasi.vue | v1.1 | Fase 7 – Perbaikan uji coba: lonceng hanya belum dibaca | 06/10/2026 -->
+<!-- SIMKA PRO | src/components/PanelNotifikasi.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Lonceng notifikasi. Desktop: panel tarik-turun berisi HANYA notifikasi yang belum dibaca (riwayat lengkap di halaman
 // Notifikasi). Mobile: membuka halaman Notifikasi.
@@ -43,7 +43,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', luar))
           <ItemNotifikasi v-for="n in belum" :key="n.id" :n="n" ringkas @dibuka="buka = false" />
           <li v-if="!belum.length" class="px-4 py-10 text-center text-sm text-teks3">Tidak ada notifikasi baru. Riwayat lengkap ada di halaman Notifikasi.</li>
         </ul>
-        <router-link to="/notifikasi" class="block border-t border-garis py-3 text-center text-sm font-semibold text-merah hover:bg-permukaan2" @click="buka = false">
+        <router-link to="/notifikasi" class="block border-t border-garis py-3 text-center text-sm font-semibold text-utama hover:bg-permukaan2" @click="buka = false">
           Lihat semua notifikasi (riwayat)
         </router-link>
       </div>

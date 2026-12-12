@@ -1,4 +1,4 @@
-/* SIMKA PRO | src/styles/token.css | v3.5 | 14.28.0: warna Rapat (.w-rapat) | 26/10/2026 */
+/* SIMKA PRO | src/styles/token.css | v3.6 | 14.38.3: tiga tema warna (Merah pondok, Hijau pesantren, Biru teduh) | 12/12/2026 */
 /* =====================================================================
    SIMKA PRO · Token warna dan tema
    Semua warna teks sudah diuji kontrasnya (WCAG AA, ≥ 4,5:1) terhadap
@@ -18,6 +18,13 @@
   --gradasi-utama: linear-gradient(135deg, #8E1C19 0%, #C7332F 52%, #B4472A 100%);
   --gradasi-tipis: linear-gradient(135deg, #C7332F, #F39A4E);
   --tab-aktif: #C7332F;        /* label + garis bawah tab aktif — 5,2:1 */
+  /* 14.38.3 — warna TEMA (dapat dipilih tiap pengguna). --merah tetap merah: dipakai untuk galat, bahaya, tanda wajib.
+     --utama : teks/ikon aksen tema (terang: tua; gelap: muda) — ≥ 4,5:1 terhadap permukaan
+     --isi   : isian tombol/lencana berteks putih (sama di terang dan gelap) — ≥ 4,5:1 terhadap putih */
+  --utama: 199 51 47;          /* #C7332F */
+  --isi: 199 51 47;            /* #C7332F */
+  --isi-tua: 142 28 25;        /* #8E1C19 */
+  --gradasi-fab: linear-gradient(145deg, #C7332F 0%, #E0603A 55%, #F08A45 100%);
   color-scheme: light;
 }
 
@@ -34,7 +41,39 @@
   --aksen: 255 170 150;
   --bayang: 0 0 0;
   --gradasi-utama: linear-gradient(135deg, #5C1210 0%, #9E2622 50%, #B9512A 100%);
+  --utama: 255 128 112;        /* #FF8070 — 6,3:1 */
   color-scheme: dark;
+}
+
+/* Tema Hijau pesantren */
+.tema-hijau {
+  --latar: 244 248 245; --permukaan-2: 235 243 238; --garis: 214 228 219; --bayang: 22 64 44;
+  --utama: 23 113 74; --isi: 23 113 74; --isi-tua: 13 74 48;          /* #17714A — 5,9:1 */
+  --tab-aktif: #17714A;
+  --gradasi-utama: linear-gradient(135deg, #0D4A30 0%, #17714A 52%, #22805A 100%);
+  --gradasi-tipis: linear-gradient(135deg, #17714A, #D9A62B);
+  --gradasi-fab: linear-gradient(145deg, #17714A 0%, #1F8A5B 55%, #3AA172 100%);
+}
+.dark.tema-hijau {
+  --latar: 13 20 16; --permukaan: 21 30 25; --permukaan-2: 29 41 34; --garis: 46 62 53;
+  --teks: 236 245 239; --teks-2: 194 212 201; --teks-3: 156 178 165; --bayang: 0 0 0;
+  --utama: 111 207 155; --tab-aktif: #6FCF9B;                          /* #6FCF9B — 8,9:1 */
+  --gradasi-utama: linear-gradient(135deg, #0A3622 0%, #145C3B 50%, #1D7A50 100%);
+}
+/* Tema Biru teduh */
+.tema-biru {
+  --latar: 243 246 251; --permukaan-2: 234 240 248; --garis: 213 223 237; --bayang: 22 44 84;
+  --utama: 29 91 166; --isi: 29 91 166; --isi-tua: 18 60 112;          /* #1D5BA6 — 6,6:1 */
+  --tab-aktif: #1D5BA6;
+  --gradasi-utama: linear-gradient(135deg, #123C70 0%, #1D5BA6 52%, #2C72C2 100%);
+  --gradasi-tipis: linear-gradient(135deg, #1D5BA6, #2BA36B);
+  --gradasi-fab: linear-gradient(145deg, #1D5BA6 0%, #2667B8 55%, #3B82D0 100%);
+}
+.dark.tema-biru {
+  --latar: 12 17 26; --permukaan: 20 27 39; --permukaan-2: 28 37 52; --garis: 45 57 78;
+  --teks: 236 241 248; --teks-2: 196 207 223; --teks-3: 158 173 194; --bayang: 0 0 0;
+  --utama: 127 176 238; --tab-aktif: #7FB0EE;                          /* #7FB0EE — 8,1:1 */
+  --gradasi-utama: linear-gradient(135deg, #0E2D55 0%, #1A4C8C 50%, #2563AE 100%);
 }
 
 /* ---------------------------------------------------------------------
@@ -42,7 +81,7 @@
    dan --c2 (warna pasangan untuk kartu statistik). Nilai tema gelap lebih
    terang agar tetap kontras di latar gelap.
    --------------------------------------------------------------------- */
-.w-beranda    { --c: #C7332F; --c2: #E07A2E; }
+.w-beranda    { --c: rgb(var(--utama)); --c2: #E07A2E; }   /* 14.38.3: mengikuti warna tema */
 .w-presensi   { --c: #1E7D4F; --c2: #0B7F81; }
 .w-pegawai    { --c: #2F5FA8; --c2: #3B4CB0; }
 .w-santri     { --c: #0B7F81; --c2: #2F5FA8; }
@@ -89,7 +128,7 @@
 .w-arsip      { --c: #5B4636; --c2: #2F5D50; }   /* cokelat arsip — arsip tahun ajaran, 9,1:1 */
 .w-rapat      { --c: #3F51B5; --c2: #0E7C86; }   /* biru indigo — rapat, 6,4:1 */
 
-.dark .w-beranda    { --c: #FF8A7A; --c2: #FFB074; }
+.dark .w-beranda    { --c: rgb(var(--utama)); --c2: #FFB074; }
 .dark .w-presensi   { --c: #5BD69A; --c2: #4FD1D3; }
 .dark .w-pegawai    { --c: #8AB4F8; --c2: #9AA6FF; }
 .dark .w-santri     { --c: #4FD1D3; --c2: #8AB4F8; }

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabKetentuanGaji.vue | v1.3 | Fase 11 – Tahap 6 Keterangan pengelola gaji yang ditunjuk superadmin | 11/10/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabKetentuanGaji.vue | v1.4 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
 <script setup>
 // Ketentuan gaji. Pengelola gaji (superadmin dan yang ditunjuk bertingkat kelola) mengubah; pembaca gaji hanya melihat.
 //  • Slip di akun pegawai: bawaan NONAKTIF (arahan yayasan). Bila nonaktif, menu Gaji tidak tampil bagi pegawai;
@@ -85,7 +85,7 @@ async function simpan(pesan = 'Ketentuan gaji tersimpan.') {
         <div class="flex-1"><p class="text-sm font-bold">Berlakukan potongan kehadiran</p>
           <p class="text-xs text-teks3">{{ f.potong_kehadiran ? 'Aktif: potongan masuk ke periode gaji yang dibuat atau dihitung ulang.' : 'Nonaktif: kehadiran per tugas hanya tampil sebagai perkiraan di rincian gaji. Aktifkan setelah data absensi dan jurnal terisi rutin.' }}</p></div>
         <button v-if="boleh" role="switch" :aria-checked="!!f.potong_kehadiran" @click="f.potong_kehadiran = !f.potong_kehadiran" aria-label="Berlakukan potongan kehadiran"
-          :class="['relative h-8 w-14 shrink-0 rounded-full transition', f.potong_kehadiran ? 'bg-[#C7332F]' : 'bg-garis']">
+          :class="['relative h-8 w-14 shrink-0 rounded-full transition', f.potong_kehadiran ? 'bg-isi' : 'bg-garis']">
           <span :class="['absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all', f.potong_kehadiran ? 'left-7' : 'left-1']" /></button>
       </div>
       <label v-for="s in SAKELAR" :key="s.k" class="flex min-h-[44px] items-center gap-3">
