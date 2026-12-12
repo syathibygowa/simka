@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/menu.js | v4.7 | 14.33.0: menu Arsip Tahun Ajaran menjadi Arsip | 30/10/2026
+// SIMKA PRO | src/lib/menu.js | v4.8 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026
 // Daftar menu SIMKA PRO, dikelompokkan: Utama, Presensi, Layanan Pegawai (milik setiap pegawai),
 // Kepegawaian (pengelolaan data), Santri, Fungsional, Layanan, Administrasi, Sistem. Setiap menu memiliki ikon Phosphor (duotone) dan
 // warna sendiri (kelas .w-* di token.css). "fase" menandai menu yang dibangun
@@ -107,12 +107,12 @@ export const MENU = [
 ]
 
 // Navigasi bawah (mobile) — empat tab seperti aplikasi Android
-/** Navigasi bawah HP: 5 menu, Presensi di tengah sebagai tombol utama yang menonjol. */
+/** Navigasi bawah HP (14.38.5): Beranda · Semua menu · Presensi (tombol tengah) · Notifikasi · Profil. Jurnal ada di Menu Utama. */
 export const NAV_BAWAH = [
   { kode: 'beranda',  nama: 'Beranda',  ikon: PhHouse,       warna: 'beranda',   ke: '/' },
-  { kode: 'jurnal',   nama: 'Jurnal',   ikon: PhNotebook,    warna: 'tatausaha', ke: '/jurnal' },
+  { kode: 'tugas',    nama: 'Semua menu', ikon: PhSquaresFour, warna: 'tugas',   ke: '/tugas' },
   { kode: 'presensi', nama: 'Presensi', ikon: PhFingerprint, warna: 'presensi',  ke: '/presensi', utama: true },
-  { kode: 'tugas',    nama: 'Tugas',    ikon: PhSquaresFour, warna: 'tugas',     ke: '/tugas' },
+  { kode: 'notifikasi', nama: 'Notifikasi', ikon: PhBell,  warna: 'notifikasi', ke: '/notifikasi' },
   { kode: 'profil',   nama: 'Profil',   ikon: PhUserCircle,  warna: 'profil',    ke: '/profil' },
 ]
 

@@ -1,11 +1,12 @@
-<!-- SIMKA PRO | src/components/NavBawah.vue | v1.6 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/NavBawah.vue | v1.7 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026 -->
 <script setup>
-// Navigasi bawah ala aplikasi Android: 5 menu (Beranda, Jurnal, Presensi, Tugas, Profil).
+// Navigasi bawah ala aplikasi Android: 5 menu (Beranda, Semua menu, Presensi, Notifikasi, Profil); lencana belum dibaca pada Notifikasi.
 // Presensi di tengah tampil sebagai tombol bulat menonjol (seperti tombol QRIS pada aplikasi pembayaran).
 import { useRoute } from 'vue-router'
 import { NAV_BAWAH } from '@/lib/menu'
-const route = useRoute()
-const BUKAN_TUGAS = ['/', '/jurnal', '/presensi', '/profil']
+import { useNotifikasi } from '@/stores/notifikasi'
+const route = useRoute(); const notif = useNotifikasi()
+const BUKAN_TUGAS = ['/', '/notifikasi', '/presensi', '/profil']
 const aktif = (t) => t.ke === '/' ? route.path === '/'
   : t.kode === 'tugas' ? !BUKAN_TUGAS.some((p) => (p === '/' ? route.path === '/' : route.path.startsWith(p)))
   : route.path.startsWith(t.ke)
@@ -22,8 +23,10 @@ const aktif = (t) => t.ke === '/' ? route.path === '/'
           <span :class="['text-[11px] leading-none', aktif(t) ? 'font-bold text-teks' : 'font-semibold text-teks2']">{{ t.nama }}</span>
         </router-link>
         <router-link v-else :to="t.ke" class="flex h-[68px] flex-col items-center justify-center gap-1" :aria-current="aktif(t) ? 'page' : undefined">
-          <span :class="['pil grid h-8 w-14 place-items-center rounded-full transition', aktif(t) && 'aktif']">
+          <span :class="['pil relative grid h-8 w-14 place-items-center rounded-full transition', aktif(t) && 'aktif']">
             <component :is="t.ikon" :size="24" :weight="aktif(t) ? 'fill' : 'duotone'" :style="{ color: aktif(t) ? 'var(--c)' : undefined }" :class="!aktif(t) && 'text-teks2'" />
+            <span v-if="t.kode === 'notifikasi' && notif.belumDibaca" class="absolute right-1.5 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#C7332F] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-permukaan"
+              :aria-label="`${notif.belumDibaca} notifikasi belum dibaca`">{{ notif.belumDibaca > 99 ? '99+' : notif.belumDibaca }}</span>
           </span>
           <span :class="['text-[11px] leading-none', aktif(t) ? 'font-bold text-teks' : 'font-medium text-teks2']">{{ t.nama }}</span>
         </router-link>

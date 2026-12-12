@@ -1,4 +1,4 @@
-// SIMKA PRO | src/router/index.js | v3.39 | 14.33.0: judul halaman Arsip | 30/10/2026
+// SIMKA PRO | src/router/index.js | v3.40 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026
 // Router berbasis hash (cocok untuk GitHub Pages). meta.cetak menampilkan tombol cetak
 // di bilah atas; meta.peran membatasi halaman untuk peran tertentu; meta.menu/meta.izin/meta.boleh mengikuti Hak Akses.
 import { createRouter, createWebHashHistory } from 'vue-router'
@@ -22,7 +22,7 @@ const routes = [
     children: [
       { path: '', component: () => import('@/pages/beranda/Beranda.vue'), meta: { judul: 'Beranda' } },
       { path: 'notifikasi', component: () => import('@/pages/notifikasi/Notifikasi.vue'), meta: { judul: 'Notifikasi', kembali: '/' } },
-      { path: 'tugas', component: () => import('@/pages/umum/Tugas.vue'), meta: { judul: 'Tugas dan menu' } },
+      { path: 'tugas', component: () => import('@/pages/umum/Tugas.vue'), meta: { judul: 'Semua menu' } },
       { path: 'profil', component: () => import('@/pages/profil/Profil.vue'), meta: { judul: 'Profil' } },
       { path: 'profil/data', component: () => import('@/pages/profil/DataSaya.vue'), meta: { judul: 'Data Kepegawaian Saya', kembali: '/profil' } },
       { path: 'profil/rekam', component: () => import('@/pages/pegawai/RekamPegawai.vue'), meta: { judul: 'Rekam Kepegawaian Saya', kembali: '/profil' } },

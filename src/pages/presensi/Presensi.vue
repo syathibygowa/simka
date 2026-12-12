@@ -1,10 +1,11 @@
-<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.7 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.8 | 14.38.5: navigasi bawah baru, halaman Semua menu, penanda akurasi GPS | 12/12/2026 -->
 <script setup>
 // Halaman presensi pegawai (Bagian 9 blueprint): kartu lokasi besar, satu tombol bulat,
 // selfie wajib dari kamera langsung dengan watermark, dan deretan sesi hari ini.
 // Alur: baca GPS → periksa lokasi di server → (konfirmasi pulang cepat) → (di luar area: pilih & alasan)
 //       → selfie → kirim. Gagal karena sinyal → "Coba lagi" dengan permintaan yang sama (tidak dobel).
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useTema } from '@/stores/tema'
 import { useRouter, useRoute } from 'vue-router'
 import { PhFingerprint, PhMapPin, PhWarningCircle, PhCheckCircle, PhNavigationArrow, PhClock, PhArrowClockwise, PhGearSix, PhCalendarStar, PhHourglassMedium, PhXCircle, PhInfo } from '@phosphor-icons/vue'
 import { useDataPresensi } from '@/stores/presensi'
@@ -41,9 +42,18 @@ onBeforeUnmount(() => { clearInterval(detak); if (pantau !== null) navigator.geo
 
 // Akurasi GPS: ≤ AKURASI_BAIK langsung dipakai; > AKURASI_MAKS dianggap lokasi kasar (menara seluler/Wi-Fi, bisa meleset
 // ratusan meter sampai beberapa km) sehingga tidak dipakai untuk memutuskan "di luar area" tanpa persetujuan pegawai.
+const tema = useTema()
 const AKURASI_BAIK = 30; const AKURASI_MAKS = 100; const TUNGGU_GPS = 20000
 const menungguGps = ref(false)
 const lokasi = computed(() => posisi.value ? titikTerdekat(dp.titik, posisi.value.lat, posisi.value.lng) : null)
+const akurasiTampil = computed(() => {
+  const a = posisi.value?.akurasi; if (a == null) return null
+  const g = tema.gelap
+  if (a <= 15) return { garis: 4, n: 'Sangat baik', warna: g ? '#5BD69A' : '#1A7A4F' }
+  if (a <= AKURASI_BAIK) return { garis: 3, n: 'Baik', warna: g ? '#5BD69A' : '#1A7A4F' }
+  if (a <= AKURASI_MAKS) return { garis: 2, n: 'Cukup, tunggu sebentar', warna: g ? '#F2C24B' : '#94600F' }
+  return { garis: 1, n: 'Lemah', warna: g ? '#FF8A7A' : '#B42A26' }
+})
 const kartuLokasi = computed(() => {
   if (galatGps.value) return { w: 'beranda', ikon: PhWarningCircle, judul: 'Lokasi tidak terbaca', ket: galatGps.value }
   if (!posisi.value) return { w: 'hakakses', ikon: PhNavigationArrow, judul: 'Membaca lokasi…', ket: 'Tunggu sebentar, GPS sedang mencari posisi Anda.' }
@@ -177,10 +187,17 @@ const PILIHAN = [{ k: 'hadir', n: 'Hadir (tugas/dinas di luar)' }, { k: 'izin', 
         </div>
 
         <div :class="['kartu flex items-start gap-3 p-4', 'w-' + kartuLokasi.w]" role="status" aria-live="polite">
-          <span class="chip-ikon h-12 w-12 rounded-2xl"><component :is="kartuLokasi.ikon" :size="28" weight="duotone" /></span>
+          <span class="ikon-3d h-12 w-12 rounded-2xl"><component :is="kartuLokasi.ikon" :size="28" weight="duotone" /></span>
           <div class="min-w-0 flex-1">
             <p class="text-lg font-extrabold leading-tight" style="color: var(--c)">{{ kartuLokasi.judul }}</p>
             <p class="text-sm text-teks2">{{ kartuLokasi.ket }}</p>
+            <!-- 14.38.5: penanda akurasi GPS (4 garis) -->
+            <div v-if="akurasiTampil" class="mt-2.5">
+              <p class="flex justify-between text-xs font-bold text-teks2"><span>Akurasi GPS ±{{ posisi.akurasi }} m</span><span :style="{ color: akurasiTampil.warna }">{{ akurasiTampil.n }}</span></p>
+              <div class="mt-1.5 grid grid-cols-4 gap-1" aria-hidden="true">
+                <span v-for="i in 4" :key="i" class="h-1.5 rounded-full" :style="{ background: i <= akurasiTampil.garis ? akurasiTampil.warna : 'rgb(var(--garis))' }" />
+              </div>
+            </div>
           </div>
           <button v-if="galatGps" class="tombol-ikon" @click="mulaiGps" aria-label="Baca ulang lokasi"><PhArrowClockwise :size="22" /></button>
         </div>
