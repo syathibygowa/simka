@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/izin/LembarPeriodeLibur.vue | v1.1 | 14.5.0: cara penentuan bersyarat atau bertingkat (lama libur sesuai syarat) | 18/10/2026 -->
+<!-- SIMKA PRO | src/pages/izin/LembarPeriodeLibur.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Buat/ubah periode libur: nama, jenis, waktu pulang dan batas kembali, rentang hitung kehadiran, sasaran (jenjang,
 // putra/putri), dan syarat yang dapat diatur (kosongkan kolom bila syarat itu tidak dipakai).
@@ -124,7 +124,7 @@ async function simpan() {
             <input :id="'sy-' + s.k" v-model="f.syarat[s.k]" type="number" min="0" :max="s.s === '%' ? 100 : 600" class="isian tabular-nums" placeholder="Tidak dipakai" />
           </div>
         </div>
-        <label class="mt-3 flex items-center gap-2 text-sm"><input v-model="f.syarat.abaikan_izin_sakit" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Izin dan sakit tidak mengurangi persentase kehadiran</label>
+        <label class="mt-3 flex items-center gap-2 text-sm"><input v-model="f.syarat.abaikan_izin_sakit" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Izin dan sakit tidak mengurangi persentase kehadiran</label>
       </fieldset>
       <textarea v-model="f.catatan" rows="2" class="isian" placeholder="Catatan (opsional)" aria-label="Catatan periode" />
       <button class="tombol-utama w-full" :disabled="proses" @click="simpan"><PhFloppyDisk :size="20" weight="duotone" /> {{ proses ? 'Menyimpan…' : 'Simpan periode' }}</button>

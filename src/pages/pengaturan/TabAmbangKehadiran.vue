@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabAmbangKehadiran.vue | v1.0 | 14.3.0: pengaturan ambang warna kehadiran | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabAmbangKehadiran.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Ambang kehadiran: baris pegawai/santri dengan persentase kehadiran di bawah batas diwarnai merah otomatis
 // (laporan kehadiran, rekap absensi, rekap per mapel, lembar nilai). Warna dapat ikut pada cetakan dan unduhan Excel.
@@ -27,11 +27,11 @@ const contoh = [96, 84, 78, 61]
       <div><label class="label-isian" for="ab-san">Batas kehadiran santri (%)</label><input id="ab-san" v-model="f.batas_santri" type="number" min="1" max="100" class="isian tabular-nums" /></div>
     </div>
     <div class="mt-3 space-y-2">
-      <label class="flex min-h-[52px] items-center gap-3 rounded-xl border border-garis px-3 text-sm"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 shrink-0 accent-[#C7332F]" />
+      <label class="flex min-h-[52px] items-center gap-3 rounded-xl border border-garis px-3 text-sm"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 shrink-0 accent-[var(--tab-aktif)]" />
         <span><b>Aktifkan warna otomatis</b><span class="block text-xs text-teks3">Matikan bila tidak ingin ada pewarnaan sama sekali.</span></span></label>
-      <label :class="['flex min-h-[52px] items-center gap-3 rounded-xl border border-garis px-3 text-sm', !f.aktif && 'opacity-50']"><input v-model="f.cetak" type="checkbox" class="h-5 w-5 shrink-0 accent-[#C7332F]" :disabled="!f.aktif" />
+      <label :class="['flex min-h-[52px] items-center gap-3 rounded-xl border border-garis px-3 text-sm', !f.aktif && 'opacity-50']"><input v-model="f.cetak" type="checkbox" class="h-5 w-5 shrink-0 accent-[var(--tab-aktif)]" :disabled="!f.aktif" />
         <span><b>Warna ikut pada cetakan</b><span class="block text-xs text-teks3">Baris terkait berlatar merah muda di dokumen F4 (perlu printer berwarna; di printer hitam-putih tampil abu-abu).</span></span></label>
-      <label :class="['flex min-h-[52px] items-center gap-3 rounded-xl border border-garis px-3 text-sm', !f.aktif && 'opacity-50']"><input v-model="f.unduh" type="checkbox" class="h-5 w-5 shrink-0 accent-[#C7332F]" :disabled="!f.aktif" />
+      <label :class="['flex min-h-[52px] items-center gap-3 rounded-xl border border-garis px-3 text-sm', !f.aktif && 'opacity-50']"><input v-model="f.unduh" type="checkbox" class="h-5 w-5 shrink-0 accent-[var(--tab-aktif)]" :disabled="!f.aktif" />
         <span><b>Warna ikut pada unduhan Excel</b><span class="block text-xs text-teks3">Baris terkait berlatar merah muda di berkas .xlsx.</span></span></label>
     </div>
     <div class="mt-4 rounded-xl border border-garis p-3">

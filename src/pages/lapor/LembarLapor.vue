@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/lapor/LembarLapor.vue | v1.0 | Fase 6 – Tahap 4 Lapor ke bidang dan dasbor ringkasan | 06/10/2026 -->
+<!-- SIMKA PRO | src/pages/lapor/LembarLapor.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Kirim laporan ke bidang terkait: kategori (menentukan penerima; Akademik/Lainnya dipilih pelapor), santri terkait
 // (cari semua santri, hanya untuk menandai nama), lokasi, waktu kejadian (bawaan saat ini), uraian, foto, mendesak,
@@ -83,7 +83,7 @@ async function kirim() {
         <img v-if="pratinjau" :src="pratinjau" alt="Foto laporan" class="h-20 w-28 rounded-xl object-cover" />
         <label class="tombol-garis cursor-pointer"><PhCamera :size="20" weight="duotone" /> {{ pratinjau ? 'Ganti foto' : 'Foto (opsional)' }}<input type="file" accept="image/*" capture="environment" class="sr-only" @change="pilihFoto" /></label>
       </div>
-      <label class="flex min-h-[44px] items-center gap-3 rounded-xl bg-permukaan2 px-3 text-sm"><input v-model="isi.mendesak" type="checkbox" class="h-5 w-5 accent-[#C7332F]" />
+      <label class="flex min-h-[44px] items-center gap-3 rounded-xl bg-permukaan2 px-3 text-sm"><input v-model="isi.mendesak" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" />
         <PhSiren :size="20" weight="duotone" class="text-merah" /><span><b>Mendesak</b><span class="block text-xs text-teks3">Seluruh anggota unit penerima mendapat notifikasi merah.</span></span></label>
       <label v-if="lp.hak.anonim_diizinkan" class="flex min-h-[44px] items-center gap-3 rounded-xl bg-permukaan2 px-3 text-sm"><input v-model="isi.anonim" type="checkbox" class="h-5 w-5 accent-[#6D44B8]" />
         <PhMaskHappy :size="20" weight="duotone" /><span><b>Kirim sebagai anonim</b><span class="block text-xs text-teks3">Nama Anda disembunyikan dari penerima (hanya superadmin yang dapat melihat). Anda tetap menerima kabar tindak lanjut.</span></span></label>

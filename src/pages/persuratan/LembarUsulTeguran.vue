@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/persuratan/LembarUsulTeguran.vue | v1.0 | 14.1.0: usul Surat Teguran (pegawai, saran tingkat, pelanggaran, ringkasan kehadiran) | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/persuratan/LembarUsulTeguran.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Lembar usul SP oleh Kepala Bidang (atau pemegang fitur Surat teguran):
 //   1. pilih pegawai (anggota unit yang dipimpinnya; tingkat Kelola: semua pegawai), tampil SP aktif dan saran tingkat berikutnya
@@ -130,7 +130,7 @@ async function kirim() {
           <p class="label-isian">Pelanggaran <span class="text-merah">*</span></p>
           <div class="grid gap-1.5 sm:grid-cols-2">
             <label v-for="k in tg.set?.kategori || []" :key="k" :class="['flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 text-sm', f.kategori.includes(k) ? 'border-[#C7332F] font-semibold' : 'border-garis']">
-              <input type="checkbox" class="h-5 w-5 accent-[#C7332F]" :checked="f.kategori.includes(k)" @change="ubahKategori(k)" /> {{ k }}</label>
+              <input type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" :checked="f.kategori.includes(k)" @change="ubahKategori(k)" /> {{ k }}</label>
           </div>
         </div>
         <div><label class="label-isian" for="sp-uraian">Uraian pelanggaran <span class="text-merah">*</span></label>
@@ -139,7 +139,7 @@ async function kirim() {
 
         <!-- 4. Periode dan kehadiran -->
         <div class="kartu w-presensi space-y-3 p-4">
-          <label class="flex min-h-[44px] cursor-pointer items-center gap-3 font-semibold"><input v-model="f.presensi" type="checkbox" class="h-5 w-5 accent-[#C7332F]" />
+          <label class="flex min-h-[44px] cursor-pointer items-center gap-3 font-semibold"><input v-model="f.presensi" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" />
             <PhChartBar :size="20" weight="duotone" style="color: var(--c)" /> Sertakan ringkasan kehadiran dari data presensi</label>
           <div class="grid grid-cols-2 gap-3"><InputTanggal v-model="f.mulai" label="Periode dari" /><InputTanggal v-model="f.selesai" label="Sampai" /></div>
           <p v-if="memuatRingkas" class="text-sm text-teks3">Menghitung ringkasan kehadiran…</p>

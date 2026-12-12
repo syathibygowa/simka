@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/akun/Verifikasi.vue | v1.4 | 14.2.0: tombol WhatsApp hijau | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/akun/Verifikasi.vue | v1.5 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Verifikasi pendaftaran dan pengelolaan akun pegawai (admin dengan izin, superadmin).
 import { ref, computed, onMounted } from 'vue'
@@ -276,7 +276,7 @@ const tutupSemua = () => { v.value = null; k.value = null; hasil.value = null }
           <div v-if="fPeran.peran === 'admin'">
             <p class="label-isian">Izin admin</p>
             <label v-for="z in akun.izinTersedia" :key="z.kode" class="flex min-h-[44px] items-start gap-3 rounded-xl px-2 py-2.5 hover:bg-permukaan2">
-              <input v-model="fPeran.izin" type="checkbox" :value="z.kode" class="mt-0.5 h-5 w-5 shrink-0 accent-[#C7332F]" /><span class="leading-snug">{{ tanpaFase(z.nama) }}</span></label>
+              <input v-model="fPeran.izin" type="checkbox" :value="z.kode" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--tab-aktif)]" /><span class="leading-snug">{{ tanpaFase(z.nama) }}</span></label>
           </div>
           <button class="tombol-utama w-full" :disabled="proses" @click="simpanPeran"><PhShieldCheck :size="20" weight="duotone" /> {{ proses ? 'Menyimpan…' : 'Simpan peran' }}</button>
         </div>

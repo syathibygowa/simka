@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/hakakses/TabRekapJabatan.vue | v2.1 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/hakakses/TabRekapJabatan.vue | v2.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Rekap hak akses fitur dalam satu tabel centang (khusus superadmin):
 //   baris = fitur (dengan menu yang dikendalikan), kolom = jabatan fungsional / jabatan struktural / bidang,
@@ -77,7 +77,7 @@ const lebarKol = computed(() => (sasaran.value.length ? Math.max(3.5, Math.min(1
           <PhMagnifyingGlass :size="20" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-teks3" />
           <input v-model="cari" type="search" class="isian pl-11" :placeholder="mode === 'bidang' ? 'Cari bidang/unit' : 'Cari jabatan, mis. muhaffizh, musyrif, kepala bidang'" aria-label="Cari" />
         </div>
-        <label class="tombol-garis cursor-pointer px-3 text-sm"><input v-model="ringkas" type="checkbox" class="h-4 w-4 accent-[#C7332F]" /> Hanya yang punya aturan</label>
+        <label class="tombol-garis cursor-pointer px-3 text-sm"><input v-model="ringkas" type="checkbox" class="h-4 w-4 accent-[var(--tab-aktif)]" /> Hanya yang punya aturan</label>
         <button class="tombol-utama min-h-[44px] px-4 text-sm" :disabled="!sasaran.length" @click="pratinjau = true"><PhPrinter :size="18" weight="duotone" /> Cetak ceklist</button>
       </div>
       <p class="mt-2 text-xs text-teks3">L = Lihat · U = Input/ubah · K = Kelola. {{ mode === 'bidang' ? 'Aturan bidang menambah (✓) atau membatasi (✕) akses seluruh pegawai di bidang/unit tersebut beserta cabangnya.' : 'Akses ini dimiliki setiap pegawai yang memegang jabatan tersebut. Sel bertanda (bawaan) mengikuti kolom Semua pegawai; ✕ Tidak ada berarti bawaan ditimpa.' }}

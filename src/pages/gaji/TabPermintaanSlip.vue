@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabPermintaanSlip.vue | v1.0 | Fase 11 – Tahap 4 Permintaan slip dari pegawai | 11/10/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabPermintaanSlip.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Permintaan slip gaji dari pegawai (diajukan lewat Profil bila slip tidak ditampilkan di akun pegawai).
 // Pengelola gaji menanggapi: bukakan slip di akun pegawai itu, siapkan slip tercetak, atau tolak dengan alasan.
@@ -32,7 +32,7 @@ async function tanggapi(x, aksi) {
     <div class="mb-4 flex flex-wrap items-center gap-2">
       <p class="min-w-[220px] flex-1 text-sm text-teks3">Bila slip tidak ditampilkan di akun pegawai, pegawai dapat meminta slipnya dari Profil. Bukakan slip untuk pegawai itu saja,
         atau siapkan versi tercetak.</p>
-      <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold"><input type="checkbox" v-model="semua" class="h-5 w-5 accent-[#C7332F]" /> Tampilkan yang sudah ditanggapi</label>
+      <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold"><input type="checkbox" v-model="semua" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Tampilkan yang sudah ditanggapi</label>
     </div>
     <p v-if="memuat" class="kartu p-8 text-center text-sm text-teks3">Memuat…</p>
     <div v-else-if="!tampil.length" class="kartu w-gaji flex flex-col items-center gap-3 p-8 text-center">

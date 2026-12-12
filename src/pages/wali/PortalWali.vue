@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/wali/PortalWali.vue | v2.0 | Perbaikan 13.5.0: desain ulang (kepala lebih tinggi, nama lengkap anak, tombol keluar, menu samping desktop) | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/wali/PortalWali.vue | v2.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Kerangka Portal Wali (#/wali/:bagian). Terpisah dari tata letak pegawai.
 // HP: bilah aplikasi + navigasi bawah ala Android; desktop: kepala tinggi + menu samping berkelompok (tanpa gulir mendatar).
@@ -195,7 +195,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', segarkanB
       <ul class="space-y-2 px-5">
         <li v-for="a in pw.anak" :key="a.nis">
           <button type="button" :class="['flex min-h-[56px] w-full items-center gap-3 rounded-xl border border-garis p-2.5 text-left', a.nis === pw.aktif.nis ? 'bg-permukaan2' : 'hover:bg-permukaan2']" @click="pilih(a.nis)">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#C7332F] text-sm font-bold text-white">{{ inisial(a.nama) }}</span>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-isi text-sm font-bold text-white">{{ inisial(a.nama) }}</span>
             <span class="min-w-0 flex-1"><span class="block truncate font-semibold">{{ a.nama }}</span>
               <span class="block text-sm text-teks3">NIS {{ a.nis }}<template v-if="a.kelas"> · Kelas {{ a.kelas }}</template></span></span>
             <PhCheckCircle v-if="a.nis === pw.aktif.nis" :size="22" weight="fill" class="shrink-0 text-[#15803D]" aria-label="Sedang dibuka" />
@@ -217,7 +217,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', segarkanB
   <DialogKonfirmasi />
 </template>
 <style scoped>
-.kepala { background: linear-gradient(120deg, #7E1714 0%, #A9241F 38%, #C7332F 70%, #C2541A 100%); box-shadow: 0 6px 24px rgba(94, 20, 18, .22); }
+.kepala { background: var(--gradasi-utama); box-shadow: 0 6px 24px rgba(94, 20, 18, .22); }
 .kilau { position: absolute; inset: -40% -10% auto auto; width: 420px; height: 420px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 196, 120, .30) 0%, transparent 65%); pointer-events: none; }
 .chip-anak { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); }

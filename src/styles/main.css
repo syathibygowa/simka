@@ -1,4 +1,4 @@
-/* SIMKA PRO | src/styles/main.css | v1.8 | 14.38.4: Beranda baru: kepala bertema dan pencarian, banner, Menu Utama geser 3 × 4 ikon 3D | 12/12/2026 */
+/* SIMKA PRO | src/styles/main.css | v1.9 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 */
 @import './token.css';
 @import './cetak.css';
 @tailwind base;
@@ -37,20 +37,12 @@
     color: var(--c);
     background: color-mix(in srgb, var(--c) 14%, rgb(var(--permukaan)));
   }
-  /* 14.38.4: ikon menu timbul (3D) — gradasi putih ke warna menu (--c), kilau atas, bayangan dalam dan bayangan jatuh */
+  /* 14.38.6: ikon menu datar (permintaan pemilik proyek, gaya timbul/3D dibatalkan) — sama dengan .chip-ikon */
   .ikon-3d {
     @apply grid shrink-0 place-items-center;
     color: var(--c);
-    background: linear-gradient(160deg, #FFFFFF 0%, color-mix(in srgb, var(--c) 13%, #FFFFFF) 50%, color-mix(in srgb, var(--c) 32%, #FFFFFF) 100%);
-    box-shadow: inset 0 2px 0 rgb(255 255 255 / .95), inset 0 -3px 0 color-mix(in srgb, var(--c) 26%, transparent),
-                0 9px 14px -6px color-mix(in srgb, var(--c) 60%, transparent);
+    background: color-mix(in srgb, var(--c) 14%, rgb(var(--permukaan)));
   }
-  .ikon-3d svg { filter: drop-shadow(0 2px 1.5px rgb(28 25 23 / .25)); }
-  .dark .ikon-3d {
-    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 36%, rgb(var(--permukaan))) 0%, color-mix(in srgb, var(--c) 16%, rgb(var(--permukaan))) 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), inset 0 -3px 0 rgb(0 0 0 / .28), 0 8px 14px -8px rgb(0 0 0 / .75);
-  }
-  .dark .ikon-3d svg { filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / .5)); }
   .kartu {
     @apply bg-permukaan rounded-kartu border border-garis/70 shadow-kartu;
   }
@@ -128,3 +120,12 @@
 .tk-butir { display: flex; gap: .45em; padding-left: calc(var(--tk-i, 0) * 1.4em); white-space: normal; }
 .tk-tanda { flex: none; min-width: 1.35em; text-align: right; font-variant-numeric: tabular-nums; }
 .tk-isi { flex: 1 1 auto; min-width: 0; white-space: pre-line; }
+
+/* 14.38.6: bilah aplikasi HP berwarna tema di semua halaman (seperti aplikasi Android); tombol di bilah berwarna putih.
+   Hanya tombol pemicu langsung yang diputihkan; isi panel notifikasi yang terbuka tetap berwarna biasa. */
+.kepala-tema { background: var(--gradasi-utama); box-shadow: 0 6px 18px -12px rgb(var(--bayang) / .55); }
+.kepala-tema > .tombol-ikon, .kepala-tema > div > .tombol-ikon, .kepala-tema > button { color: #fff !important; }
+.kepala-tema > .tombol-ikon svg, .kepala-tema > div > .tombol-ikon svg, .kepala-tema > button svg { color: #fff !important; }
+.kepala-tema > .tombol-ikon:hover, .kepala-tema > div > .tombol-ikon:hover, .kepala-tema > button:hover { background: rgb(255 255 255 / .15) !important; }
+.kepala-tema .ring-permukaan { --tw-ring-color: rgb(255 255 255 / .9); }
+.kepala-tema > h1 { color: #fff !important; }

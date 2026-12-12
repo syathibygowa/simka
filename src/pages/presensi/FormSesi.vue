@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/FormSesi.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/FormSesi.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Lembar ubah/tambah sesi: jam, hari, jendela buka, toleransi terlambat, batas datang,
 // presensi pulang (jendela, toleransi cepat pulang, batas), sesi opsional.
@@ -100,7 +100,7 @@ const MENIT_PULANG = [
           <p class="mt-1 text-xs text-teks3">{{ m.ket }}</p></div>
       </div>
 
-      <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.wajib_pulang" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Wajib presensi pulang (rentang kerja dan shift)</label>
+      <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.wajib_pulang" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Wajib presensi pulang (rentang kerja dan shift)</label>
       <div v-if="f.wajib_pulang" class="grid gap-3 sm:grid-cols-3">
         <div v-for="m in MENIT_PULANG" :key="m.k"><label class="label-isian" :for="'ss-' + m.k">{{ m.n }}</label>
           <div class="relative"><input :id="'ss-' + m.k" v-model.number="f[m.k]" type="number" min="0" inputmode="numeric" class="isian pr-16 tabular-nums" />
@@ -111,9 +111,9 @@ const MENIT_PULANG = [
         <div><label class="label-isian" for="ss-ld">Label tombol datang</label><input id="ss-ld" v-model="f.label_datang" class="isian" maxlength="20" /></div>
         <div v-if="f.wajib_pulang"><label class="label-isian" for="ss-lp">Label tombol pulang</label><input id="ss-lp" v-model="f.label_pulang" class="isian" maxlength="20" /></div>
       </div>
-      <label class="flex min-h-[44px] items-start gap-3 font-semibold"><input v-model="f.opsional" type="checkbox" class="mt-0.5 h-5 w-5 accent-[#C7332F]" />
+      <label class="flex min-h-[44px] items-start gap-3 font-semibold"><input v-model="f.opsional" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--tab-aktif)]" />
         <span>Sesi opsional<span class="block text-xs font-normal text-teks3">Tidak dihitung sesi wajib dan tidak dicatat tanpa keterangan bila dilewati (contoh: istirahat).</span></span></label>
-      <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Sesi aktif</label>
+      <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Sesi aktif</label>
 
       <!-- Ringkasan jendela waktu -->
       <div v-if="j" class="rounded-2xl border border-garis bg-permukaan2 p-3 text-sm">

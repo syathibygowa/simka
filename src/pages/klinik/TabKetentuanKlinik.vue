@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/klinik/TabKetentuanKlinik.vue | v1.1 | 14.2.0: sumber rujukan otomatis dari absensi dapat dicentang | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/klinik/TabKetentuanKlinik.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Ketentuan klinik: jam layanan, batas waktu pemeriksaan rujukan (dasar tanda merah), jadwal kontrol bawaan,
 // dan petugas Klinik Putra/Putri. Diubah oleh superadmin, admin ber-izin kelola_klinik, atau hak fitur Klinik tingkat 3.
@@ -126,7 +126,7 @@ async function hapus(p) {
         <input v-model="cari" type="search" class="isian" placeholder="Cari pegawai" aria-label="Cari pegawai" />
         <ul class="max-h-[45dvh] divide-y divide-garis overflow-y-auto rounded-xl border border-garis">
           <li v-for="c in calonTampil" :key="c.id"><label class="flex min-h-[48px] cursor-pointer items-center gap-3 px-3 text-sm hover:bg-permukaan2">
-            <input v-model="pilih" type="radio" :value="c.id" class="h-5 w-5 accent-[#C7332F]" />
+            <input v-model="pilih" type="radio" :value="c.id" class="h-5 w-5 accent-[var(--tab-aktif)]" />
             <span class="min-w-0 flex-1"><b class="block truncate">{{ c.nama }}</b><span class="text-xs text-teks3">{{ c.jenis_kelamin === 'P' ? 'Perempuan' : 'Laki-laki' }}{{ c.medis ? ' · Petugas kesehatan' : '' }}</span></span></label></li>
         </ul>
         <input v-model="catatan" class="isian" placeholder="Keterangan (opsional), contoh: membantu sementara" aria-label="Keterangan" />

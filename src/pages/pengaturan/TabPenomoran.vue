@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabPenomoran.vue | v1.1 | 14.19.0: posisi nomor per bagian dan atur nomor berikutnya | 21/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabPenomoran.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Pengaturan → Penomoran.
 // v1.1: "Posisi nomor per bagian": Yayasan, Pondok, Wustha, dan SMA masing-masing punya urutan sendiri untuk surat biasa
@@ -132,7 +132,7 @@ async function hapusPerihal(p) {
           <template v-if="draf[f.kode]">
             <div class="mb-2 flex flex-wrap items-center gap-2">
               <p class="flex-1 font-semibold">{{ f.nama }}<span v-if="f.per_kop" class="lencana w-jadwal ml-2 align-middle text-xs">per bagian</span></p>
-              <label class="flex items-center gap-2 text-sm font-semibold text-teks2"><input v-model="draf[f.kode].aktif" type="checkbox" class="h-4 w-4 accent-[#C7332F]" /> Aktif</label>
+              <label class="flex items-center gap-2 text-sm font-semibold text-teks2"><input v-model="draf[f.kode].aktif" type="checkbox" class="h-4 w-4 accent-[var(--tab-aktif)]" /> Aktif</label>
             </div>
             <div class="grid gap-2 sm:grid-cols-[1fr_200px_auto]">
               <input v-model="draf[f.kode].pola" class="isian font-mono text-sm" :aria-label="`Pola nomor ${f.nama}`" />

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/klinik/LembarPeriksa.vue | v1.0 | Fase 6 – Tahap 1 Dasar Klinik | 06/10/2026 -->
+<!-- SIMKA PRO | src/pages/klinik/LembarPeriksa.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Catat pemeriksaan/kontrol oleh petugas klinik. Tanpa :kasus = pasien datang sendiri (pilih santri dulu).
 // Isian: keluhan, pemeriksaan (tanda vital), diagnosis, tindakan, obat/terapi (catatan bebas, tanpa daftar obat),
@@ -90,7 +90,7 @@ async function simpan() {
         <div v-if="isi.tindak_lanjut === 'rujuk'"><label class="label-isian" for="pr-rj">Dirujuk ke <span class="text-merah">*</span></label><input id="pr-rj" v-model="isi.rujuk_ke" class="isian" placeholder="Contoh: RSUD Syekh Yusuf Gowa" /></div>
 
         <template v-if="isi.tindak_lanjut && isi.tindak_lanjut !== 'kembali'">
-          <label class="flex min-h-[44px] items-center gap-3 text-sm font-semibold"><input v-model="kontrol" type="checkbox" class="h-5 w-5 accent-[#C7332F]" />
+          <label class="flex min-h-[44px] items-center gap-3 text-sm font-semibold"><input v-model="kontrol" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" />
             <PhCalendarCheck :size="20" weight="duotone" /> Jadwalkan kontrol</label>
           <div v-if="kontrol" class="grid gap-3 sm:grid-cols-2"><InputTanggal v-model="tglKontrol" label="Tanggal kontrol" /><InputJam v-model="jamKontrol" label="Jam" /></div>
         </template>

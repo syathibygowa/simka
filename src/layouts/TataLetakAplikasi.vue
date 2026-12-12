@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/layouts/TataLetakAplikasi.vue | v1.2 | Fase 1 – Perbaikan | 03/10/2026 -->
+<!-- SIMKA PRO | src/layouts/TataLetakAplikasi.vue | v1.3 | 14.38.6: bilah aplikasi HP berwarna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Tata letak responsif: desktop = sidebar + bilah atas; mobile = bilah aplikasi ringkas,
 // navigasi bawah, kartu, FAB, dan bottom sheet (ala aplikasi Android).
@@ -43,7 +43,7 @@ const kembali = () => (history.length > 1 ? router.back() : router.push(route.me
       </header>
 
       <!-- Bilah aplikasi mobile -->
-      <header class="layar-saja sticky top-0 z-20 flex items-center gap-1 border-b border-garis/70 bg-permukaan/95 px-2 backdrop-blur lg:hidden"
+      <header class="kepala-tema layar-saja sticky top-0 z-20 flex items-center gap-1 px-2 text-white lg:hidden"
         style="padding-top: env(safe-area-inset-top); min-height: 60px">
         <button v-if="route.meta.kembali" class="tombol-ikon" @click="kembali" aria-label="Kembali"><PhArrowLeft :size="24" /></button>
         <h1 :class="['min-w-0 flex-1 truncate text-lg font-bold', !route.meta.kembali && 'pl-2']">{{ judul }}</h1>

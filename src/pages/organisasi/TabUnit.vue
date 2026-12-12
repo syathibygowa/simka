@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/organisasi/TabUnit.vue | v1.0 | Fase 1 – Struktur organisasi | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/organisasi/TabUnit.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 import { ref, computed } from 'vue'
 import { PhFloppyDisk, PhTrash } from '@phosphor-icons/vue'
@@ -60,8 +60,8 @@ async function hapus() {
         <div class="grid gap-4 sm:grid-cols-2">
           <div><label class="label-isian" for="un-urut">Urutan tampil</label><input id="un-urut" v-model.number="f.urutan" type="number" min="0" class="isian" /></div>
           <div class="flex flex-col justify-end gap-1">
-            <label v-if="f.jenis === 'bidang'" class="flex min-h-[40px] items-center gap-3 font-semibold"><input v-model="f.prioritas" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Bidang prioritas</label>
-            <label v-if="f.jenis !== 'pimpinan'" class="flex min-h-[40px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Aktif</label>
+            <label v-if="f.jenis === 'bidang'" class="flex min-h-[40px] items-center gap-3 font-semibold"><input v-model="f.prioritas" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Bidang prioritas</label>
+            <label v-if="f.jenis !== 'pimpinan'" class="flex min-h-[40px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Aktif</label>
           </div>
         </div>
         <div class="flex gap-2">

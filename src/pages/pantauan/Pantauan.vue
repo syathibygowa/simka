@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pantauan/Pantauan.vue | v2.8 | 14.36.0: pembaruan langsung dihentikan saat kartu ditutup (hemat beban server) | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/pantauan/Pantauan.vue | v2.9 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Layar Pantauan (Blueprint Bagian 28) berbentuk SLIDE layar penuh untuk presentasi dan SmartTV.
 //   Dibuka dari tombol "Layar Pantauan" di Beranda (bukan menu). Slide: Santri, Pegawai, SMP, SMA, Tahfizh, Hafalan, Asrama,
@@ -151,7 +151,7 @@ const kendali = ref(false) // HP: saringan dan tombol disembunyikan agar slide l
     <!-- Bilah atas -->
     <header class="flex flex-wrap items-center gap-2 border-b border-garis bg-permukaan px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] lg:px-5">
       <button class="tombol-ikon" aria-label="Kembali ke Beranda" @click="keluar"><PhArrowLeft :size="22" /></button>
-      <LogoSimka :size="34" class="hidden text-[#C7332F] sm:block dark:text-[#FF8070]" />
+      <LogoSimka :size="34" class="hidden text-utama sm:block" />
       <div class="min-w-0 flex-1">
         <p class="truncate text-base font-extrabold leading-tight lg:text-xl">Layar Pantauan<span v-if="aktif" class="font-semibold text-teks2"> · {{ aktif.judul }}</span></p>
         <p class="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs text-teks2 lg:text-sm">

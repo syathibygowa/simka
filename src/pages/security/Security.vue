@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/security/Security.vue | v1.2 | Fase 7 – Tahap 3 Libur santri | 06/10/2026 -->
+<!-- SIMKA PRO | src/pages/security/Security.vue | v1.3 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Menu Security (Blueprint Bagian 24).
 //   Gerbang   : cari santri (hijau/merah), siap keluar hari ini, catatan hari ini
@@ -79,7 +79,7 @@ async function simpan() {
           <div><label class="label-isian" for="sc-tp">Ingatkan titipan belum diambil setelah (hari)</label><input id="sc-tp" v-model="atur.pengingat_titipan_hari" type="number" min="1" max="30" class="isian tabular-nums" /></div>
         </div>
         <div class="rounded-2xl border border-garis p-3">
-          <label class="flex items-center gap-2 text-sm font-semibold"><input v-model="atur.jadwal_kunjungan_aktif" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Aktifkan jadwal kunjungan orang tua</label>
+          <label class="flex items-center gap-2 text-sm font-semibold"><input v-model="atur.jadwal_kunjungan_aktif" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Aktifkan jadwal kunjungan orang tua</label>
           <p class="mt-1 text-xs text-teks3">Bila tidak diaktifkan, kunjungan bebas. Bila diaktifkan, kunjungan di luar jadwal tetap dicatat dan ditandai.</p>
           <div v-if="atur.jadwal_kunjungan_aktif" class="mt-3 space-y-3">
             <div class="flex flex-wrap gap-2" role="group" aria-label="Hari kunjungan">

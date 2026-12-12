@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/TabJadwal.vue | v1.1 | Perbaikan 13.6.0: sub-tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/TabJadwal.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Jadwal per pegawai: pola dari jabatan (otomatis) dapat disesuaikan per orang —
 // memegang sebagian sesi, dinonaktifkan, ditambah pola lain, atau jadwal khusus pribadi.
@@ -151,11 +151,11 @@ const SARING = [{ k: 'semua', n: 'Semua' }, { k: 'kosong', n: 'Belum berjadwal' 
             <span :class="['lencana', 'w-' + SUMBER_JADWAL[j.sumber].w]">{{ SUMBER_JADWAL[j.sumber].n }}</span>
           </div>
           <label class="mt-2 flex min-h-[40px] items-center gap-2.5 text-sm font-semibold">
-            <input type="checkbox" class="h-5 w-5 accent-[#C7332F]" :checked="j.aktif" :disabled="!bolehUbah" @change="ubahJadwal(j, { aktif: $event.target.checked })" /> Pola ini berlaku untuk pegawai</label>
+            <input type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" :checked="j.aktif" :disabled="!bolehUbah" @change="ubahJadwal(j, { aktif: $event.target.checked })" /> Pola ini berlaku untuk pegawai</label>
           <ul v-if="j.aktif" class="mt-1 space-y-1">
             <li v-for="s in atur.sesiPola(j.pattern_id).filter((x) => x.aktif)" :key="s.id" class="flex items-center gap-2">
               <label class="flex min-h-[40px] flex-1 items-center gap-2.5 text-sm">
-                <input type="checkbox" class="h-5 w-5 accent-[#C7332F]" :disabled="!bolehUbah" :checked="!j.sesi_dipegang?.length || j.sesi_dipegang.includes(s.id)" @change="pegangSesi(j, s.id, $event.target.checked)" />
+                <input type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" :disabled="!bolehUbah" :checked="!j.sesi_dipegang?.length || j.sesi_dipegang.includes(s.id)" @change="pegangSesi(j, s.id, $event.target.checked)" />
                 <span><span class="font-semibold">{{ s.nama }}</span> <span class="tabular-nums text-teks3">{{ rentangJam(s) }}</span>
                   <span class="block text-xs text-teks3">{{ atur.cariPola(j.pattern_id)?.jenis === 'shift' ? 'Sesuai jadwal shift' : hariEfektif(s, j.pattern_id) }}{{ s.opsional ? ' · opsional' : '' }}</span></span>
               </label>

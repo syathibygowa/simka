@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/izin/TabLibur.vue | v1.5 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/izin/TabLibur.vue | v1.6 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Penentuan libur santri (Blueprint Bagian 23).
 //   Daftar periode → pilih periode → nilai otomatis (boleh / tidak / perlu pertimbangan, lengkap dengan angka)
@@ -156,7 +156,7 @@ async function simpanSyarat() {
           <div v-for="s in SYARAT_LIBUR" :key="s.k"><label class="label-isian" :for="'sb-' + s.k">{{ s.n }} ({{ s.s }})</label>
             <input :id="'sb-' + s.k" v-model="sy[s.k]" type="number" min="0" class="isian tabular-nums" placeholder="Tidak dipakai" /></div>
         </div>
-        <label class="mt-3 flex items-center gap-2 text-sm"><input v-model="sy.abaikan_izin_sakit" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Izin dan sakit tidak mengurangi persentase kehadiran</label>
+        <label class="mt-3 flex items-center gap-2 text-sm"><input v-model="sy.abaikan_izin_sakit" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Izin dan sakit tidak mengurangi persentase kehadiran</label>
         <button class="tombol-utama mt-3" :disabled="proses" @click="simpanSyarat"><PhFloppyDisk :size="20" weight="duotone" /> Simpan syarat bawaan</button>
       </section>
       <ul class="mt-3 grid gap-3 md:grid-cols-2">

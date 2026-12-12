@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabPenetapan.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabPenetapan.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Penetapan gaji oleh Ketua Yayasan (hak prerogatif) per pegawai, bertanggal berlaku. Dipakai otomatis setiap periode:
 //   • Jumlah tetap : jumlah pendapatan pegawai ditetapkan, berapa pun hasil skema (penyesuaian = penetapan − skema).
@@ -66,7 +66,7 @@ async function hapus(x) {
     <div class="mb-4 flex flex-wrap items-center gap-2">
       <div class="relative min-w-[200px] flex-1"><PhMagnifyingGlass :size="20" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-teks3" />
         <input v-model="cari" type="search" class="isian pl-11" placeholder="Cari nama atau keterangan" aria-label="Cari penetapan" /></div>
-      <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold"><input type="checkbox" v-model="semua" class="h-5 w-5 accent-[#C7332F]" /> Tampilkan yang berakhir</label>
+      <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold"><input type="checkbox" v-model="semua" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Tampilkan yang berakhir</label>
       <button v-if="boleh" class="tombol-utama" @click="bukaForm()"><PhPlus :size="20" weight="bold" /> Tambah penetapan</button>
     </div>
     <p v-if="memuat" class="kartu p-8 text-center text-sm text-teks3">Memuat…</p>

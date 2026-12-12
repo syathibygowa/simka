@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabPenandaTangan.vue | v1.4 | 14.21.0: penanda tangan dokumen tahfizh (tunggal/ganda, jabatan tertinggi) | 24/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabPenandaTangan.vue | v1.5 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { PhPlus, PhPencilSimple, PhFloppyDisk, PhTrash, PhLink, PhMagnifyingGlass, PhArrowCounterClockwise, PhCaretDown, PhInfo, PhCertificate } from '@phosphor-icons/vue'
@@ -186,7 +186,7 @@ async function bawaanThz(d) {
           <div><label class="label-isian" for="pt-niy">NIY/NIP</label><input id="pt-niy" v-model="f.niy" class="isian" inputmode="numeric" /></div>
         </template>
         <p v-else class="rounded-xl bg-permukaan2 p-3 text-sm text-teks2">Saat ini: {{ f.nama || '–' }} (NIY {{ f.niy || '–' }}). Bila belum ada pemegang jabatan, nama terakhir tetap dipakai.</p>
-        <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Aktif sebagai penanda tangan</label>
+        <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Aktif sebagai penanda tangan</label>
         <button class="tombol-utama w-full" @click="simpan"><PhFloppyDisk :size="20" weight="duotone" /> Simpan</button>
       </div>
     </LembarBawah>

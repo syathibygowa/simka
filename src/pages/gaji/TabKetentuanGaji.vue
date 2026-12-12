@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabKetentuanGaji.vue | v1.4 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabKetentuanGaji.vue | v1.5 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Ketentuan gaji. Pengelola gaji (superadmin dan yang ditunjuk bertingkat kelola) mengubah; pembaca gaji hanya melihat.
 //  • Slip di akun pegawai: bawaan NONAKTIF (arahan yayasan). Bila nonaktif, menu Gaji tidak tampil bagi pegawai;
@@ -58,7 +58,7 @@ async function simpan(pesan = 'Ketentuan gaji tersimpan.') {
       <h3 class="judul-bagian mb-1 flex items-center gap-2"><PhSignature :size="20" weight="duotone" style="color: var(--c)" /> Tanda tangan slip</h3>
       <p class="mb-3 text-sm text-teks3">Bendahara selalu menandatangani slip secara elektronik dengan kode validasi.</p>
       <label class="flex min-h-[44px] items-center gap-3">
-        <input type="checkbox" v-model="f.ttd_direktur" :disabled="!boleh" class="h-5 w-5 accent-[#C7332F]" />
+        <input type="checkbox" v-model="f.ttd_direktur" :disabled="!boleh" class="h-5 w-5 accent-[var(--tab-aktif)]" />
         <span class="text-sm font-semibold">Slip juga ditandatangani Direktur ("Mengetahui", di sebelah kiri)</span></label>
     </section>
 
@@ -89,7 +89,7 @@ async function simpan(pesan = 'Ketentuan gaji tersimpan.') {
           <span :class="['absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all', f.potong_kehadiran ? 'left-7' : 'left-1']" /></button>
       </div>
       <label v-for="s in SAKELAR" :key="s.k" class="flex min-h-[44px] items-center gap-3">
-        <input type="checkbox" v-model="f[s.k]" :disabled="!boleh" class="h-5 w-5 accent-[#C7332F]" /><span class="text-sm font-semibold">{{ s.n }}</span></label>
+        <input type="checkbox" v-model="f[s.k]" :disabled="!boleh" class="h-5 w-5 accent-[var(--tab-aktif)]" /><span class="text-sm font-semibold">{{ s.n }}</span></label>
     </section>
 
     <!-- Honorer dan beban kerja -->
@@ -97,10 +97,10 @@ async function simpan(pesan = 'Ketentuan gaji tersimpan.') {
       <h3 class="judul-bagian mb-1 flex items-center gap-2"><PhUserCircleGear :size="20" weight="duotone" style="color: var(--c)" /> Honorer dan beban kerja</h3>
       <p class="mb-2 text-sm text-teks3">Honorer dibayar per jam (jam mengajar dari jurnal mengajar, jam halaqah dari sesi yang terlaksana) tanpa tunjangan pendidikan, masa kerja, kepegawaian, dan kesehatan.</p>
       <label class="flex min-h-[44px] items-center gap-3">
-        <input type="checkbox" v-model="f.honorer_tunjangan_jabatan" :disabled="!boleh" class="h-5 w-5 accent-[#C7332F]" />
+        <input type="checkbox" v-model="f.honorer_tunjangan_jabatan" :disabled="!boleh" class="h-5 w-5 accent-[var(--tab-aktif)]" />
         <span class="text-sm font-semibold">Honorer yang memegang jabatan menerima tunjangan jabatan struktural/fungsional</span></label>
       <label class="flex min-h-[44px] items-center gap-3">
-        <input type="checkbox" v-model="f.info_beban_kerja" :disabled="!boleh" class="h-5 w-5 accent-[#C7332F]" />
+        <input type="checkbox" v-model="f.info_beban_kerja" :disabled="!boleh" class="h-5 w-5 accent-[var(--tab-aktif)]" />
         <span class="text-sm font-semibold"><PhClockCountdown :size="14" class="inline" /> Tampilkan kelebihan/kekurangan jam beban kerja di slip (informasi, tanpa nominal)</span></label>
     </section>
 

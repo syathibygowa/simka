@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gaji/TabPinjamanSimpanan.vue | v1.2 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabPinjamanSimpanan.vue | v1.3 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Pinjaman pegawai (cicilan otomatis dipotong setiap periode sampai lunas) dan simpanan program (umrah, kurban, dll.:
 // dipotong tiap bulan, disimpan yayasan atas nama pegawai, dicairkan pada waktunya). Pengelola gaji mengubah;
@@ -125,7 +125,7 @@ function ekspor() {
         <KartuStatistik class="w-[72%] shrink-0 snap-start sm:w-auto" judul="Cicilan per bulan" :nilai="rupiah(pjRingkas.cicilan)" :ikon="PhArrowsLeftRight" warna="presensi" keterangan="Dipotong dari gaji" />
       </div>
       <div class="mb-3 flex flex-wrap items-center gap-2">
-        <label class="flex min-h-[44px] flex-1 items-center gap-2 text-sm font-semibold"><input type="checkbox" v-model="lihatSelesai" class="h-5 w-5 accent-[#C7332F]" /> Tampilkan yang lunas/batal</label>
+        <label class="flex min-h-[44px] flex-1 items-center gap-2 text-sm font-semibold"><input type="checkbox" v-model="lihatSelesai" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Tampilkan yang lunas/batal</label>
         <button v-if="boleh" class="tombol-utama" @click="bukaPj()"><PhPlus :size="20" weight="bold" /> Catat pinjaman</button>
       </div>
       <p v-if="!pjTampil.length" class="kartu p-8 text-center text-sm text-teks3">Tidak ada pinjaman berjalan.</p>
@@ -242,7 +242,7 @@ function ekspor() {
         <div><label class="label-isian" for="pg-nm">Nama program</label><input id="pg-nm" v-model="fProg.nama" class="isian" placeholder="Contoh: Umrah" /></div>
         <div><label class="label-isian" for="pg-kt">Keterangan</label><input id="pg-kt" v-model="fProg.keterangan" class="isian" /></div>
         <div><label class="label-isian" for="pg-st">Setoran bawaan per bulan</label><input id="pg-st" v-model="fProg.setoranT" inputmode="numeric" class="isian tabular-nums" /></div>
-        <label class="flex min-h-[44px] items-center gap-3"><input type="checkbox" v-model="fProg.aktif" class="h-5 w-5 accent-[#C7332F]" /><span class="text-sm font-semibold">Program aktif (setoran dipotong dari gaji)</span></label>
+        <label class="flex min-h-[44px] items-center gap-3"><input type="checkbox" v-model="fProg.aktif" class="h-5 w-5 accent-[var(--tab-aktif)]" /><span class="text-sm font-semibold">Program aktif (setoran dipotong dari gaji)</span></label>
         <button class="tombol-utama w-full" :disabled="proses" @click="simpanProg"><PhFloppyDisk :size="20" weight="duotone" /> Simpan program</button>
       </div>
     </LembarBawah>
@@ -256,7 +256,7 @@ function ekspor() {
           <div><label class="label-isian" for="an-ml">Mulai dipotong</label>
             <select id="an-ml" v-model="fAng.mulai" class="isian"><option v-for="b in pilihanBulan" :key="b" :value="b">Gaji {{ namaBulan(b) }}</option></select></div>
         </div>
-        <label class="flex min-h-[44px] items-center gap-3"><input type="checkbox" v-model="fAng.aktif" class="h-5 w-5 accent-[#C7332F]" /><span class="text-sm font-semibold">Masih aktif menyetor</span></label>
+        <label class="flex min-h-[44px] items-center gap-3"><input type="checkbox" v-model="fAng.aktif" class="h-5 w-5 accent-[var(--tab-aktif)]" /><span class="text-sm font-semibold">Masih aktif menyetor</span></label>
         <div><label class="label-isian" for="an-ct">Catatan (tidak wajib)</label><input id="an-ct" v-model="fAng.catatan" class="isian" /></div>
         <p v-if="fAng.baru" class="text-xs text-teks3">Saldo lama (sebelum memakai SIMKA) dicatat sesudahnya lewat tombol transaksi → Setoran awal.</p>
         <button class="tombol-utama w-full" :disabled="proses" @click="simpanAng"><PhFloppyDisk :size="20" weight="duotone" /> Simpan</button>

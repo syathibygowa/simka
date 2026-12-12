@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabKop.vue | v1.3 | Perbaikan 13.6.0: logo kop dipilih dari daftar logo terpusat | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabKop.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 import PilihLogo from '@/components/PilihLogo.vue'
 // Empat kop surat: pratinjau langsung saat diketik dan cetak uji F4.
@@ -156,7 +156,7 @@ async function cetakUji(k) {
             <div class="space-y-2">
               <div v-for="(b, i) in draf.baris" :key="i" class="flex flex-wrap items-center gap-2">
                 <input v-model="b.teks" class="isian min-w-[200px] flex-1" :aria-label="`Teks baris ${i + 1}`" />
-                <label class="flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-teks2"><input v-model="b.tebal" type="checkbox" class="h-4 w-4 accent-[#C7332F]" /> Tebal</label>
+                <label class="flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-teks2"><input v-model="b.tebal" type="checkbox" class="h-4 w-4 accent-[var(--tab-aktif)]" /> Tebal</label>
                 <select v-model.number="b.ukuran" class="isian w-24" :aria-label="`Ukuran huruf baris ${i + 1}`"><option v-for="u in [8, 9, 10, 11, 12, 13, 14, 15, 16, 18]" :key="u" :value="u">{{ u }} pt</option></select>
                 <button type="button" class="tombol-ikon" @click="hapusBarisKop(i)" :aria-label="`Hapus baris ${i + 1}`"><PhTrash :size="20" /></button>
               </div>

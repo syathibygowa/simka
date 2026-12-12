@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/shift/LembarBergilir.vue | v1.0 | Fase 2 – Tahap 5 Jadwal shift | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/shift/LembarBergilir.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Pembuat jadwal bergilir otomatis: memutar petugas pada shift yang dipilih dengan hari libur bergantian.
 // Hasilnya langsung disimpan untuk rentang yang dipilih, lalu dapat disunting manual.
@@ -61,7 +61,7 @@ async function simpan() {
         <p class="label-isian">Shift yang diisi</p>
         <div class="flex flex-wrap gap-2">
           <label v-for="s in sesi" :key="s.id" class="flex min-h-[40px] items-center gap-2 rounded-full border border-garis px-3 text-sm font-semibold">
-            <input v-model="pilihSesi" type="checkbox" :value="s.id" class="h-4 w-4 accent-[#C7332F]" /> {{ s.nama }}
+            <input v-model="pilihSesi" type="checkbox" :value="s.id" class="h-4 w-4 accent-[var(--tab-aktif)]" /> {{ s.nama }}
             <span class="font-normal text-teks3">{{ jamTitik(keMenit(s.jam_mulai)) }}–{{ jamTitik(keMenit(s.jam_mulai) + durasi(s)).replace(' (+1 hari)', '') }}</span></label>
         </div>
       </div>
@@ -69,7 +69,7 @@ async function simpan() {
         <p class="label-isian">Urutan petugas ({{ ikut.length }} ikut)</p>
         <ul class="divide-y divide-garis rounded-xl border border-garis">
           <li v-for="(p, i) in urut" :key="p.id" class="flex items-center gap-2 px-3 py-1.5">
-            <input v-model="p.ikut" type="checkbox" class="h-5 w-5 accent-[#C7332F]" :aria-label="`Ikutkan ${p.nama}`" />
+            <input v-model="p.ikut" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" :aria-label="`Ikutkan ${p.nama}`" />
             <span class="w-6 text-center text-sm font-bold text-teks3">{{ i + 1 }}</span>
             <span :class="['flex-1 text-sm font-semibold', !p.ikut && 'text-teks3 line-through']">{{ p.nama }}</span>
             <button class="tombol-ikon h-10 w-10" :disabled="i === 0" @click="geser(i, -1)" :aria-label="`Naikkan ${p.nama}`"><PhArrowUp :size="18" /></button>

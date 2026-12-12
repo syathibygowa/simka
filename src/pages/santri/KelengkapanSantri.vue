@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/santri/KelengkapanSantri.vue | v1.3 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/santri/KelengkapanSantri.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Kelengkapan data santri di seluruh basis data: identitas, alamat, orang tua/wali, masuk dan sekolah asal, kelompok pondok.
 // Kartu statistik langsung, kolom yang paling sering kosong (ketuk untuk menyaring), daftar santri beserta data yang belum diisi,
@@ -171,7 +171,7 @@ const direktur = computed(() => lembaga.signatories?.find((s) => /^direktur$/i.t
             <select v-model="urut" class="isian w-auto" aria-label="Urutkan"><option value="kurang">Paling banyak kurang</option><option value="kelas">Menurut kelas</option><option value="nama">Menurut nama</option></select>
           </SaringCorong>
           <div class="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
-            <label class="tombol-garis shrink-0 cursor-pointer px-3 text-sm"><input v-model="hanyaKurang" type="checkbox" class="h-4 w-4 accent-[#C7332F]" /> Hanya yang belum lengkap</label>
+            <label class="tombol-garis shrink-0 cursor-pointer px-3 text-sm"><input v-model="hanyaKurang" type="checkbox" class="h-4 w-4 accent-[var(--tab-aktif)]" /> Hanya yang belum lengkap</label>
             <button class="tombol-garis w-pengaturan shrink-0 px-3 text-sm" @click="lembarKolom = true"><PhSlidersHorizontal :size="18" style="color: var(--c)" /> Atur ({{ kolomAktif.length }})</button>
             <button class="tombol-garis w-gaji shrink-0 px-3 text-sm" :disabled="!tampil.length" @click="eksporExcel"><PhFileXls :size="18" weight="duotone" style="color: var(--c)" /> Ekspor</button>
             <button class="tombol-utama shrink-0 px-4 text-sm" :disabled="!tampil.length" @click="pratinjau = true"><PhPrinter :size="18" weight="duotone" /> Cetak</button>
@@ -232,7 +232,7 @@ const direktur = computed(() => lembaga.signatories?.find((s) => /^direktur$/i.t
           <p class="mb-1.5 text-sm font-bold" style="color: var(--c)">{{ g.n }}</p>
           <div class="grid gap-1 sm:grid-cols-2">
             <label v-for="c in g.kolom" :key="c.k" class="flex min-h-[40px] items-center gap-2.5 rounded-xl px-2 text-sm hover:bg-permukaan2">
-              <input type="checkbox" class="h-5 w-5 shrink-0 accent-[#C7332F]" :checked="aktif.includes(c.k)" @change="togelKolom(c.k)" />
+              <input type="checkbox" class="h-5 w-5 shrink-0 accent-[var(--tab-aktif)]" :checked="aktif.includes(c.k)" @change="togelKolom(c.k)" />
               <span>{{ c.n }}<span v-if="c.bawaan === false" class="text-xs text-teks3"> (opsional)</span></span>
             </label>
           </div>

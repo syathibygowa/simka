@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/rapat/LembarRapat.vue | v1.0 | 14.28.0: isian rapat baru/ubah (admin dan superadmin) | 26/10/2026 -->
+<!-- SIMKA PRO | src/pages/rapat/LembarRapat.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Lembar isian rapat: judul, jenis (pimpinan, bidang, rutin, koordinasi, tim/panitia), bidang, tanggal (bawaan hari ini), jam (bawaan jam
 // sekarang), lokasi, tautan daring, pimpinan rapat, notulis, dan peserta. Peserta dipilih dengan pemilih sasaran yang sama dengan
@@ -89,7 +89,7 @@ async function simpan() {
       </div>
       <div>
         <div class="mb-1 flex items-center justify-between gap-2"><p class="label-isian mb-0">{{ f.id ? 'Tambah peserta' : 'Peserta' }}</p>
-          <label v-if="f.id" class="flex items-center gap-2 text-sm font-semibold"><input v-model="f.ubahPeserta" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Tambah peserta</label></div>
+          <label v-if="f.id" class="flex items-center gap-2 text-sm font-semibold"><input v-model="f.ubahPeserta" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Tambah peserta</label></div>
         <PilihSasaran v-if="f.ubahPeserta" v-model="f.sasaran" :hitung="pg.hitungSasaran" @ringkasan="ringkas = $event" />
         <p class="mt-1 text-xs text-teks3">Pilih tim kerja (mis. Pengurus Harian), bidang, jabatan fungsional/struktural, atau pegawai tertentu. Pimpinan rapat dan notulis otomatis menjadi peserta.</p>
       </div>

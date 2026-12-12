@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/TabUmum.vue | v1.0 | Fase 2 – Tahap 3 Pengaturan presensi | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/TabUmum.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Pengaturan umum presensi (superadmin): tanggal mulai penutupan otomatis, jeda pulang,
 // batas akurasi GPS, masa berlaku cek lokasi, masa simpan selfie, dan pengingat.
@@ -55,7 +55,7 @@ async function simpan() {
             {{ atur.pengaturan.mulai_tanggal ? `Aktif sejak ${formatPanjang(atur.pengaturan.mulai_tanggal)}.` : 'Belum aktif (masa uji coba).' }}</p>
         </div>
       </div>
-      <label class="mt-3 flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="aktif" type="checkbox" :disabled="!bolehUbah" class="h-5 w-5 accent-[#C7332F]" /> Aktifkan penutupan otomatis</label>
+      <label class="mt-3 flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="aktif" type="checkbox" :disabled="!bolehUbah" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Aktifkan penutupan otomatis</label>
       <div v-if="aktif" class="mt-2 max-w-xs"><InputTanggal v-model="tglMulai" label="Berlaku mulai tanggal" wajib /></div>
       <p class="mt-2 text-xs text-teks3">Selama belum aktif, sesi yang terlewat tidak dicatat sebagai tanpa keterangan. Aktifkan setelah uji coba selesai.</p>
     </section>

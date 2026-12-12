@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/profil/Profil.vue | v1.13 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/profil/Profil.vue | v1.14 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -44,13 +44,13 @@ function ganti(p) { sesi.masukDemo(p); notif.berhenti(); pengumuman.berhenti(); 
       <div class="relative flex flex-col items-center">
         <label class="relative cursor-pointer rounded-full ring-4 ring-white/40" :class="unggahFoto && 'opacity-60'" title="Ganti foto profil">
           <AvatarPengguna :size="84" />
-          <span class="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-white text-[#8E1C19] shadow"><PhCamera :size="18" weight="fill" /></span>
+          <span class="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-white text-isitua shadow"><PhCamera :size="18" weight="fill" /></span>
           <input type="file" accept="image/*" class="sr-only" :disabled="unggahFoto" aria-label="Ganti foto profil" @change="gantiFoto" />
         </label>
         <p v-if="unggahFoto" class="mt-1 text-xs text-white/85">Mengunggah foto…</p>
         <h2 class="mt-3 text-xl font-extrabold text-white">{{ sesi.pengguna?.nama_lengkap }}</h2>
         <p class="text-sm text-white/90">{{ sesi.pengguna?.jabatan }}</p>
-        <span class="mt-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8E1C19]">{{ PERAN[sesi.peran] }}</span>
+        <span class="mt-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-isitua">{{ PERAN[sesi.peran] }}</span>
       </div>
     </section>
 

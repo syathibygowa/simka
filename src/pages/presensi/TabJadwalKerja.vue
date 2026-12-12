@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/TabJadwalKerja.vue | v1.3 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/TabJadwalKerja.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Penjadwalan → Jadwal kerja: jam presensi setiap pegawai per hari dalam satu pekan, persis seperti yang dibaca sistem
 // (pola dan sesi aktif, sesi yang dipegang, jadwal shift, dan hari libur). Saring putra/putri, bidang/unit, pola, dan nama;
@@ -98,7 +98,7 @@ function ekspor() {
           <select id="jk-pola" v-model="pola" class="isian w-auto max-w-full"><option value="">Semua pola</option><option v-for="p in daftarPola" :key="p" :value="p">{{ p }}</option></select></div>
       </SaringCorong>
       <div class="flex flex-wrap items-center gap-2">
-        <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-teks2"><input v-model="rinci" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Tampilkan batas absen (buka · tepat waktu · tutup)</label>
+        <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-teks2"><input v-model="rinci" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Tampilkan batas absen (buka · tepat waktu · tutup)</label>
         <span class="flex-1" />
         <button class="tombol-garis min-h-[42px] px-3.5 text-sm" :disabled="!tampil.length" @click="ekspor"><PhFileXls :size="18" weight="duotone" /> Ekspor</button>
         <button class="tombol-utama min-h-[42px] px-4 text-sm" :disabled="!tampil.length" @click="pratinjau = true"><PhPrinter :size="18" weight="duotone" /> Cetak jadwal</button>
@@ -185,6 +185,6 @@ function ekspor() {
 </template>
 <style scoped>
 .sesi { color: rgb(var(--teks)); background: color-mix(in srgb, var(--c) 14%, rgb(var(--permukaan))); border-left: 3px solid var(--c); text-align: left; }
-.hari-ini { background: color-mix(in srgb, #C7332F 6%, transparent); }
+.hari-ini { background: rgb(var(--utama) / .07); }
 th.hari-libur { background: color-mix(in srgb, #B42A5E 8%, transparent); }
 </style>

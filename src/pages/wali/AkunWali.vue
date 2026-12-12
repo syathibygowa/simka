@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/wali/AkunWali.vue | v1.2 | Perbaikan 13.5.0: judul Tampilan dihapus (pilihan tema langsung) | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/wali/AkunWali.vue | v1.3 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Akun Portal Wali: daftar anak di perangkat ini (pindah, tambah, keluar), tema, dan keterangan privasi.
 import { onMounted, ref } from 'vue'
@@ -47,7 +47,7 @@ async function keluarSemua() {
       <ul class="mt-3 space-y-2">
         <li v-for="a in pw.anak" :key="a.nis" class="flex items-center gap-2 rounded-xl border border-garis p-2.5" :class="a.nis === pw.aktif?.nis && 'bg-permukaan2'">
           <button type="button" class="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left" @click="emit('pilih', a.nis)">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#C7332F] text-sm font-bold text-white">{{ inisial(a.nama) }}</span>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-isi text-sm font-bold text-white">{{ inisial(a.nama) }}</span>
             <span class="min-w-0"><span class="block truncate font-semibold">{{ a.nama }}</span>
               <span class="block truncate text-sm text-teks3">NIS {{ a.nis }}<template v-if="a.kelas"> · Kelas {{ a.kelas }}</template></span>
               <span class="block text-xs text-teks3"><template v-if="a.hubungan">Masuk sebagai {{ (HUBUNGAN_WALI[a.hubungan] || a.hubungan).toLowerCase() }} · </template>berlaku sampai {{ formatPendek(a.kedaluwarsa) }}</span></span>

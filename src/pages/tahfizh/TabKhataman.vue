@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/tahfizh/TabKhataman.vue | v1.4 | 14.36.0: tampilan baris (rincian di jendela) atau kartu | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/tahfizh/TabKhataman.vue | v1.5 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Khataman Al-Qur'an 30 juz.
 //   Muhaffizh: "Usulkan khataman" untuk santri yang sudah khatam 30 juz (usulan tanggal, jam, tempat).
@@ -243,7 +243,7 @@ const STATUS_TTD = { sah: 'Sah', draf: 'Menunggu tanda tangan', dicabut: 'Dicabu
         <div class="grid grid-cols-2 gap-3"><InputTanggal v-model="fs.tgl" label="Tanggal khataman" wajib /><InputJam v-model="fs.jam" label="Jam" /></div>
         <div><label class="label-isian" for="ks-t">Tempat</label><input id="ks-t" v-model="fs.tempat" class="isian" /></div>
         <div><label class="label-isian" for="ks-k">Keterangan (wajib)</label><input id="ks-k" v-model="fs.keterangan" class="isian" placeholder="Contoh: khataman angkatan 2024, sertifikat belum diterbitkan" /></div>
-        <label v-if="fs.santri && !khatamTercatat" class="flex items-start gap-3 rounded-xl border border-garis p-3 text-sm"><input v-model="fs.konfirmasi" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[#C7332F]" />
+        <label v-if="fs.santri && !khatamTercatat" class="flex items-start gap-3 rounded-xl border border-garis p-3 text-sm"><input v-model="fs.konfirmasi" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--tab-aktif)]" />
           <span>Hafalan 30 juz santri ini belum tercatat di SIMKA. Saya memastikan santri ini <b>sudah khatam 30 juz</b>.</span></label>
         <button class="tombol-utama w-full" :disabled="proses" @click="simpanSusulan"><PhCertificate :size="20" weight="duotone" /> Catat dan terbitkan sertifikat</button>
       </div>

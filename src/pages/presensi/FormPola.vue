@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/FormPola.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/FormPola.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Lembar ubah/tambah pola tugas. Pola pribadi (employee_id terisi) dipakai untuk jadwal khusus satu pegawai.
 import { ref, watch } from 'vue'
@@ -50,7 +50,7 @@ async function hapus() {
         <p class="label-isian">Jenis pola</p>
         <div class="grid gap-2 sm:grid-cols-2">
           <label v-for="(info, k) in JENIS_POLA" :key="k" :class="['flex cursor-pointer gap-2.5 rounded-xl border p-3', f.jenis === k ? 'border-utama bg-utama/5' : 'border-garis']">
-            <input v-model="f.jenis" type="radio" :value="k" class="mt-1 h-4 w-4 accent-[#C7332F]" />
+            <input v-model="f.jenis" type="radio" :value="k" class="mt-1 h-4 w-4 accent-[var(--tab-aktif)]" />
             <span><span class="block text-sm font-semibold">{{ info.n }}</span><span class="block text-xs text-teks3">{{ info.ket }}</span></span>
           </label>
         </div>
@@ -69,7 +69,7 @@ async function hapus() {
         </div>
       </div>
       <div><label class="label-isian" for="pl-cat">Keterangan (tidak wajib)</label><input id="pl-cat" v-model="f.catatan" class="isian" /></div>
-      <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Pola aktif</label>
+      <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Pola aktif</label>
       <button class="tombol-utama w-full" :disabled="proses" @click="simpan"><PhFloppyDisk :size="20" weight="duotone" /> {{ proses ? 'Menyimpan…' : 'Simpan pola' }}</button>
       <button v-if="f.id && !f.pola_struktural" class="tombol-teks w-full" @click="hapus"><PhTrash :size="20" /> Hapus pola</button>
     </div>

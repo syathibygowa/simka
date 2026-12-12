@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/organisasi/TabJabatan.vue | v1.1 | Perbaikan 14.0.0: tombol ubah hanya bagi pemegang Organisasi tingkat Input/ubah | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/organisasi/TabJabatan.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Jabatan fungsional (P1, boleh rangkap) dan jabatan struktural (P2, satu per orang).
 import { ref, computed } from 'vue'
@@ -60,7 +60,7 @@ async function ubahAktif(j, ev) {
             </div>
           </div>
           <label class="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-teks2">
-            <input type="checkbox" :checked="j.aktif" :disabled="!bolehUbah" class="h-5 w-5 accent-[#C7332F]" @change="ubahAktif(j, $event)" /> Aktif</label>
+            <input type="checkbox" :checked="j.aktif" :disabled="!bolehUbah" class="h-5 w-5 accent-[var(--tab-aktif)]" @change="ubahAktif(j, $event)" /> Aktif</label>
           <button v-if="bolehUbah" class="tombol-ikon" @click="buka(j)" :aria-label="`Ubah ${j.nama}`"><PhPencilSimple :size="20" /></button>
         </li>
       </ul>
@@ -78,10 +78,10 @@ async function ubahAktif(j, ev) {
         <template v-if="P1">
           <div><label class="label-isian" for="jb-sesi">Pola presensi</label>
             <select id="jb-sesi" v-model="f.jenis_sesi" class="isian"><option v-for="(n, k) in SESI" :key="k" :value="k">{{ n }}</option></select></div>
-          <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.pengasuh" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Pengasuh santri (hanya mengakses santri kelompoknya)</label>
-          <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.tanpa_rangkap" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Tidak boleh dirangkap dengan tugas lain</label>
+          <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.pengasuh" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Pengasuh santri (hanya mengakses santri kelompoknya)</label>
+          <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.tanpa_rangkap" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Tidak boleh dirangkap dengan tugas lain</label>
         </template>
-        <label v-else class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.boleh_menyetujui" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Berwenang menyetujui pengajuan anggota</label>
+        <label v-else class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.boleh_menyetujui" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Berwenang menyetujui pengajuan anggota</label>
         <button class="tombol-utama w-full" @click="simpan"><PhFloppyDisk :size="20" weight="duotone" /> Simpan</button>
       </div>
     </LembarBawah>

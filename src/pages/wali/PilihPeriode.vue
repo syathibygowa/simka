@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/wali/PilihPeriode.vue | v1.1 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/wali/PilihPeriode.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Pilihan periode Portal Wali: Bulan ini (bawaan), Bulan lalu, 30 hari, atau Rentang tanggal (paling panjang satu semester ≈ 186 hari).
 // v-model = { mulai: 'yyyy-mm-dd', selesai: 'yyyy-mm-dd' }
@@ -42,7 +42,7 @@ if (!model.value?.mulai) model.value = hitung('bulan')
     <div class="flex gap-2 overflow-x-auto pb-1" role="radiogroup" aria-label="Periode">
       <button v-for="p in PILIHAN" :key="p.k" type="button" role="radio" :aria-checked="pilihan === p.k" @click="pilih(p.k)"
         :class="['min-h-[40px] shrink-0 rounded-xl border px-3.5 text-sm font-semibold transition',
-                 pilihan === p.k ? 'border-[#C7332F]/40 bg-[#C7332F]/10 text-teks' : 'border-garis bg-permukaan text-teks2 hover:text-teks']">{{ p.n }}</button>
+                 pilihan === p.k ? 'border-utama/40 bg-utama/10 text-teks' : 'border-garis bg-permukaan text-teks2 hover:text-teks']">{{ p.n }}</button>
     </div>
     <div v-if="pilihan === 'rentang'" class="kartu grid gap-3 p-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
       <InputTanggal class="tanpa-label" v-model="mulaiR" label="Dari tanggal" bawaan-kosong />

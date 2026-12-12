@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/penilaian/TabMapelRapor.vue | v1.1 | Perbaikan 13.5.0: tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/penilaian/TabMapelRapor.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Mapel rapor per jenis rapor × tingkat. Urutan, kelompok (judul di rapor), nama, singkatan, KKM/KKTP, dan SUMBER NILAI:
 // mapel ajar (satu atau gabungan berbobot), nilai UTAS tahfizh, atau diisi wali kelas. Contoh: PKn tidak diajarkan,
@@ -110,7 +110,7 @@ async function salinKe() {
           <label v-for="t in tingkatLain" :key="t" class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-garis px-3 text-sm font-semibold">
             <input v-model="ke" type="checkbox" :value="t" class="h-5 w-5 accent-[#86198F]" /> Kelas {{ t }}</label>
         </div>
-        <label class="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm"><input v-model="timpa" type="checkbox" class="h-5 w-5 accent-[#C7332F]" />
+        <label class="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm"><input v-model="timpa" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" />
           Timpa susunan tujuan (hapus dulu mapel rapor yang sudah ada)</label>
         <p class="text-xs text-teks3">Tanpa timpa, mapel yang namanya sudah ada di kelas tujuan dilewati.</p>
         <button class="tombol-utama w-full" :disabled="proses" @click="salinKe"><PhCopy :size="20" weight="duotone" /> {{ proses ? 'Menyalin…' : 'Salin' }}</button>

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/ekskul/TabLegerEkskul.vue | v1.2 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/ekskul/TabLegerEkskul.vue | v1.3 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Ekskul → Leger: satu baris per santri aktif (No, NIS, Nama, JK, Kelas), lalu untuk setiap ekskul: persentase kehadiran
 // semester ini dan nilai pengembangan diri (A–D). Santri yang tidak tercatat di ekskul mana pun (tanpa keanggotaan, kehadiran,
@@ -110,7 +110,7 @@ function ekspor() {
         <select id="lg-jenjang" v-model="jenjang" class="isian w-auto max-w-full"><option value="">Semua jenjang</option><option value="wustha">Kesetaraan Wustha</option><option value="sma">SMA</option></select></div>
       <div><label class="label-isian sr-only" for="lg-kelas">Kelas</label>
         <select id="lg-kelas" v-model="kelas" class="isian w-auto max-w-full"><option value="">Semua kelas</option><option v-for="k in daftarKelas" :key="k" :value="k">{{ k }}</option></select></div>
-      <label class="flex min-h-[44px] items-center gap-2 self-end text-sm font-semibold"><input v-model="hanyaTanpa" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Hanya santri tanpa ekskul</label>
+      <label class="flex min-h-[44px] items-center gap-2 self-end text-sm font-semibold"><input v-model="hanyaTanpa" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Hanya santri tanpa ekskul</label>
     </SaringCorong>
 
     <p v-if="memuat" class="py-10 text-center text-teks3">Memuat leger ekskul…</p>

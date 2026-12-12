@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/shift/JadwalShift.vue | v1.6 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/shift/JadwalShift.vue | v1.7 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Jadwal shift pekanan (medis, security). Admin ber-izin atur_presensi menyusun jadwal
 // (manual per sel atau pembuat jadwal bergilir); petugas melihat jadwal dan mengajukan tukar shift.
@@ -251,7 +251,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => /^direktur$/i.te
           <ul class="divide-y divide-garis rounded-xl border border-garis">
             <li v-for="p in data.pegawai" :key="p.id">
               <label class="flex min-h-[48px] items-center gap-3 px-3">
-                <input v-model="sel.pilih" type="checkbox" :value="p.id" :disabled="!!terkunci(p.id)" class="h-5 w-5 accent-[#C7332F]" />
+                <input v-model="sel.pilih" type="checkbox" :value="p.id" :disabled="!!terkunci(p.id)" class="h-5 w-5 accent-[var(--tab-aktif)]" />
                 <span class="flex-1 font-semibold">{{ p.nama }}</span>
                 <span v-if="terkunci(p.id)" class="text-xs text-teks3">{{ terkunci(p.id).ada_presensi ? 'Sudah presensi' : 'Sudah dimulai' }}</span>
                 <span v-else-if="draf.some((r) => r.employee_id === p.id && r.tanggal === sel.t && r.session_id !== sel.s.id)" class="text-xs text-teks3">Ada shift lain hari ini</span>

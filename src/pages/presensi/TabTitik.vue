@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/TabTitik.vue | v1.0 | Fase 2 – Tahap 3 Pengaturan presensi | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/TabTitik.vue | v1.1 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
 <script setup>
 // Titik GPS pondok (Bagian 9): banyak titik, masing-masing nama, koordinat, dan radius.
 // Presensi sah di dalam radius titik mana pun. Hanya superadmin yang dapat mengubah.
@@ -114,13 +114,13 @@ async function hapus(t) {
         <div>
           <label class="label-isian" for="tk-rad">Radius: {{ f.radius_m }} meter</label>
           <div class="flex items-center gap-3">
-            <input id="tk-rad" v-model.number="f.radius_m" type="range" min="10" max="500" step="5" class="flex-1 accent-[#C7332F]" />
+            <input id="tk-rad" v-model.number="f.radius_m" type="range" min="10" max="500" step="5" class="flex-1 accent-[var(--tab-aktif)]" />
             <input v-model.number="f.radius_m" type="number" min="10" max="2000" class="isian w-24 tabular-nums" aria-label="Radius dalam meter" />
           </div>
           <p class="mt-1 text-xs text-teks3">Saran 50–150 m. Radius terlalu besar memudahkan presensi dari luar pondok.</p>
         </div>
         <div><label class="label-isian" for="tk-cat">Keterangan (tidak wajib)</label><input id="tk-cat" v-model="f.catatan" class="isian" placeholder="Contoh: mencakup asrama putra" /></div>
-        <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[#C7332F]" /> Titik aktif</label>
+        <label class="flex min-h-[44px] items-center gap-3 font-semibold"><input v-model="f.aktif" type="checkbox" class="h-5 w-5 accent-[var(--tab-aktif)]" /> Titik aktif</label>
         <button class="tombol-utama w-full" :disabled="proses" @click="simpan"><PhFloppyDisk :size="20" weight="duotone" /> {{ proses ? 'Menyimpan…' : 'Simpan titik' }}</button>
         <button v-if="f.id" class="tombol-teks w-full" @click="hapus(f)"><PhTrash :size="20" /> Hapus titik</button>
       </div>
