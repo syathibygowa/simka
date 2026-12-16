@@ -1,10 +1,12 @@
-<!-- SIMKA PRO | src/pages/penilaian/TabKetentuanNilai.vue | v1.4 | 14.26.0: keterangan ceklist capaian TP | 25/10/2026 -->
+<!-- SIMKA PRO | src/pages/penilaian/TabKetentuanNilai.vue | v1.5 | 14.38.13: kalimat capaian tertinggi dan terendah (ceklist TP) dapat diatur | 16/12/2026 -->
 <script setup>
 // Ketentuan per jenis rapor: judul, kop (dari kop surat sistem), label ambang (KKM/KKTP) dan nilai bawaannya, pembulatan,
 // bagian rapor (keterampilan, sikap di rapor, kokurikuler, daftar TP, rata-rata, peringkat), fase per kelas (SMA),
 // dimensi profil lulusan (kokurikuler), penanda tangan kepala (tengah bawah; orang tua kiri, wali kelas/muhaffizh kanan),
 // tempat, jumlah juz UTAS per jenjang dan KKM UTAS (tahfizh).
 // v1.1: identitas sekolah per jenis rapor (dicetak pada sampul dan halaman identitas sekolah).
+// v1.5 (14.38.13): kalimat capaian tertinggi (TP diceklist) dan terendah (TP tidak diceklist) untuk deskripsi rapor;
+// kosong = kalimat predikat (nilai santri / predikat terendah). {tp} menempatkan daftar TP. Ada contoh langsung.
 import { ref, computed, watch, onMounted } from 'vue'
 import { PhFloppyDisk, PhPlus, PhX, PhSignature, PhInfo } from '@phosphor-icons/vue'
 import { usePenilaian } from '@/stores/penilaian'
@@ -12,6 +14,7 @@ import { useLembaga } from '@/stores/lembaga'
 import { useUI } from '@/stores/ui'
 import { JENIS_RAPOR } from '@/lib/penilaian'
 import { IDENTITAS_SEKOLAH } from '@/lib/rapor'
+import { deskripsiCapaian, kalimatGabung, predikatTerendah } from '@/lib/nilai'
 import PilihLogo from '@/components/PilihLogo.vue'
 
 const pn = usePenilaian(); const lb = useLembaga(); const ui = useUI(); const proses = ref(false)
@@ -42,13 +45,22 @@ async function simpan() {
   try {
     const isi = { judul: d.judul, kop_kode: d.kop_kode || '', label_ambang: d.label_ambang, ambang_bawaan: Number(d.ambang_bawaan), desimal: Number(d.desimal),
       signatory_id: d.signatory_id || '', jabatan_ttd: d.jabatan_ttd || '', tempat: d.tempat, catatan: d.catatan || '' }
-    if (sekolah.value) { for (const s of SAKELAR.value) isi[s.k] = !!d[s.k]; isi.fase = d.fase; isi.dimensi = d.dimensi }
+    if (sekolah.value) { for (const s of SAKELAR.value) isi[s.k] = !!d[s.k]; isi.fase = d.fase; isi.dimensi = d.dimensi; isi.kalimat_tinggi = d.kalimat_tinggi || ''; isi.kalimat_rendah = d.kalimat_rendah || '' }
     else Object.assign(isi, { utas_juz_sma: Number(d.utas_juz_sma), utas_juz_wustha: Number(d.utas_juz_wustha) })
     const idn = { ...d.identitas }
     await pn.simpanKetentuan(jenis.value, isi); await pn.simpanIdentitas(jenis.value, idn); ui.toast('Ketentuan rapor disimpan.')
   } catch (e) { ui.toast(e.message, 'galat') } finally { proses.value = false }
 }
 const penanda = computed(() => lb.signatories.find((s) => s.id === f.value?.signatory_id) || null)
+// 14.38.13: contoh deskripsi capaian TP — santri berpredikat kedua tertinggi, TP pertama diceklist, TP kedua tidak
+const predJenis = computed(() => pn.predikatKelompok(jenis.value === 'wustha' ? 'wustha' : 'sma'))
+const gabungJenis = computed(() => jenis.value === 'wustha')
+const kalimatBawaan = (rendah) => { const ps = predJenis.value; const p = rendah ? predikatTerendah(ps) : ps[1] || ps[0]; return p ? (gabungJenis.value ? kalimatGabung(p) : p.deskripsi) || '' : '' }
+const contohCapaian = computed(() => {
+  const ps = predJenis.value; const p = ps[1] || ps[0]; if (!p || !f.value) return ''
+  const nilai = Number(p.nilai_min) + 1; const tp = ['Hakikat Ilmu Sains dan Metode Ilmiah', 'Zat dan Perubahannya']
+  return deskripsiCapaian(nilai, ps, tp, [tp[0]], { gabung: gabungJenis.value, tinggi: f.value.kalimat_tinggi || '', rendah: f.value.kalimat_rendah || '' }) || ''
+})
 </script>
 <template>
   <div class="space-y-4">
@@ -109,6 +121,19 @@ const penanda = computed(() => lb.signatories.find((s) => s.id === f.value?.sign
               <span :class="['absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all', f[s.k] ? 'left-7' : 'left-1']" /></button>
           </li>
         </ul>
+      </section>
+
+      <section v-if="sekolah && f.pakai_tp" class="kartu w-penilaian space-y-3 p-4 xl:col-span-2">
+        <p class="font-bold">Kalimat deskripsi capaian tujuan pembelajaran</p>
+        <p class="text-xs text-teks3">Deskripsi rapor disusun otomatis dari ceklist TP guru mapel: TP yang diceklist memakai kalimat capaian tertinggi, TP yang tidak diceklist memakai kalimat capaian terendah. Kosongkan untuk memakai kalimat predikat (Penilaian → Predikat). Tulis <code class="rounded bg-permukaan2 px-1 font-bold">{tp}</code> untuk menempatkan daftar TP; tanpa {tp}, TP disambung di akhir ("…, terutama pada …").</p>
+        <div class="grid gap-3 md:grid-cols-2">
+          <div><label class="label-isian" for="kt-ktinggi">Kalimat capaian tertinggi (TP diceklist)</label>
+            <textarea id="kt-ktinggi" v-model="f.kalimat_tinggi" rows="2" class="isian" :disabled="!boleh" :placeholder="`Kosong = kalimat predikat sesuai nilai, mis. ${kalimatBawaan(false)}`" /></div>
+          <div><label class="label-isian" for="kt-krendah">Kalimat capaian terendah (TP tidak diceklist)</label>
+            <textarea id="kt-krendah" v-model="f.kalimat_rendah" rows="2" class="isian" :disabled="!boleh" :placeholder="`Kosong = kalimat predikat terendah: ${kalimatBawaan(true)}`" /></div>
+        </div>
+        <p class="rounded-xl bg-permukaan2 p-3 text-sm"><b>Contoh di rapor:</b> {{ contohCapaian || '–' }}</p>
+        <p class="text-xs text-teks3">Contoh: santri berpredikat {{ (predJenis[1] || predJenis[0])?.huruf }}, TP "Hakikat Ilmu Sains dan Metode Ilmiah" diceklist dan "Zat dan Perubahannya" tidak. Santri yang nilainya berpredikat terendah memakai satu kalimat capaian terendah untuk semua TP.</p>
       </section>
 
       <section v-if="jenis === 'sma'" class="kartu w-agenda p-4">

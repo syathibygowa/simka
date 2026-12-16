@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/nilai.js | v1.3 | 14.38.11: kalimat deskripsi rapor gabungan yang dapat diatur ({tp}) | 16/12/2026
+// SIMKA PRO | src/lib/nilai.js | v1.4 | 14.38.13: kalimat capaian tertinggi dan terendah (ceklist TP) dari Ketentuan rapor | 16/12/2026
 // Hitung nilai guru mapel di aplikasi (sama dengan fungsi SQL nilai_akumulasi): rata-rata setiap komponen aktif ×
 // bobot, bobot dinormalkan atas komponen yang sudah berisi; serta deskripsi capaian otomatis dari predikat.
 // v1.1: komponen bersumber 'kehadiran' memakai persentase kehadiran pelajaran santri (kehadiran: { [santriId]: { persen, p } }).
@@ -71,17 +71,20 @@ export const predikatTerendah = (predikat) => [...(predikat || [])].filter((p) =
  *   tidak ada       → hanya kalimat capaian terendah (semua TP perlu bimbingan)
  *   nilai berpredikat terendah → satu kalimat predikat terendah untuk semua TP
  * gabung: rapor Wustha (satu deskripsi untuk pengetahuan dan keterampilan).
+ * tinggi/rendah (14.38.13): kalimat capaian tertinggi/terendah dari Ketentuan rapor; kosong = kalimat predikat.
  */
-export function deskripsiCapaian(nilai, predikat, tp = [], capai = null, { gabung = false } = {}) {
+export function deskripsiCapaian(nilai, predikat, tp = [], capai = null, { gabung = false, tinggi = '', rendah = '' } = {}) {
   if (capai == null || nilai == null || nilai === '') return null
   const semua = tp.map((t) => t.teks || t).filter(Boolean)
   if (!semua.length) return null
-  const set = new Set(capai); const tinggi = semua.filter((t) => set.has(t)); const rendah = semua.filter((t) => !set.has(t))
+  const set = new Set(capai); const atas = semua.filter((t) => set.has(t)); const bawah = semua.filter((t) => !set.has(t))
   const ganti = (x) => (gabung ? kalimatGabung(x) : x?.deskripsi)   // 14.38.11: kalimat deskripsi rapor gabungan bila diatur
   const p = predikatDari(nilai, predikat); const d = predikatTerendah(predikat)
+  // 14.38.13: kalimat dari Penilaian → Ketentuan rapor (bila diisi) menggantikan kalimat predikat
+  const kTinggi = String(tinggi || '').trim() || ganti(p); const kRendah = String(rendah || '').trim() || ganti(d)
   // Nilai sudah berpredikat terendah: satu kalimat saja untuk semua TP (tidak mengulang kalimat yang sama)
-  if (p && d && p.huruf === d.huruf) return kalimatTP(ganti(p), semua)
-  return [tinggi.length ? kalimatTP(ganti(p), tinggi) : '', rendah.length ? kalimatTP(ganti(d), rendah) : ''].filter(Boolean).join(' ')
+  if (p && d && p.huruf === d.huruf) return kalimatTP(kRendah, semua)
+  return [atas.length ? kalimatTP(kTinggi, atas) : '', bawah.length ? kalimatTP(kRendah, bawah) : ''].filter(Boolean).join(' ')
 }
 
 export const LABEL_SEMESTER = { 1: 'Semester 1 (Ganjil)', 2: 'Semester 2 (Genap)' }

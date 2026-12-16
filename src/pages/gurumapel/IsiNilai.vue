@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gurumapel/IsiNilai.vue | v1.5 | 14.27.0: Capaian TP berbentuk tabel kolom TP dengan rekomendasi predikat; tombol Kembali/Sebelumnya/Berikutnya | 26/10/2026 -->
+<!-- SIMKA PRO | src/pages/gurumapel/IsiNilai.vue | v1.6 | 14.38.13: kalimat capaian tertinggi/terendah dari Ketentuan rapor | 16/12/2026 -->
 <script setup>
 // Lembar nilai satu kelas–mapel × semester (Guru Mapel → Nilai). Bagian:
 //   Isian nilai : isian per komponen (Harian 1, Harian 2, Ulangan, UTS, UAS, …) yang ditambah guru sendiri; tampilan tabel
@@ -80,7 +80,7 @@ const pred = (n) => predikatDari(n, L.value?.predikat || [])
 const tpList = computed(() => tpTeks.value.split('\n').map((x) => x.trim()).filter(Boolean))
 // 14.26.0: nilai acuan capaian TP — Wustha (pengetahuan + keterampilan) memakai rata-rata keduanya seperti di rapor
 const nilaiCapaian = (s) => { const n = nilaiRapor(s); if (!dua.value || n == null) return n; const k = nilaiKet(s); return k == null ? n : bulatkan((n + k) / 2, ket.value.desimal || 0) }
-const dCapaian = (s) => deskripsiCapaian(nilaiCapaian(s), L.value?.predikat || [], tpList.value, akhir.value[s]?.tp ?? null, { gabung: dua.value })
+const dCapaian = (s) => deskripsiCapaian(nilaiCapaian(s), L.value?.predikat || [], tpList.value, akhir.value[s]?.tp ?? null, { gabung: dua.value, tinggi: L.value?.ketentuan?.kalimat_tinggi || '', rendah: L.value?.ketentuan?.kalimat_rendah || '' })
 const deskripsi = (s, k = false) => {
   const tulis = k ? akhir.value[s]?.deskripsi_2 : akhir.value[s]?.deskripsi
   if (tulis) return tulis
