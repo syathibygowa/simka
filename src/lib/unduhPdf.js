@@ -1,8 +1,48 @@
-// SIMKA PRO | src/lib/unduhPdf.js | v1.0 | 14.38.10: unduh pratinjau cetak sebagai berkas PDF (kertas F4) | 12/12/2026
+// SIMKA PRO | src/lib/unduhPdf.js | v1.1 | 14.38.15: gambar dari situs luar (logo kop, tanda air) ditanam dulu agar ikut masuk PDF | 16/12/2026
 // Setiap lembar pratinjau (bingkai halaman F4 dari halamanPratinjau.js, atau .lembar-f4 bila tidak berhalaman)
 // digambar ulang sebagai gambar beresolusi tinggi lalu disusun menjadi PDF berukuran F4 (215 × 330 mm; mendatar 330 × 215 mm).
 // Pustaka dimuat hanya saat tombol Unduh PDF diketuk agar aplikasi tetap ringan.
 const MM = 96 / 25.4
+
+// ---------- 14.38.15: gambar dari situs luar ditanam sebagai data URL ----------
+// Penyusun PDF tidak selalu dapat memuat gambar dari alamat luar (mis. logo di i.ibb.co pada tanda air ::after),
+// sehingga sebelum digambar setiap gambar luar diunduh lalu diganti data URL sementara, dan dikembalikan sesudahnya.
+const tembolok = new Map()
+const bacaBlob = (b) => new Promise((ok, gagal) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = gagal; r.readAsDataURL(b) })
+async function keDataUrl(url) {
+  if (!url || url.startsWith('data:') || url.startsWith('blob:')) return url
+  if (tembolok.has(url)) return tembolok.get(url)
+  let hasil = null
+  try { const res = await fetch(url, { mode: 'cors', cache: 'force-cache' }); if (res.ok) hasil = await bacaBlob(await res.blob()) } catch { /* coba cara kedua */ }
+  if (!hasil) {
+    hasil = await new Promise((ok) => {
+      const img = new Image(); img.crossOrigin = 'anonymous'
+      img.onload = () => { try { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); ok(c.toDataURL('image/png')) } catch { ok(null) } }
+      img.onerror = () => ok(null); img.src = url
+    })
+  }
+  tembolok.set(url, hasil); return hasil
+}
+const luar = (u) => /^https?:\/\//i.test(u || '') && !u.startsWith(location.origin)
+/** Tanam gambar luar di dalam wadah; mengembalikan fungsi pemulih dan jumlah gambar yang gagal. */
+async function tanamGambar(wadah) {
+  const pulih = []; let gagal = 0
+  for (const img of wadah.querySelectorAll('img')) {
+    const asal = img.getAttribute('src'); if (!luar(asal)) continue
+    const d = await keDataUrl(asal); if (!d) { gagal++; continue }
+    img.setAttribute('src', d); pulih.push(() => img.setAttribute('src', asal))
+  }
+  // Tanda air rapor (variabel --air-url pada pembungkus .ada-tanda-air)
+  const air = wadah.closest('.ada-tanda-air') || wadah.querySelector('.ada-tanda-air')
+  const v = air && getComputedStyle(air).getPropertyValue('--air-url')
+  const m = v && v.match(/url\(["']?(.*?)["']?\)/)
+  if (m && luar(m[1])) {
+    const d = await keDataUrl(m[1])
+    if (d) { const lama = air.style.getPropertyValue('--air-url'); air.style.setProperty('--air-url', `url("${d}")`); pulih.push(() => air.style.setProperty('--air-url', lama)) } else gagal++
+  }
+  if (pulih.length) await new Promise((r) => setTimeout(r, 150))
+  return { pulih: () => pulih.forEach((f) => f()), gagal }
+}
 
 /** Nama berkas aman: huruf, angka, spasi, titik, garis bawah, tanda hubung. */
 export const namaBerkasPdf = (judul) => `${String(judul || 'Dokumen SIMKA PRO').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Dokumen SIMKA PRO'}.pdf`
@@ -18,7 +58,9 @@ export async function unduhPdf(wadah, judul, kemajuan) {
   if (!lembar.length) throw new Error('Tidak ada halaman untuk diunduh.')
   const [{ domToCanvas }, { jsPDF }] = await Promise.all([import('modern-screenshot'), import('jspdf')])
   if (document.fonts?.ready) await document.fonts.ready
+  const tanam = await tanamGambar(wadah)
   let pdf = null
+  try {
   for (let i = 0; i < lembar.length; i++) {
     kemajuan?.(i + 1, lembar.length)
     const el = lembar[i]
@@ -45,6 +87,8 @@ export async function unduhPdf(wadah, judul, kemajuan) {
       pdf.addImage(sumber.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, w, h, undefined, 'FAST')
     }
   }
+  } finally { tanam.pulih() }
   pdf.setProperties({ title: String(judul || ''), creator: 'SIMKA PRO' })
   pdf.save(namaBerkasPdf(judul))
+  return { gambarGagal: tanam.gagal }
 }

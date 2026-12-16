@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/BilahPratinjau.vue | v1.0 | 14.38.10: bilah pratinjau bersama — judul dokumen, perbesaran (pas lebar, satu halaman, +/−), unduh PDF, cetak | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/BilahPratinjau.vue | v1.1 | 14.38.15: peringatan bila gambar luar tidak dapat dimasukkan ke PDF | 16/12/2026 -->
 <script setup>
 // Bilah atas jendela pratinjau cetak. Menentukan skala tampilan lembar F4:
 //   Pas lebar   : lembar selebar layar (paling besar 100%) — bawaan, enak dibaca di HP
@@ -49,8 +49,9 @@ async function pdf() {
   unduh.value = 'Menyiapkan…'
   try {
     await nextTick()
-    await unduhPdf(props.wadah(), props.namaBerkas || props.judul, (i, n) => { unduh.value = n > 1 ? `${i}/${n}` : 'Menyusun…' })
-    ui.toast('PDF diunduh.')
+    const h = await unduhPdf(props.wadah(), props.namaBerkas || props.judul, (i, n) => { unduh.value = n > 1 ? `${i}/${n}` : 'Menyusun…' })
+    if (h?.gambarGagal) ui.toast('PDF diunduh, tetapi sebagian logo/tanda air tidak dapat dimuat dari situs asalnya. Gunakan Cetak → Simpan sebagai PDF, atau salin logo ke penyimpanan di Setelan → Logo.', 'info')
+    else ui.toast('PDF diunduh.')
   } catch (e) { ui.toast('PDF gagal dibuat: ' + (e?.message || e), 'galat') } finally { unduh.value = '' }
 }
 watch(() => props.mendatar, hitung)
