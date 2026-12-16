@@ -1,17 +1,25 @@
-<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.6 | 14.38.11: latar pratinjau kembali transparan (latar belakang terlihat) | 16/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.7 | 14.38.14: tanda air logo rapor dari Ketentuan rapor | 16/12/2026 -->
 <script setup>
 // Pratinjau dan cetak dokumen BERHALAMAN BANYAK (rapor per santri, sampul, leger). Isi berupa beberapa <HalRapor>;
 // setiap HalRapor dimulai pada halaman baru dan kepalanya (kop + identitas) berulang di setiap halaman lanjutan.
 // Kertas F4 215 × 330 mm (mendatar 330 × 215 mm), margin 2 cm.
-import { ref, watch, onBeforeUnmount } from 'vue'
+// 14.38.14: tandaAir = ketentuan rapor (tanda_air, tanda_air_logo, tanda_air_opasitas, tanda_air_ukuran); logo samar
+// di tengah setiap halaman pada pratinjau, PDF, dan cetak (styles/cetak.css).
+import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useLembaga } from '@/stores/lembaga'
 import { namaBerkas as susunNama, pasangJudul, lepasJudul } from '@/lib/namaBerkas'
 import { usePratinjauBerhalaman } from '@/lib/halamanPratinjau'
 import BilahPratinjau from '../BilahPratinjau.vue'
+import logoLokal from '@/assets/logo-pondok.png'
 
 const lembaga = useLembaga(); lembaga.muat()
 const pratinjau = defineModel('pratinjau', { type: Boolean, default: false })
-const props = defineProps({ judul: String, keterangan: String, mendatar: Boolean, namaBerkas: String })
+const props = defineProps({ judul: String, keterangan: String, mendatar: Boolean, namaBerkas: String, tandaAir: { type: Object, default: null } })
+const air = computed(() => {
+  const k = props.tandaAir; if (!k?.tanda_air) return null
+  return { url: lembaga.urlLogo(k.tanda_air_logo || 'logo:pondok') || logoLokal, op: Number(k.tanda_air_opasitas || 0.07), uk: Number(k.tanda_air_ukuran || 120) }
+})
+const gayaAir = computed(() => (air.value ? { '--air-url': `url("${air.value.url}")`, '--air-op': air.value.op, '--air-uk': `${air.value.uk}mm` } : null))
 let dipasang = false
 const nama = () => props.namaBerkas || susunNama(props.judul, props.keterangan)
 const skala = ref(1) // diatur BilahPratinjau
@@ -31,9 +39,10 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
     <div v-if="pratinjau" class="cetak-saja tampil munculan" role="dialog" aria-modal="true" :aria-label="'Pratinjau ' + judul">
       <BilahPratinjau v-model:skala="skala" :judul="judul" :nama-berkas="nama()" :mendatar="mendatar" :siap="!!jumlahHal || halGagal"
         :wadah="() => (halGagal ? sumber : tujuan)" @cetak="cetak" @tutup="pratinjau = false"><slot name="alat" /></BilahPratinjau>
-      <div class="gulir-munculan">
+      <div :class="['gulir-munculan', air && 'ada-tanda-air']" :style="gayaAir">
         <div ref="tujuan" class="tumpuk-halaman layar-saja" :style="{ '--skala': skala }" />
-        <div ref="sumber" :class="['tumpuk-rapor', mendatar && 'mendatar', !halGagal && 'sumber-halaman']" :style="halGagal ? { zoom: skala } : null"><slot /></div>
+        <div ref="sumber" :class="['tumpuk-rapor', mendatar && 'mendatar', !halGagal && 'sumber-halaman']" :style="halGagal ? { zoom: skala } : null">
+          <img v-if="air" class="tanda-air-rapor" :src="air.url" alt="" aria-hidden="true" /><slot /></div>
       </div>
     </div>
   </Teleport>

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/tahfizh/TabRaporTahfizh.vue | v1.3 | Perbaikan 13.6.0: sub-tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/tahfizh/TabRaporTahfizh.vue | v1.4 | 14.38.14: tanda air logo rapor | 16/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Tahfizh → Rapor: catatan muhaffizh untuk rapor tahfizh per halaqah.
@@ -77,7 +77,7 @@ async function simpan(isi) { await rp.simpanCatatan(pilih.value, semester.value,
       <DaftarCatatanRapor :key="pilih + semester" :santri="santri" :boleh="B.boleh" :susun="susun" :simpan="simpan" label="Catatan muhaffizh" :kosong-bank="!bank.length" />
     </template>
     <p v-else class="kartu p-6 text-center text-sm text-teks3">Memuat bahan rapor…</p>
-    <LembarRapor v-model:pratinjau="pratinjau" :judul="`Rapor tahfizh · ${B?.halaqah?.nama || ''}`" :keterangan="LABEL_SEMESTER[semester]" :nama-berkas="namaBerkas(B?.halaqah?.nama, 'Rapor Tahfizh', LABEL_SEMESTER[semester])">
+    <LembarRapor v-model:pratinjau="pratinjau" :tanda-air="T?.ketentuan" :judul="`Rapor tahfizh · ${B?.halaqah?.nama || ''}`" :keterangan="LABEL_SEMESTER[semester]" :nama-berkas="namaBerkas(B?.halaqah?.nama, 'Rapor Tahfizh', LABEL_SEMESTER[semester])">
       <RaporTahfizh v-if="T" :D="T" :penanda="kepalaTz" />
     </LembarRapor>
   </div>

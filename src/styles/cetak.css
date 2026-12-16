@@ -1,4 +1,4 @@
-/* SIMKA PRO | src/styles/cetak.css | v1.11 | 14.38.1: pratinjau per lembar seukuran kertas F4 | 12/12/2026 */
+/* SIMKA PRO | src/styles/cetak.css | v1.12 | 14.38.14: tanda air logo rapor (pratinjau, PDF, cetak) | 16/12/2026 */
 /* =====================================================================
    SIMKA PRO · Standar cetak dokumen
    Kertas F4 215 × 330 mm, margin 2 cm, garis tabel ½ pt,
@@ -148,4 +148,21 @@
 @media print {
   .tumpuk-halaman { display: none !important; }
   .sumber-halaman { position: static !important; height: auto !important; overflow: visible !important; visibility: visible !important; }
+}
+
+/* 14.38.14: tanda air logo rapor (Penilaian → Ketentuan rapor). Variabel dari LembarRapor: --air-url, --air-op, --air-uk.
+   Pratinjau/PDF: logo samar di tengah setiap bingkai halaman. Cetak: gambar position fixed, diulang Chrome di setiap halaman. */
+@media screen {
+  .ada-tanda-air .lembar-f4.halaman-pratinjau { position: relative; }
+  .ada-tanda-air .lembar-f4.halaman-pratinjau::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: var(--air-uk, 120mm); height: var(--air-uk, 120mm); transform: translate(-50%, -50%);
+    background: var(--air-url) center / contain no-repeat; opacity: var(--air-op, .07); pointer-events: none;
+  }
+  .tanda-air-rapor { display: none; }
+}
+@media print {
+  .tanda-air-rapor {
+    display: block !important; position: fixed; left: 50%; top: 50%; width: var(--air-uk, 120mm); height: auto; transform: translate(-50%, -50%);
+    opacity: var(--air-op, .07); pointer-events: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
 }

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/penilaian/TabKetentuanNilai.vue | v1.5 | 14.38.13: kalimat capaian tertinggi dan terendah (ceklist TP) dapat diatur | 16/12/2026 -->
+<!-- SIMKA PRO | src/pages/penilaian/TabKetentuanNilai.vue | v1.6 | 14.38.14: tanda air logo rapor | 16/12/2026 -->
 <script setup>
 // Ketentuan per jenis rapor: judul, kop (dari kop surat sistem), label ambang (KKM/KKTP) dan nilai bawaannya, pembulatan,
 // bagian rapor (keterampilan, sikap di rapor, kokurikuler, daftar TP, rata-rata, peringkat), fase per kelas (SMA),
@@ -7,6 +7,7 @@
 // v1.1: identitas sekolah per jenis rapor (dicetak pada sampul dan halaman identitas sekolah).
 // v1.5 (14.38.13): kalimat capaian tertinggi (TP diceklist) dan terendah (TP tidak diceklist) untuk deskripsi rapor;
 // kosong = kalimat predikat (nilai santri / predikat terendah). {tp} menempatkan daftar TP. Ada contoh langsung.
+// v1.6 (14.38.14): tanda air logo rapor (sakelar, logo, kepekatan, ukuran) dengan contoh halaman.
 import { ref, computed, watch, onMounted } from 'vue'
 import { PhFloppyDisk, PhPlus, PhX, PhSignature, PhInfo } from '@phosphor-icons/vue'
 import { usePenilaian } from '@/stores/penilaian'
@@ -16,13 +17,14 @@ import { JENIS_RAPOR } from '@/lib/penilaian'
 import { IDENTITAS_SEKOLAH } from '@/lib/rapor'
 import { deskripsiCapaian, kalimatGabung, predikatTerendah } from '@/lib/nilai'
 import PilihLogo from '@/components/PilihLogo.vue'
+import logoLokal from '@/assets/logo-pondok.png'
 
 const pn = usePenilaian(); const lb = useLembaga(); const ui = useUI(); const proses = ref(false)
 onMounted(() => lb.muat().catch(() => {}))
 const jenis = ref('sma')
 const boleh = computed(() => pn.bolehAtur(jenis.value) && !pn.terkunci)
 const f = ref(null); const dimensiBaru = ref('')
-function salinForm() { const k = pn.ketentuan[jenis.value]; f.value = k ? { ...k, ambang_bawaan: Number(k.ambang_bawaan), fase: { ...(k.fase || {}) }, dimensi: [...(k.dimensi || [])], identitas: { ...(k.identitas || {}) } } : null }
+function salinForm() { const k = pn.ketentuan[jenis.value]; f.value = k ? { ...k, tanda_air: !!k.tanda_air, tanda_air_logo: k.tanda_air_logo || '', tanda_air_opasitas: Math.round(Number(k.tanda_air_opasitas ?? 0.07) * 100), tanda_air_ukuran: Number(k.tanda_air_ukuran ?? 120), ambang_bawaan: Number(k.ambang_bawaan), fase: { ...(k.fase || {}) }, dimensi: [...(k.dimensi || [])], identitas: { ...(k.identitas || {}) } } : null }
 watch([jenis, () => pn.ketentuan], salinForm, { immediate: true })
 const sekolah = computed(() => jenis.value !== 'tahfizh')
 
@@ -44,7 +46,8 @@ async function simpan() {
   proses.value = true
   try {
     const isi = { judul: d.judul, kop_kode: d.kop_kode || '', label_ambang: d.label_ambang, ambang_bawaan: Number(d.ambang_bawaan), desimal: Number(d.desimal),
-      signatory_id: d.signatory_id || '', jabatan_ttd: d.jabatan_ttd || '', tempat: d.tempat, catatan: d.catatan || '' }
+      signatory_id: d.signatory_id || '', jabatan_ttd: d.jabatan_ttd || '', tempat: d.tempat, catatan: d.catatan || '',
+      tanda_air: !!d.tanda_air, tanda_air_logo: d.tanda_air_logo || '', tanda_air_opasitas: Number(d.tanda_air_opasitas || 7) / 100, tanda_air_ukuran: Number(d.tanda_air_ukuran || 120) }
     if (sekolah.value) { for (const s of SAKELAR.value) isi[s.k] = !!d[s.k]; isi.fase = d.fase; isi.dimensi = d.dimensi; isi.kalimat_tinggi = d.kalimat_tinggi || ''; isi.kalimat_rendah = d.kalimat_rendah || '' }
     else Object.assign(isi, { utas_juz_sma: Number(d.utas_juz_sma), utas_juz_wustha: Number(d.utas_juz_wustha) })
     const idn = { ...d.identitas }
@@ -52,6 +55,8 @@ async function simpan() {
   } catch (e) { ui.toast(e.message, 'galat') } finally { proses.value = false }
 }
 const penanda = computed(() => lb.signatories.find((s) => s.id === f.value?.signatory_id) || null)
+// 14.38.14: contoh tanda air pada halaman F4 kecil
+const urlAir = computed(() => lb.urlLogo(f.value?.tanda_air_logo || 'logo:pondok') || logoLokal)
 // 14.38.13: contoh deskripsi capaian TP — santri berpredikat kedua tertinggi, TP pertama diceklist, TP kedua tidak
 const predJenis = computed(() => pn.predikatKelompok(jenis.value === 'wustha' ? 'wustha' : 'sma'))
 const gabungJenis = computed(() => jenis.value === 'wustha')
@@ -121,6 +126,36 @@ const contohCapaian = computed(() => {
               <span :class="['absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all', f[s.k] ? 'left-7' : 'left-1']" /></button>
           </li>
         </ul>
+      </section>
+
+      <section class="kartu w-pengumuman space-y-3 p-4">
+        <div class="flex items-start gap-3">
+          <div class="min-w-0 flex-1"><p class="font-bold">Tanda air logo</p>
+            <p class="text-xs text-teks3">Logo samar di tengah setiap halaman rapor {{ JENIS_RAPOR[jenis].n }} (pratinjau, PDF, dan cetak). Sampul dan leger tidak memakai tanda air.</p></div>
+          <button type="button" role="switch" :aria-checked="!!f.tanda_air" aria-label="Tampilkan tanda air logo" :disabled="!boleh" @click="f.tanda_air = !f.tanda_air"
+            :class="['relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60', f.tanda_air ? 'bg-[#1E7D4F]' : 'bg-garis']">
+            <span :class="['absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all', f.tanda_air ? 'left-7' : 'left-1']" /></button>
+        </div>
+        <template v-if="f.tanda_air">
+          <div class="flex gap-4">
+            <div class="min-w-0 flex-1 space-y-3">
+              <PilihLogo v-model="f.tanda_air_logo" :disabled="!boleh" label="Logo tanda air" kosong="Logo pondok (bawaan)" />
+              <div><label class="label-isian" for="kt-airop">Kepekatan: {{ f.tanda_air_opasitas }}%</label>
+                <input id="kt-airop" v-model.number="f.tanda_air_opasitas" type="range" min="3" max="25" step="1" class="w-full accent-[var(--tab-aktif)]" :disabled="!boleh" />
+                <p class="text-xs text-teks3">Disarankan 5–10% agar teks tetap jelas terbaca.</p></div>
+              <div><label class="label-isian" for="kt-airuk">Lebar logo: {{ f.tanda_air_ukuran }} mm</label>
+                <input id="kt-airuk" v-model.number="f.tanda_air_ukuran" type="range" min="60" max="180" step="10" class="w-full accent-[var(--tab-aktif)]" :disabled="!boleh" /></div>
+            </div>
+            <div class="shrink-0 text-center">
+              <div class="relative mx-auto overflow-hidden rounded border border-garis bg-white shadow-kartu" style="width: 108px; height: 166px" aria-label="Contoh halaman dengan tanda air">
+                <div class="absolute inset-x-3 top-3 space-y-1"><div class="h-1.5 rounded bg-black/20" /><div class="h-1 w-3/4 rounded bg-black/10" />
+                  <div v-for="i in 9" :key="i" class="h-1 rounded bg-black/10" :style="{ width: i % 3 ? '100%' : '70%', marginTop: i === 1 ? '10px' : '' }" /></div>
+                <img :src="urlAir" alt="" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ width: (f.tanda_air_ukuran / 215 * 108) + 'px', opacity: f.tanda_air_opasitas / 100 }" />
+              </div>
+              <p class="mt-1 text-[11px] text-teks3">Contoh halaman F4</p>
+            </div>
+          </div>
+        </template>
       </section>
 
       <section v-if="sekolah && f.pakai_tp" class="kartu w-penilaian space-y-3 p-4 xl:col-span-2">

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/penilaian/CetakRaporKelas.vue | v1.3 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/penilaian/CetakRaporKelas.vue | v1.4 | 14.38.14: tanda air logo rapor | 16/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Panel cetak rapor satu kelas (Wali Kelas → Rapor → Cetak): pemeriksaan kelengkapan, pilihan santri, dan dokumen:
@@ -143,7 +143,7 @@ function excel() {
       </div>
     </LembarBawah>
 
-    <LembarRapor v-model:pratinjau="pratinjau" :judul="`${judul} · ${namaKelasRapor(D.kelas)}`" :keterangan="LABEL_SEMESTER[D.semester]" :mendatar="jenis === 'leger'" :nama-berkas="namaBerkasRapor">
+    <LembarRapor v-model:pratinjau="pratinjau" :judul="`${judul} · ${namaKelasRapor(D.kelas)}`" :keterangan="LABEL_SEMESTER[D.semester]" :mendatar="jenis === 'leger'" :nama-berkas="namaBerkasRapor" :tanda-air="jenis === 'rapor' ? D.ketentuan : null">
       <RaporSekolah v-if="jenis === 'rapor'" :D="D" :pilih="pilih" />
       <SampulRapor v-else-if="['sampul', 'sekolah', 'santri'].includes(jenis)" :D="D" :mode="jenis" :pilih="pilih" :foto="foto" />
       <LegerRapor v-else-if="['leger', 'ketercapaian'].includes(jenis)" :D="D" :mode="jenis" />
