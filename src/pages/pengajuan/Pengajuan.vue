@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengajuan/Pengajuan.vue | v1.8 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/pengajuan/Pengajuan.vue | v1.9 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Pengajuan izin, sakit, dinas luar, dan cuti. Tab: Pengajuan saya (semua pegawai), Persetujuan (pejabat
 // penyetuju dan Plt), Semua (admin ber-izin lihat_pengajuan/superadmin: rekap, Excel, cetak F4), Ketentuan (dibaca semua).
@@ -141,7 +141,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => s.sumber_jabatan
               <span class="min-w-0 flex-1">
                 <span class="flex flex-wrap items-center gap-1.5">
                   <span :class="['lencana', 'w-' + STATUS_PENGAJUAN[r.status].w]">{{ STATUS_PENGAJUAN[r.status].n }}</span>
-                  <span v-if="r.menunggu_saya" class="lencana w-beranda">Perlu keputusan Anda</span>
+                  <span v-if="r.menunggu_saya" class="lencana w-bahaya">Perlu keputusan Anda</span>
                   <span v-if="r.melebihi_kuota" class="lencana w-tahfizh"><PhWarning :size="12" weight="bold" /> Melebihi kuota</span>
                 </span>
                 <span class="mt-1 block font-bold leading-snug">{{ tab === 'saya' ? r.jenis : r.pemohon }} · {{ r.jumlah_hari }} hari</span>

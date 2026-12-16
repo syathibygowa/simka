@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/laporan/TabTandaTangan.vue | v1.0 | Fase 8 – Tahap 5 Kotak masuk tanda tangan dokumen | 10/10/2026 -->
+<!-- SIMKA PRO | src/pages/laporan/TabTandaTangan.vue | v1.1 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Kotak masuk tanda tangan (menu Dokumen → Tanda tangan): permintaan tanda tangan elektronik laporan resmi untuk
 // akun ini. "Periksa" membuka salinan beku laporan (sama persis dengan yang diajukan) dan dari sana pejabat dapat
@@ -24,7 +24,7 @@ const tolak = ref(null)
 async function kirimTolak() {
   try { await dr.tandatangani(tolak.value.x.dok.id, false, tolak.value.catatan); tolak.value = null; ui.toast('Dokumen ditolak. Pengaju menerima pemberitahuan.') } catch (e) { ui.toast(e.message, 'galat') }
 }
-const KEPUTUSAN = { ditandatangani: { n: 'Ditandatangani', w: 'presensi', ikon: PhCheckCircle }, ditolak: { n: 'Ditolak', w: 'beranda', ikon: PhXCircle }, menunggu: { n: 'Dibatalkan pengaju', w: 'hakakses', ikon: PhClockCounterClockwise } }
+const KEPUTUSAN = { ditandatangani: { n: 'Ditandatangani', w: 'presensi', ikon: PhCheckCircle }, ditolak: { n: 'Ditolak', w: 'bahaya', ikon: PhXCircle }, menunggu: { n: 'Dibatalkan pengaju', w: 'hakakses', ikon: PhClockCounterClockwise } }
 </script>
 <template>
   <div class="space-y-4">

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/wali/KehadiranWali.vue | v1.2 | Perbaikan 13.6.0: sub-tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/wali/KehadiranWali.vue | v1.3 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Kehadiran anak: persentase program pokok (kelas + halaqah + asrama; Terlambat dan Bolos dihitung hadir),
 // rekap per kegiatan termasuk ekskul, jumlah HISBAT, dan catatan per tanggal. Periode bawaan bulan ini, paling panjang satu semester.
@@ -30,7 +30,7 @@ const jumlahKode = computed(() => [
   { k: 'I', n: pokok.value.izin }, { k: 'S', n: pokok.value.sakit }, { k: 'A', n: pokok.value.absen },
   { k: 'B', n: pokok.value.bolos }, { k: 'T', n: pokok.value.terlambat },
 ])
-const warnaPersen = (p) => (p == null ? 'beranda' : p >= 90 ? 'presensi' : p >= 80 ? 'tahfizh' : 'klinik')
+const warnaPersen = (p) => (p == null ? 'hakakses' : p >= 90 ? 'presensi' : p >= 80 ? 'tahfizh' : 'klinik')
 
 // Sesi dikelompokkan per tanggal
 const hari = computed(() => {

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/wali/PengumumanWali.vue | v1.0 | Fase 9 – Tahap 13.3.0 Pengumuman di Portal Wali | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/wali/PengumumanWali.vue | v1.1 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Pengumuman pondok untuk wali: pengumuman penting yang belum dibaca di atas; diketuk untuk membuka isi lengkap
 // (teks tebal/miring), dan saat dibuka otomatis ditandai dibaca. Kartu ajakan menyalakan notifikasi HP.
@@ -56,7 +56,7 @@ async function nyalakan() {
         <span class="chip-ikon h-10 w-10 shrink-0"><component :is="p.penting ? PhPushPin : PhMegaphone" :size="22" weight="duotone" /></span>
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap gap-1.5">
-            <span v-if="p.penting" class="lencana w-beranda">Penting</span>
+            <span v-if="p.penting" class="lencana w-bahaya">Penting</span>
             <span v-if="!p.dibaca_pada" class="lencana w-notifikasi">Baru</span>
           </span>
           <span :class="['mt-1 block leading-snug', p.dibaca_pada ? 'font-bold' : 'font-extrabold']">{{ p.judul }}</span>

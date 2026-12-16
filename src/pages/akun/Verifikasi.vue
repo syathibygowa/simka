@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/akun/Verifikasi.vue | v1.6 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/akun/Verifikasi.vue | v1.7 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Verifikasi pendaftaran dan pengelolaan akun pegawai (admin dengan izin, superadmin).
 import { ref, computed, onMounted } from 'vue'
@@ -251,7 +251,7 @@ const tutupSemua = () => { v.value = null; k.value = null; hasil.value = null }
               <PhKey :size="22" weight="duotone" style="color: var(--c)" /> Buat kata sandi sementara</button></li>
             <li v-if="sesi.isSuperadmin && k.status_akun === 'aktif'"><button class="w-pengaturan flex min-h-[52px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2" @click="mulaiPeran">
               <PhShieldCheck :size="22" weight="duotone" style="color: var(--c)" /> Atur peran admin</button></li>
-            <li><button :class="['flex min-h-[52px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2', k.status_akun === 'aktif' ? 'w-beranda' : 'w-presensi']" @click="ubahStatus">
+            <li><button :class="['flex min-h-[52px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2', k.status_akun === 'aktif' ? 'w-bahaya' : 'w-presensi']" @click="ubahStatus">
               <component :is="k.status_akun === 'aktif' ? PhProhibit : PhArrowCounterClockwise" :size="22" weight="duotone" style="color: var(--c)" />
               {{ k.status_akun === 'aktif' ? 'Nonaktifkan akun' : 'Aktifkan akun kembali' }}</button></li>
           </template>

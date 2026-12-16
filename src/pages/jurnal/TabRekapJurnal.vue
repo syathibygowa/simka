@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/jurnal/TabRekapJurnal.vue | v1.8 | 14.38.9: tabel ceklist tanpa kolom dan baris persentase | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/jurnal/TabRekapJurnal.vue | v1.9 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 import { namaBerkas, periodeRentang } from '@/lib/namaBerkas'
 // Rekap jurnal per periode: persentase pengisian (hari terisi ÷ hari wajib), butir ceklist, dan kegiatan per status.
@@ -33,7 +33,7 @@ async function muat() {
 const tampil = computed(() => data.value.filter((r) => (!unit.value || org.turunan(unit.value).has(r.org_unit_id))
   && (!cari.value.trim() || [r.nama, r.niy].join(' ').toLowerCase().includes(cari.value.toLowerCase().trim()))))
 const banyak = computed(() => data.value.length > 1)
-const warna = (p) => (p == null ? 'hakakses' : p >= 90 ? 'presensi' : p >= 75 ? 'tahfizh' : 'beranda')
+const warna = (p) => (p == null ? 'hakakses' : p >= 90 ? 'presensi' : p >= 75 ? 'tahfizh' : 'bahaya')
 const persen = (p) => (p == null ? '–' : String(p).replace('.', ',') + '%')
 const total = computed(() => {
   const t = { w: 0, t: 0 }; tampil.value.forEach((r) => { t.w += r.hari_wajib; t.t += r.hari_terisi })

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/jurnal/TabHarian.vue | v1.0 | Fase 3 – Tahap 3 Jurnal harian | 04/10/2026 -->
+<!-- SIMKA PRO | src/pages/jurnal/TabHarian.vue | v1.1 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Jurnal hari ini (atau kemarin, batas H+1): ceklist dari template jabatan (langsung tercatat) dan
 // kegiatan tambahan yang ditulis sendiri (jam, uraian, foto opsional → diverval admin).
@@ -42,7 +42,7 @@ async function simpanCatatan() {
 
 // ---------- Kegiatan tambahan ----------
 const fk = ref(null); const foto = ref(null); const simpanan = ref(false)
-const STATUS = { menunggu: { n: 'Menunggu verval', w: 'tahfizh' }, disetujui: { n: 'Disetujui', w: 'presensi' }, dikembalikan: { n: 'Dikembalikan', w: 'beranda' } }
+const STATUS = { menunggu: { n: 'Menunggu verval', w: 'tahfizh' }, disetujui: { n: 'Disetujui', w: 'presensi' }, dikembalikan: { n: 'Dikembalikan', w: 'bahaya' } }
 const jam = (v) => (v ? String(v).slice(0, 5).replace(':', '.') : '')
 const bolehUbah = (k) => k.status !== 'disetujui' && (h.value?.terbuka || k.status === 'dikembalikan')
 function tambah() {

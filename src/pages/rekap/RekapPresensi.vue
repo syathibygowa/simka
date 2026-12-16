@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/rekap/RekapPresensi.vue | v1.9 | 14.33.0: kartu statistik harian memakai KartuStatistik (besar, berwarna) | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/rekap/RekapPresensi.vue | v1.10 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Rekap presensi pegawai (admin dan superadmin): harian (semua sesi semua pegawai) dan periode
 // (ringkasan per pegawai), saring per bidang, ekspor Excel, dan cetak F4 dengan kop + tanda tangan.
@@ -62,7 +62,7 @@ const SARING_H = [
   { k: 'izin', n: 'Izin/sakit/cuti' }, { k: 'tk', n: 'Tanpa keterangan' }, { k: 'verval', n: 'Menunggu verval' },
 ]
 const statusBaris = (r) => r.status ? (STATUS_PRESENSI[r.status] || { n: r.status, w: 'hakakses' })
-  : r.keadaan === 'terbuka' ? { n: 'Belum presensi', w: 'santri' } : r.keadaan === 'akan_datang' ? { n: 'Akan datang', w: 'hakakses' } : { n: r.opsional ? 'Tidak dipakai' : 'Terlewat', w: r.opsional ? 'hakakses' : 'beranda' }
+  : r.keadaan === 'terbuka' ? { n: 'Belum presensi', w: 'santri' } : r.keadaan === 'akan_datang' ? { n: 'Akan datang', w: 'hakakses' } : { n: r.opsional ? 'Tidak dipakai' : 'Terlewat', w: r.opsional ? 'hakakses' : 'bahaya' }
 const tampilH = computed(() => harian.value.filter((r) => unitCocok(r.org_unit_id) && cocokCari(r) && (
   saringH.value === 'semua' || (saringH.value === 'belum' && !r.status && !r.opsional) || (saringH.value === 'terlambat' && r.status === 'terlambat')
   || (saringH.value === 'izin' && ['izin', 'sakit', 'cuti'].includes(r.status)) || (saringH.value === 'tk' && r.status === 'tanpa_keterangan')
@@ -81,7 +81,7 @@ const statH = computed(() => {
     { judul: 'Hadir', nilai: r.hadir, ikon: PhCheckCircle, warna: 'presensi', keterangan: pr(r.hadir) },
     { judul: 'Terlambat', nilai: r.terlambat, ikon: PhClockCountdown, warna: 'tahfizh', keterangan: pr(r.terlambat) },
     { judul: 'Izin/sakit/cuti', nilai: r.izin, ikon: PhFirstAidKit, warna: 'klinik', keterangan: pr(r.izin) },
-    { judul: 'Terlewat/TK', nilai: r.tk, ikon: PhWarningCircle, warna: 'beranda', keterangan: pr(r.tk) },
+    { judul: 'Terlewat/TK', nilai: r.tk, ikon: PhWarningCircle, warna: 'bahaya', keterangan: pr(r.tk) },
     { judul: 'Belum/akan datang', nilai: r.belum, ikon: PhHourglassMedium, warna: 'santri', keterangan: 'Sesi belum berlangsung' },
   ]
 })
@@ -92,7 +92,7 @@ const totalP = computed(() => {
   t.persen = t.sesi ? Math.round((1000 * (t.hadir + t.terlambat + t.dinas_luar)) / t.sesi) / 10 : null
   return t
 })
-const warnaPersen = (p) => (p == null ? 'hakakses' : p >= 90 ? 'presensi' : p >= 75 ? 'tahfizh' : 'beranda')
+const warnaPersen = (p) => (p == null ? 'hakakses' : p >= 90 ? 'presensi' : p >= 75 ? 'tahfizh' : 'bahaya')
 const jam = (v) => (v ? formatJam(v) : '–')
 
 function ekspor() {

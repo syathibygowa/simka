@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/MenuAkun.vue | v1.1 | 14.38.3: tombol peran aktif mengikuti warna tema | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/MenuAkun.vue | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Avatar dan menu akun (desktop): profil, tema, keluar; di mode demo dapat berganti peran.
 import { ref, onMounted, onBeforeUnmount } from 'vue'
@@ -46,7 +46,7 @@ const PERAN = { superadmin: 'Superadmin', admin: 'Admin', pegawai: 'Pegawai' }
             </button>
           </div>
         </template>
-        <button class="w-beranda mt-2 flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2" @click="keluar">
+        <button class="w-bahaya mt-2 flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2" @click="keluar">
           <PhSignOut :size="22" weight="duotone" style="color: var(--c)" /> Keluar
         </button>
       </div>

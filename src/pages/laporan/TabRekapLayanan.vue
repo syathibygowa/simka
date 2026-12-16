@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/laporan/TabRekapLayanan.vue | v1.7 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/laporan/TabRekapLayanan.vue | v1.8 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Laporan periode modul layanan (menu Dokumen → Rekap layanan): Security, libur santri, pengajuan pegawai, klinik.
 // Pilihan laporan tampil sesuai hak (diperiksa server). Daftar santri berurutan NIS, Nama, JK. Data klinik tanpa diagnosis.
@@ -55,7 +55,7 @@ const jkTeks = (v) => v || '–'
 const statSecurity = computed(() => { const r = d.value?.ringkas || {}; return [
   { judul: 'Keluar', nilai: r.keluar, ikon: PhSignOut, warna: 'jadwal', keterangan: 'Dicatat di gerbang' },
   { judul: 'Kembali', nilai: r.kembali, ikon: PhSignIn, warna: 'presensi', keterangan: `${r.terlambat ?? 0} terlambat` },
-  { judul: 'Ditolak di gerbang', nilai: r.ditolak, ikon: PhProhibit, warna: 'beranda', keterangan: 'Tanpa izin berlaku' },
+  { judul: 'Ditolak di gerbang', nilai: r.ditolak, ikon: PhProhibit, warna: 'bahaya', keterangan: 'Tanpa izin berlaku' },
   { judul: 'Titipan', nilai: r.titipan, ikon: PhPackage, warna: 'tahfizh', keterangan: `${r.titipan_belum ?? 0} belum diambil` },
   { judul: 'Tamu', nilai: r.tamu, ikon: PhUsers, warna: 'pengumuman', keterangan: `${r.tamu_orang ?? 0} orang` },
   { judul: 'Kunjungan wali', nilai: r.kunjungan, ikon: PhHouseLine, warna: 'santri', keterangan: `${r.kunjungan_luar_jadwal ?? 0} di luar jadwal` },
@@ -169,7 +169,7 @@ const ada = computed(() => !!d.value)
       @buka="terapkanResmi" @tutup="tutupResmi" />
 
     <p v-if="ll.memuat" class="py-10 text-center text-teks3">Menyusun laporan…</p>
-    <p v-else-if="ll.galat" class="kartu w-beranda flex items-center gap-2 p-5 text-sm font-semibold"><PhWarningCircle :size="22" weight="duotone" style="color: var(--c)" /> {{ ll.galat }}</p>
+    <p v-else-if="ll.galat" class="kartu w-bahaya flex items-center gap-2 p-5 text-sm font-semibold"><PhWarningCircle :size="22" weight="duotone" style="color: var(--c)" /> {{ ll.galat }}</p>
     <template v-else-if="d">
       <div class="flex flex-wrap items-center gap-2">
         <label v-if="jenis === 'pengajuan'" class="relative min-w-[14rem] flex-1"><span class="sr-only">Cari pegawai</span>
@@ -212,7 +212,7 @@ const ada = computed(() => !!d.value)
         <section v-for="p in d.periode" :key="p.id" class="kartu p-4">
           <div class="flex flex-wrap items-baseline gap-2"><h3 class="judul-bagian flex-1">{{ p.nama }}</h3><span class="text-xs text-teks3">Pulang {{ formatWaktu(p.pulang_pada) }} · batas kembali {{ formatWaktu(p.kembali_batas) }}</span></div>
           <div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-7">
-            <div v-for="[k, n, w] in [['peserta', 'Peserta', 'santri'], ['boleh', 'Boleh libur', 'presensi'], ['tidak', 'Tidak libur', 'beranda'], ['pulang', 'Sudah pulang', 'jadwal'], ['kembali_tepat', 'Kembali tepat', 'presensi'], ['kembali_terlambat', 'Terlambat', 'tahfizh'], ['belum_kembali', 'Belum kembali', 'klinik']]"
+            <div v-for="[k, n, w] in [['peserta', 'Peserta', 'santri'], ['boleh', 'Boleh libur', 'presensi'], ['tidak', 'Tidak libur', 'bahaya'], ['pulang', 'Sudah pulang', 'jadwal'], ['kembali_tepat', 'Kembali tepat', 'presensi'], ['kembali_terlambat', 'Terlambat', 'tahfizh'], ['belum_kembali', 'Belum kembali', 'klinik']]"
               :key="k" :class="['rounded-xl p-2 text-center', 'w-' + w]" style="background: color-mix(in srgb, var(--c) 10%, transparent)">
               <p class="text-xl font-extrabold tabular-nums">{{ p[k] }}</p><p class="text-xs text-teks2">{{ n }}</p></div>
           </div>
@@ -223,7 +223,7 @@ const ada = computed(() => !!d.value)
           <ul v-else class="mt-2 divide-y divide-garis">
             <li v-for="(x, i) in d.masalah" :key="i" class="flex flex-wrap items-baseline gap-x-3 py-2 text-sm">
               <span class="w-16 tabular-nums text-teks3">{{ x.nis }}</span><span class="font-semibold">{{ x.nama }}</span><span class="text-xs text-teks3">{{ jkTeks(x.jk) }} · {{ x.kelas || '–' }} · {{ x.kamar || '–' }}</span>
-              <span :class="['lencana ml-auto', x.kembali ? 'w-tahfizh' : 'w-beranda']">{{ x.keadaan }}{{ x.menit ? ` ${x.menit} menit` : '' }}</span></li>
+              <span :class="['lencana ml-auto', x.kembali ? 'w-tahfizh' : 'w-bahaya']">{{ x.keadaan }}{{ x.menit ? ` ${x.menit} menit` : '' }}</span></li>
           </ul>
         </section>
       </template>

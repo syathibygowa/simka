@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/walikelas/TabRingkasanKelas.vue | v1.3 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/walikelas/TabRingkasanKelas.vue | v1.4 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Dasbor pemantauan seluruh kelas (admin, superadmin, pimpinan): kehadiran kelas, absensi kelas hari ini sudah/belum diisi,
 // santri sakit/izin, dan keterlaksanaan pelajaran (jurnal mengajar) per kelas. Saring jenjang; cetak F4 mendatar dan Excel.
@@ -88,7 +88,7 @@ function ekspor() {
             <span class="w-24 shrink-0 text-right tabular-nums">{{ x.jp_terlaksana }}/{{ x.jp_terjadwal }} JP</span>
           </div>
           <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
-            <span class="lencana w-pengajuan">I {{ x.izin }}</span><span class="lencana w-klinik">S {{ x.sakit }}</span><span class="lencana w-beranda">A {{ x.absen }}</span>
+            <span class="lencana w-pengajuan">I {{ x.izin }}</span><span class="lencana w-klinik">S {{ x.sakit }}</span><span class="lencana w-bahaya">A {{ x.absen }}</span>
             <span v-if="x.sakit_aktif" class="lencana w-klinik"><PhFirstAidKit :size="12" /> {{ x.sakit_aktif }} di klinik</span>
             <span v-if="x.izin_aktif" class="lencana w-pengajuan"><PhSignOut :size="12" /> {{ x.izin_aktif }} izin</span>
             <span v-if="x.jp_kosong" class="lencana w-tahfizh">{{ x.jp_kosong }} JP belum diisi</span>

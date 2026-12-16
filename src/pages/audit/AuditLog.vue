@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/audit/AuditLog.vue | v2.4 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/audit/AuditLog.vue | v2.5 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Audit log 30 hari terakhir, KHUSUS SUPERADMIN (server juga menolak akun lain).
 // Kartu statistik per kategori aktivitas sekaligus menjadi saringan; saring tanggal, pelaku, dan jenis data;
@@ -53,7 +53,7 @@ const TABEL = {
 }
 const AKSI = {
   tambah: { n: 'Menambah', i: PhPlusCircle, w: 'presensi' }, ubah: { n: 'Mengubah', i: PhPencilSimpleLine, w: 'pegawai' },
-  hapus: { n: 'Menghapus', i: PhMinusCircle, w: 'beranda' },
+  hapus: { n: 'Menghapus', i: PhMinusCircle, w: 'bahaya' },
 }
 const aksiDari = (a) => AKSI[a] || { n: a === 'impor_pegawai' ? 'Mengimpor' : a.replace(/_/g, ' '), i: PhLightning, w: 'tahfizh' }
 const namaTabel = (t) => TABEL[t] || (t ? t.replace(/_/g, ' ') : 'Sistem')

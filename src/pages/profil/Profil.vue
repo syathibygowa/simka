@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/profil/Profil.vue | v1.14 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/profil/Profil.vue | v1.15 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -102,7 +102,7 @@ function ganti(p) { sesi.masukDemo(p); notif.berhenti(); pengumuman.berhenti(); 
       </div>
     </section>
 
-    <button class="kartu w-beranda flex w-full items-center gap-3 p-5 text-left hover:bg-permukaan2" @click="keluar">
+    <button class="kartu w-bahaya flex w-full items-center gap-3 p-5 text-left hover:bg-permukaan2" @click="keluar">
       <span class="chip-ikon h-10 w-10"><PhSignOut :size="22" weight="duotone" /></span>
       <span class="font-bold">Keluar dari akun</span>
     </button>

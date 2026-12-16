@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/cek/CekDokumen.vue | v1.1 | Fase 8 – Status ditolak dan tanda tangan basah | 11/10/2026 -->
+<!-- SIMKA PRO | src/pages/cek/CekDokumen.vue | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Halaman publik Cek Keabsahan Dokumen (tanpa masuk). Dibuka dengan memindai QR pada dokumen atau mengetik
 // kode validasi 8 karakter. Menampilkan data asli dari database (jenis, nomor, perihal, nama yang bersangkutan,
@@ -72,7 +72,7 @@ onMounted(() => props.kode && periksa(props.kode))
         <p class="mt-3 flex items-center gap-1.5 text-xs text-teks3"><PhFingerprintSimple :size="16" /> Sidik digital {{ hasil.sidik }}</p>
       </section>
 
-      <section v-else class="w-beranda mt-5 rounded-2xl p-4" style="background: color-mix(in srgb, var(--c) 10%, rgb(var(--permukaan)))" aria-live="polite">
+      <section v-else class="w-bahaya mt-5 rounded-2xl p-4" style="background: color-mix(in srgb, var(--c) 10%, rgb(var(--permukaan)))" aria-live="polite">
         <p class="flex items-center gap-2 text-lg font-extrabold" style="color: var(--c)"><PhXCircle :size="30" weight="duotone" />
           {{ hasil.galat ? 'Pemeriksaan gagal' : hasil.kurang ? 'Kode belum lengkap' : 'Dokumen tidak dikenal' }}</p>
         <p class="mt-2 text-sm text-teks2">{{ hasil.galat ? 'Periksa koneksi internet lalu coba lagi.' : hasil.kurang ? 'Kode validasi terdiri atas 8 huruf dan angka, misalnya 7KQ2-M9XA.'

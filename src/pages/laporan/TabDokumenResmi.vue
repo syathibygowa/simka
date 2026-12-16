@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/laporan/TabDokumenResmi.vue | v1.4 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/laporan/TabDokumenResmi.vue | v1.5 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Registri dokumen resmi bertanda tangan elektronik: kode validasi, jenis, nomor, perihal, atas nama, penanda tangan,
 // status, dan berapa kali diperiksa. Admin/superadmin melihat semua; pegawai melihat dokumen yang diterbitkan atau
@@ -37,7 +37,7 @@ const statistik = computed(() => {
   return [
     { judul: 'Dokumen terbit', nilai: d.length, ikon: PhFileText, warna: 'laporan', ket: 'Pada periode terpilih' },
     { judul: 'Sah', nilai: d.filter((x) => x.status === 'sah').length, ikon: PhSealCheck, warna: 'presensi', ket: 'Berlaku' },
-    { judul: 'Dicabut', nilai: d.filter((x) => x.status === 'dicabut').length, ikon: PhProhibit, warna: 'beranda', ket: 'Tidak berlaku lagi' },
+    { judul: 'Dicabut', nilai: d.filter((x) => x.status === 'dicabut').length, ikon: PhProhibit, warna: 'bahaya', ket: 'Tidak berlaku lagi' },
     { judul: 'Diperiksa publik', nilai: d.reduce((n, x) => n + (x.jumlah_cek || 0), 0), ikon: PhMagnifyingGlass, warna: 'verifikasi', ket: 'Kali kode dicek' },
   ]
 })

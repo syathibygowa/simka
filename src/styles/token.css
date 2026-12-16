@@ -1,4 +1,4 @@
-/* SIMKA PRO | src/styles/token.css | v3.6 | 14.38.3: tiga tema warna (Merah pondok, Hijau pesantren, Biru teduh) | 12/12/2026 */
+/* SIMKA PRO | src/styles/token.css | v3.7 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 */
 /* =====================================================================
    SIMKA PRO · Token warna dan tema
    Semua warna teks sudah diuji kontrasnya (WCAG AA, ≥ 4,5:1) terhadap
@@ -82,6 +82,7 @@
    terang agar tetap kontras di latar gelap.
    --------------------------------------------------------------------- */
 .w-beranda    { --c: rgb(var(--utama)); --c2: #E07A2E; }   /* 14.38.3: mengikuti warna tema */
+.w-bahaya     { --c: rgb(var(--merah)); --c2: #E07A2E; }   /* 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) — selalu merah, tidak ikut tema */
 .w-presensi   { --c: #1E7D4F; --c2: #0B7F81; }
 .w-pegawai    { --c: #2F5FA8; --c2: #3B4CB0; }
 .w-santri     { --c: #0B7F81; --c2: #2F5FA8; }
@@ -129,6 +130,7 @@
 .w-rapat      { --c: #3F51B5; --c2: #0E7C86; }   /* biru indigo — rapat, 6,4:1 */
 
 .dark .w-beranda    { --c: rgb(var(--utama)); --c2: #FFB074; }
+.dark .w-bahaya     { --c: rgb(var(--merah)); --c2: #FFB074; }
 .dark .w-presensi   { --c: #5BD69A; --c2: #4FD1D3; }
 .dark .w-pegawai    { --c: #8AB4F8; --c2: #9AA6FF; }
 .dark .w-santri     { --c: #4FD1D3; --c2: #8AB4F8; }

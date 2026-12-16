@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/agenda/Agenda.vue | v1.9 | 14.28.0: agenda jenis Rapat terhubung ke menu Rapat (konfirmasi, presensi, notulen) | 26/10/2026 -->
+<!-- SIMKA PRO | src/pages/agenda/Agenda.vue | v1.10 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Agenda dan kalender pondok. Semua pegawai melihat agenda yang ditujukan kepadanya beserta hari libur pondok
 // dalam kalender bulanan. Admin ber-izin kelola_agenda membuat agenda dengan sasaran dan pengingat H-n;
@@ -32,7 +32,7 @@ import TandaTangan from '@/components/cetak/TandaTangan.vue'
 const props = defineProps({ id: String })
 const router = useRouter(); const route = useRoute(); const ag = useAgenda(); const lembaga = useLembaga(); const pg = usePengumuman(); const sesi = useSesi(); const ui = useUI()
 const kelola = computed(() => ag.bolehKelola())
-const JENIS = { kegiatan: { n: 'Kegiatan', i: PhSparkle, w: 'agenda' }, rapat: { n: 'Rapat', i: PhUsersThree, w: 'pengajuan' }, libur: { n: 'Libur', i: PhConfetti, w: 'beranda' }, lainnya: { n: 'Lainnya', i: PhDotsThreeCircle, w: 'tahfizh' } }
+const JENIS = { kegiatan: { n: 'Kegiatan', i: PhSparkle, w: 'agenda' }, rapat: { n: 'Rapat', i: PhUsersThree, w: 'pengajuan' }, libur: { n: 'Libur', i: PhConfetti, w: 'bahaya' }, lainnya: { n: 'Lainnya', i: PhDotsThreeCircle, w: 'tahfizh' } }
 const HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
 const iso = (d) => d.toISOString().slice(0, 10)
@@ -264,7 +264,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => s.sumber_jabatan
           <button class="tombol-wa-garis" @click="bukaWA(terpilih)"><PhWhatsappLogo :size="20" weight="duotone" /> Undang/ingatkan via WA</button>
           <button class="tombol-garis" @click="ubah(terpilih)"><PhPencilSimple :size="20" weight="duotone" /> {{ terpilih.ulang ? 'Ubah seri' : 'Ubah' }}</button>
           <button v-if="terpilih.ulang" class="tombol-garis" @click="lewati(terpilih)"><PhSkipForward :size="20" weight="duotone" /> Tiadakan tanggal ini</button>
-          <button class="tombol-garis w-beranda" style="color: var(--c)" @click="hapus(terpilih)"><PhTrash :size="20" weight="duotone" /> Hapus</button>
+          <button class="tombol-garis w-bahaya" style="color: var(--c)" @click="hapus(terpilih)"><PhTrash :size="20" weight="duotone" /> Hapus</button>
         </div>
       </div>
     </LembarBawah>

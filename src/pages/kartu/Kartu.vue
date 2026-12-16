@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/kartu/Kartu.vue | v1.7 | 14.33.0: label Tata letak cetak disembunyikan | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/kartu/Kartu.vue | v1.8 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Kartu pegawai. Kartu saya: lihat depan/belakang, ganti pas foto, cetak, dan ganti kode bila kartu hilang.
 // Cetak massal (admin ber-izin cetak_kartu): pilih pegawai, cetak 9 kartu tegak per F4 (bolak-balik) atau berdampingan.
@@ -112,7 +112,7 @@ async function siapkanMassal() {
           </div>
         </div>
         <div class="space-y-3">
-          <div :class="['kartu p-4', saya.aktif ? 'w-presensi' : 'w-beranda']">
+          <div :class="['kartu p-4', saya.aktif ? 'w-presensi' : 'w-bahaya']">
             <p class="flex items-center gap-2 font-bold"><PhQrCode :size="22" weight="duotone" style="color: var(--c)" /> {{ saya.aktif ? 'Kartu berlaku' : 'Kartu tidak berlaku' }}</p>
             <p class="mt-1 text-sm text-teks2">Berlaku selama Anda tercatat sebagai pegawai aktif. Siapa pun dapat memindai kode QR untuk memeriksa keabsahannya.</p>
             <button class="tombol-teks mt-1 text-sm" @click="salinTautan"><PhLink :size="18" /> Salin tautan verifikasi</button>

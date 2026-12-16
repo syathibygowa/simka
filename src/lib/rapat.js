@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/rapat.js | v1.1 | 14.29.0: urutan jabatan peserta; notulen berformat di laporan WA | 26/10/2026
+// SIMKA PRO | src/lib/rapat.js | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
 import { formatHari, formatPanjang } from './tanggal'
 import { halamanAplikasi } from './wa'
 import { teksWA } from './teksKaya'
@@ -18,7 +18,7 @@ export const KONFIRMASI = {
 }
 export const KEHADIRAN = {
   hadir: { n: 'Hadir', k: 'H', w: 'presensi' }, terlambat: { n: 'Terlambat', k: 'T', w: 'prestasi' }, izin: { n: 'Izin', k: 'I', w: 'pengajuan' },
-  sakit: { n: 'Sakit', k: 'S', w: 'klinik' }, dinas_luar: { n: 'Dinas luar', k: 'DL', w: 'agenda' }, alpa: { n: 'Tanpa keterangan', k: 'A', w: 'beranda' },
+  sakit: { n: 'Sakit', k: 'S', w: 'klinik' }, dinas_luar: { n: 'Dinas luar', k: 'DL', w: 'agenda' }, alpa: { n: 'Tanpa keterangan', k: 'A', w: 'bahaya' },
 }
 export const HADIR = (k) => k === 'hadir' || k === 'terlambat'
 export const jamRapat = (r) => [r.jam_mulai, r.jam_selesai].filter(Boolean).map((j) => String(j).slice(0, 5).replace(':', '.')).join('–')

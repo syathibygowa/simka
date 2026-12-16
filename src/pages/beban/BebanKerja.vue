@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beban/BebanKerja.vue | v1.8 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beban/BebanKerja.vue | v1.9 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Ekuivalensi jam beban kerja per pekan.
 //   Beban saya   : rincian jam pegawai yang masuk, total, jam wajib, kelebihan/kekurangan.
@@ -35,7 +35,7 @@ const aktif = computed(() => TAB.value.find((t) => t.k === props.tab) || TAB.val
 const jam = (v) => (v == null ? '–' : String(Number(v)).replace('.', ','))
 const STATUS = { tetap: 'Tetap', kontrak: 'Kontrak', honorer: 'Honorer' }
 const SINGKAT = { 'Jabatan Struktural': 'Struk-tural', 'Guru Mapel': 'Mapel', 'Guru Tahfizh': 'Tahfizh', 'Guru Walas': 'Walas', 'Fungsional Lainnya': 'Fungsi lain', 'Tugas Tambahan Lainnya': 'Tugas tambahan' }
-const warnaSelisih = (s) => (s == null ? 'hakakses' : s < 0 ? 'beranda' : s > 0 ? 'pegawai' : 'presensi')
+const warnaSelisih = (s) => (s == null ? 'hakakses' : s < 0 ? 'bahaya' : s > 0 ? 'pegawai' : 'presensi')
 const teksSelisih = (s) => (s == null ? 'Tidak terikat' : s === 0 ? 'Pas' : s > 0 ? `Lebih ${jam(s)} jam` : `Kurang ${jam(-s)} jam`)
 
 onMounted(async () => { await Promise.all([bk.muatKomponen(), org.muat(), lembaga.muat(), bolehTampil.value ? bk.muatTampil().catch(() => {}) : null]); muat() })
@@ -165,7 +165,7 @@ const KELOMPOK = { struktural: 'Jabatan struktural', fungsional: 'Jabatan fungsi
             <option v-for="(n, k) in STATUS" :key="k" :value="k">{{ n }}</option></select></div>
         </SaringCorong>
         <div class="mb-3 flex flex-wrap items-center gap-2">
-          <span class="lencana w-beranda">{{ ringkas.kurang }} kurang</span><span class="lencana w-presensi">{{ ringkas.pas }} pas</span>
+          <span class="lencana w-bahaya">{{ ringkas.kurang }} kurang</span><span class="lencana w-presensi">{{ ringkas.pas }} pas</span>
           <span class="lencana w-pegawai">{{ ringkas.lebih }} lebih</span><span class="lencana w-hakakses">{{ ringkas.honorer }} tidak terikat</span>
           <span class="flex-1" />
           <button class="tombol-garis min-h-[40px] text-sm" @click="pratinjau = true"><PhEye :size="18" weight="duotone" /> Pratinjau</button>

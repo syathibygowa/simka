@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/verval/VervalPresensi.vue | v1.4 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/verval/VervalPresensi.vue | v1.5 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Verval Presensi (admin ber-izin verval_presensi dan superadmin):
 //   Antrian verval (luar area, pulang luar area, izin sesi) → keputusan final beralasan
@@ -164,7 +164,7 @@ function tinjauC(c, status) {
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <p class="flex-1 font-bold">{{ c.nama }}</p>
-                <span :class="['lencana', c.status === 'baru' ? 'w-klinik' : c.status === 'wajar' ? 'w-presensi' : 'w-beranda']">{{ { baru: 'Perlu ditinjau', wajar: 'Wajar', pelanggaran: 'Pelanggaran' }[c.status] }}</span>
+                <span :class="['lencana', c.status === 'baru' ? 'w-klinik' : c.status === 'wajar' ? 'w-presensi' : 'w-bahaya']">{{ { baru: 'Perlu ditinjau', wajar: 'Wajar', pelanggaran: 'Pelanggaran' }[c.status] }}</span>
               </div>
               <p class="text-sm font-semibold" style="color: var(--c)">{{ JENIS_CURIGA[c.jenis]?.n }}</p>
               <p class="text-sm text-teks2">{{ JENIS_CURIGA[c.jenis]?.ket(c.rincian || {}) }}</p>

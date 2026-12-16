@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/ekskul/TabDasborEkskul.vue | v1.2 | Perbaikan 13.7.0: saringan kategori ekskul indoor/outdoor | 16/10/2026 -->
+<!-- SIMKA PRO | src/pages/ekskul/TabDasborEkskul.vue | v1.3 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Dasbor ekskul: perkembangan setiap ekskul pada periode — pertemuan terjadwal vs terlaksana, kehadiran anggota,
 // jurnal materi terisi, dan pertemuan terakhir. Admin/pimpinan melihat semua ekskul; pembina melihat ekskul binaannya.
@@ -59,7 +59,7 @@ const keterlaksanaan = (x) => (x.pertemuan_rencana ? Math.min(100, Math.round((x
         <div class="mt-3 h-2 overflow-hidden rounded-full bg-permukaan2" role="img" :aria-label="`Keterlaksanaan pertemuan ${keterlaksanaan(x) ?? 0}%`">
           <div class="h-full rounded-full" :style="{ width: (keterlaksanaan(x) ?? 0) + '%', background: 'var(--c)' }" /></div>
         <p class="mt-1 text-xs text-teks3">Pertemuan {{ x.pertemuan_terlaksana }}/{{ x.pertemuan_rencana }} · jurnal materi {{ x.jurnal_terisi }}</p>
-        <div class="mt-2 flex flex-wrap gap-1.5 text-xs"><span class="lencana w-pengajuan">I {{ x.izin }}</span><span class="lencana w-klinik">S {{ x.sakit }}</span><span class="lencana w-beranda">A {{ x.absen }}</span></div>
+        <div class="mt-2 flex flex-wrap gap-1.5 text-xs"><span class="lencana w-pengajuan">I {{ x.izin }}</span><span class="lencana w-klinik">S {{ x.sakit }}</span><span class="lencana w-bahaya">A {{ x.absen }}</span></div>
         <p class="mt-2 text-xs text-teks2">Terakhir: {{ x.terakhir ? formatPendek(x.terakhir.tanggal) + (x.terakhir.topik ? ' · ' + x.terakhir.topik : '') : 'belum ada pertemuan' }}</p>
       </li>
     </ul>

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/laporan/TabKehadiranSantri.vue | v1.10 | 14.33.0: label Kegiatan dan Ambang persentase disembunyikan | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/laporan/TabKehadiranSantri.vue | v1.11 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Laporan kehadiran santri (menu Dokumen → Kehadiran santri), absensi HISBAT.
 // Jenis: rekap ringkas, rekap matriks (F4 mendatar), laporan individu, daftar perhatian, kepatuhan pengisian (pemantau).
@@ -92,7 +92,7 @@ const statistik = computed(() => {
     { judul: 'Santri', nilai: santri.value.length, ikon: PhStudent, warna: 'santri', keterangan: namaCakupan.value },
     { judul: 'Rata-rata kehadiran', nilai: rata == null ? '–' : rata.toFixed(1).replace('.', ','), satuan: rata == null ? '' : '%', ikon: PhChartPieSlice, warna: 'presensi', keterangan: KEGIATAN_SANTRI[ls.data?.kegiatan || kegiatan.value] },
     { judul: `Di bawah ${ambang.value}%`, nilai: perhatian.value.length, ikon: PhWarningCircle, warna: 'klinik', keterangan: 'Perlu pembinaan' },
-    { judul: 'Sesi absen', nilai: santri.value.reduce((n, s) => n + (s.absen || 0), 0), ikon: PhUserMinus, warna: 'beranda', keterangan: `Bolos ${santri.value.reduce((n, s) => n + (s.bolos || 0), 0)} sesi` },
+    { judul: 'Sesi absen', nilai: santri.value.reduce((n, s) => n + (s.absen || 0), 0), ikon: PhUserMinus, warna: 'bahaya', keterangan: `Bolos ${santri.value.reduce((n, s) => n + (s.bolos || 0), 0)} sesi` },
   ]
 })
 const tanggal = computed(() => (ls.data ? daftarTanggal(ls.data.mulai, ls.data.selesai) : []))

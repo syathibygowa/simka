@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengajuan/FormPengajuan.vue | v1.0 | Fase 3 – Tahap 2 Pengajuan berjenjang | 04/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengajuan/FormPengajuan.vue | v1.1 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Formulir pengajuan izin, sakit, dinas luar, dan cuti. Aturan (lama, kuota, batas tanggal, lampiran, jenjang)
 // diperiksa langsung oleh server saat isian berubah, sehingga pegawai tahu sebelum mengirim.
@@ -118,7 +118,7 @@ async function ajukan() {
 
       <!-- Hasil pemeriksaan server -->
       <div v-if="cek" class="space-y-2" aria-live="polite">
-        <p v-for="g in cek.galat" :key="g" class="w-beranda flex gap-2 rounded-xl p-3 text-sm font-semibold text-teks" style="background: color-mix(in srgb, var(--c) 10%, rgb(var(--permukaan)))">
+        <p v-for="g in cek.galat" :key="g" class="w-bahaya flex gap-2 rounded-xl p-3 text-sm font-semibold text-teks" style="background: color-mix(in srgb, var(--c) 10%, rgb(var(--permukaan)))">
           <PhWarningCircle :size="20" weight="duotone" class="mt-0.5 shrink-0" style="color: var(--c)" />{{ g }}</p>
         <p v-for="g in cek.peringatan" :key="g" class="w-tahfizh flex gap-2 rounded-xl p-3 text-sm text-teks" style="background: color-mix(in srgb, var(--c) 10%, rgb(var(--permukaan)))">
           <PhWarning :size="20" weight="duotone" class="mt-0.5 shrink-0" style="color: var(--c)" />{{ g }} Pengajuan tetap dapat dikirim dengan tanda melebihi kuota.</p>

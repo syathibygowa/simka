@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.9 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.10 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Halaman presensi pegawai (Bagian 9 blueprint): kartu lokasi besar, satu tombol bulat,
 // selfie wajib dari kamera langsung dengan watermark, dan deretan sesi hari ini.
@@ -55,7 +55,7 @@ const akurasiTampil = computed(() => {
   return { garis: 1, n: 'Lemah', warna: g ? '#FF8A7A' : '#B42A26' }
 })
 const kartuLokasi = computed(() => {
-  if (galatGps.value) return { w: 'beranda', ikon: PhWarningCircle, judul: 'Lokasi tidak terbaca', ket: galatGps.value }
+  if (galatGps.value) return { w: 'bahaya', ikon: PhWarningCircle, judul: 'Lokasi tidak terbaca', ket: galatGps.value }
   if (!posisi.value) return { w: 'hakakses', ikon: PhNavigationArrow, judul: 'Membaca lokasi…', ket: 'Tunggu sebentar, GPS sedang mencari posisi Anda.' }
   if (!dp.titik.length) return { w: 'laporan', ikon: PhWarningCircle, judul: 'Titik GPS belum diatur', ket: 'Presensi akan tercatat di luar area dan diverifikasi admin.' }
   if (posisi.value.akurasi > AKURASI_MAKS && !lokasi.value?.diArea) return { w: 'hakakses', ikon: PhNavigationArrow, judul: 'Sinyal GPS belum akurat', ket: `Akurasi ±${posisi.value.akurasi} m, posisi belum dapat dipastikan. Tunggu sebentar di tempat terbuka atau dekat jendela; lokasi diperbarui otomatis.` }

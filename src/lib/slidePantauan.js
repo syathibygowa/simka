@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/slidePantauan.js | v1.8 | 14.38.9: slide Komposisi Pegawai (pegawai aktif per bidang dan status kepegawaian) | 12/12/2026
+// SIMKA PRO | src/lib/slidePantauan.js | v1.9 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
 // Penyusun slide Layar Pantauan dari muatan pantauan_langsung(): setiap slide berisi kartu statistik (dengan daftar
 // nama untuk detail admin/superadmin) dan grafik (batang/lingkaran). Saringan: jenis kelamin, jenjang, bidang.
 // Urutan slide: lihat URUT di akhir susunSlide (Pondok di depan).
@@ -770,7 +770,7 @@ export function slideBeranda(x = {}, d = {}, f = {}) {
         kartu('Dinas luar', n(p.dinas_luar), PhAirplaneTilt, 'jadwal', `${pr(n(p.dinas_luar), tercatat)} dari sesi tercatat`),
         kartu('Izin, sakit, cuti', n(p.izin_sakit_cuti), PhUserMinus, 'klinik', `${n(p.izin)} izin · ${n(p.sakit)} sakit · ${n(p.izin_sakit_cuti) - n(p.izin) - n(p.sakit)} cuti`),
         kartu('Sedang terbuka', n(p.terbuka_belum), PhPlayCircle, 'santri', `${n(p.akan_datang)} sesi akan datang`),
-        kartu('Terlewat / tanpa keterangan', tanpa, PhXCircle, 'beranda', `${pr(tanpa, wajib)} sesi wajib tanpa presensi`),
+        kartu('Terlewat / tanpa keterangan', tanpa, PhXCircle, 'bahaya', `${pr(tanpa, wajib)} sesi wajib tanpa presensi`),
         kartu('Perlu verval', n(p.verval_menunggu), PhSealCheck, 'verval', `${n(p.curiga_baru)} penanda kecurigaan perlu ditinjau`),
       ],
       grafik: [
@@ -801,7 +801,7 @@ export function slideBeranda(x = {}, d = {}, f = {}) {
         kartuP('Sesi ekskul', eks, PhPersonSimpleRun, 'ekskul'),
         kartu('Izin', n(h.izin), PhEnvelopeSimpleOpen, 'pengajuan', `${pr(n(h.izin), n(h.anggota))} dari kehadiran tercatat`),
         kartu('Sakit', n(h.sakit), PhFirstAidKit, 'klinik', `${pr(n(h.sakit), n(h.anggota))} dari kehadiran tercatat`),
-        kartu('Absen', n(h.absen), PhProhibit, 'beranda', `${pr(n(h.absen), n(h.anggota))} dari kehadiran tercatat`),
+        kartu('Absen', n(h.absen), PhProhibit, 'bahaya', `${pr(n(h.absen), n(h.anggota))} dari kehadiran tercatat`),
         kartu('Data wajib kurang', n(st.data_kurang), PhWarningCircle, 'hakakses', 'NISN, tempat, atau tanggal lahir belum lengkap'),
       ],
       grafik: [
@@ -852,7 +852,7 @@ export function slideBeranda(x = {}, d = {}, f = {}) {
         kartu('Berkas belum dibuka', n(k.berkas_belum_dibuka), PhFolderOpen, 'berkas', 'Berkas yang belum dibuka penerima'),
         kartu('Kartu pegawai terbit', n(k.kartu_terbit), PhIdentificationCard, 'profil', `${n(k.tanpa_foto)} akun belum berpas foto`),
         kartu('Notifikasi HP aktif', n(k.perangkat_push), PhPaperPlaneTilt, 'notifikasi', `${pr(n(k.perangkat_push), akun)} dari akun aktif`),
-        kartu('Pegawai tanpa NIY', n(k.tanpa_niy), PhWarningCircle, 'beranda', 'Lengkapi sebelum cetak kartu'),
+        kartu('Pegawai tanpa NIY', n(k.tanpa_niy), PhWarningCircle, 'bahaya', 'Lengkapi sebelum cetak kartu'),
       ],
       grafik: [
         { tipe: 'batang', judul: 'Antrean administrasi', sumbuY: 'Jumlah', label: ['Verval jurnal', 'Pengajuan', 'Berkas belum dibuka', 'Tanpa NIY', 'Tanpa pas foto'],

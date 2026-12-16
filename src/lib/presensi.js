@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/presensi.js | v1.1 | Fase 2 – Tahap 4 Halaman presensi | 03/10/2026
+// SIMKA PRO | src/lib/presensi.js | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
 // Bantuan presensi pegawai: label, format jam, jendela sesi, jarak, dan pemeriksaan jadwal bertumpuk.
 // Perhitungan resmi (waktu, jarak, status) tetap dilakukan server; fungsi di sini hanya untuk tampilan.
 
@@ -154,7 +154,7 @@ export function cariBertumpuk(daftarSesi) {
 export const STATUS_PRESENSI = {
   hadir: { n: 'Hadir', w: 'presensi' }, terlambat: { n: 'Terlambat', w: 'tahfizh' }, dinas_luar: { n: 'Dinas luar', w: 'santri' },
   menunggu_verval: { n: 'Menunggu verval', w: 'pengajuan' }, izin: { n: 'Izin', w: 'pegawai' }, sakit: { n: 'Sakit', w: 'klinik' },
-  cuti: { n: 'Cuti', w: 'profil' }, tanpa_keterangan: { n: 'Tanpa keterangan', w: 'beranda' },
+  cuti: { n: 'Cuti', w: 'profil' }, tanpa_keterangan: { n: 'Tanpa keterangan', w: 'bahaya' },
 }
 export const STATUS_PULANG = {
   belum: { n: 'Belum pulang', w: 'hakakses' }, tepat: { n: 'Pulang tepat', w: 'presensi' }, cepat: { n: 'Pulang cepat', w: 'tahfizh' },
@@ -162,7 +162,7 @@ export const STATUS_PULANG = {
 }
 export const KEADAAN_SESI = {
   akan_datang: { n: 'Akan datang', w: 'hakakses' }, terbuka: { n: 'Sedang terbuka', w: 'presensi' },
-  menunggu_pulang: { n: 'Berlangsung', w: 'santri' }, selesai: { n: 'Selesai', w: 'presensi' }, terlewat: { n: 'Terlewat', w: 'beranda' },
+  menunggu_pulang: { n: 'Berlangsung', w: 'santri' }, selesai: { n: 'Selesai', w: 'presensi' }, terlewat: { n: 'Terlewat', w: 'bahaya' },
 }
 /** Status gabungan satu sesi untuk lencana: status presensi bila ada, selain itu keadaan sesi */
 export function lencanaSesi(s) {

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengumuman/Pengumuman.vue | v1.10 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/pengumuman/Pengumuman.vue | v1.11 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Pengumuman: semua pegawai membaca pengumuman yang ditujukan kepadanya (tanda dibaca/belum).
 // Admin, superadmin, dan pegawai yang diberi hak fitur "pengumuman" (tingkat 2+) dapat membuat,
@@ -133,7 +133,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => /^direktur$/i.te
               <span class="chip-ikon h-10 w-10 shrink-0"><component :is="p.penting ? PhPushPin : PhMegaphone" :size="22" weight="duotone" /></span>
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span v-if="p.penting" class="lencana w-beranda">Penting</span>
+                  <span v-if="p.penting" class="lencana w-bahaya">Penting</span>
                   <span v-if="!masihBerlaku(p)" class="lencana w-hakakses">Sudah lewat</span>
                   <span v-if="p.saya_penerima && !p.dibaca_pada" class="lencana w-notifikasi">Belum dibaca</span>
                 </div>
@@ -185,7 +185,7 @@ const direktur = computed(() => lembaga.signatories.find((s) => /^direktur$/i.te
           <template v-if="kelola">
             <button class="tombol-garis" @click="lihatPembaca(terpilih)"><PhUsers :size="20" weight="duotone" /> Pembaca dan WA</button>
             <button class="tombol-garis" @click="ubah(terpilih)"><PhPencilSimple :size="20" weight="duotone" /> Ubah</button>
-            <button class="tombol-garis w-beranda" style="color: var(--c)" @click="hapus(terpilih)"><PhTrash :size="20" weight="duotone" /> Hapus</button>
+            <button class="tombol-garis w-bahaya" style="color: var(--c)" @click="hapus(terpilih)"><PhTrash :size="20" weight="duotone" /> Hapus</button>
           </template>
         </div>
       </article>

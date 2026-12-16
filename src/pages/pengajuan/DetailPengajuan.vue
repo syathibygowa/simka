@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengajuan/DetailPengajuan.vue | v1.4 | 14.17.0: tembusan dan catatan kepala bidang lain tempat pemohon bertugas | 20/10/2026 -->
+<!-- SIMKA PRO | src/pages/pengajuan/DetailPengajuan.vue | v1.5 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Rincian satu pengajuan: data pemohon, alur persetujuan (tanda setiap jenjang), lampiran, keputusan
@@ -145,7 +145,7 @@ async function lihatLampiran() {
         <div class="flex flex-wrap gap-2">
           <template v-if="d.boleh_putuskan">
             <button class="tombol-utama flex-1" :disabled="proses" @click="putuskan(true)"><PhCheckCircle :size="20" weight="duotone" /> Setujui</button>
-            <button class="tombol-garis w-beranda flex-1" style="color: var(--c)" :disabled="proses" @click="putuskan(false)"><PhXCircle :size="20" weight="duotone" /> Tolak</button>
+            <button class="tombol-garis w-bahaya flex-1" style="color: var(--c)" :disabled="proses" @click="putuskan(false)"><PhXCircle :size="20" weight="duotone" /> Tolak</button>
           </template>
           <button v-if="d.boleh_batal" class="tombol-garis" :disabled="proses" @click="batalkan"><PhProhibit :size="20" weight="duotone" /> Batalkan pengajuan</button>
         </div>

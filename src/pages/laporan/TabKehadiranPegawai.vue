@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/laporan/TabKehadiranPegawai.vue | v1.13 | 14.33.0: label Ambang persentase disembunyikan | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/laporan/TabKehadiranPegawai.vue | v1.14 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Laporan kehadiran pegawai (menu Rekap → Kehadiran pegawai).
 // Jenis: rekap ringkas, rekap matriks (nama × tanggal, F4 mendatar), laporan individu, daftar perhatian.
@@ -113,7 +113,7 @@ const statistik = computed(() => {
     { judul: 'Pegawai', nilai: pegawai.value.length, ikon: PhUsersThree, warna: 'pegawai', keterangan: namaCakupan.value },
     { judul: 'Rata-rata kehadiran', nilai: rata == null ? '–' : rata.toFixed(1).replace('.', ','), satuan: rata == null ? '' : '%', ikon: PhChartPieSlice, warna: 'presensi', keterangan: 'Hadir + terlambat + dinas luar' },
     { judul: `Di bawah ${ambang.value}%`, nilai: perhatian.value.length, ikon: PhWarningCircle, warna: 'klinik', keterangan: 'Perlu pembinaan' },
-    { judul: 'Sesi tanpa keterangan', nilai: pegawai.value.reduce((n, p) => n + (p.tanpa_keterangan || 0), 0), ikon: PhUserMinus, warna: 'beranda', keterangan: 'Termasuk tidak presensi' },
+    { judul: 'Sesi tanpa keterangan', nilai: pegawai.value.reduce((n, p) => n + (p.tanpa_keterangan || 0), 0), ikon: PhUserMinus, warna: 'bahaya', keterangan: 'Termasuk tidak presensi' },
   ]
 })
 
@@ -345,7 +345,7 @@ const subjudul = computed(() => lk.data ? `Periode ${formatPanjang(lk.data.mulai
             <span class="w-14 shrink-0 text-center"><span class="block text-lg font-extrabold tabular-nums">{{ r.tanggal.slice(8, 10) }}</span><span class="block text-xs text-teks3">{{ hariSingkat(r.tanggal) }}</span></span>
             <span class="min-w-0 flex-1"><span class="block font-semibold">{{ r.nama_sesi }}</span><span class="block text-xs text-teks3">{{ jadwal(r) }} · datang {{ jam(r.datang_pada) }} · pulang {{ jam(r.pulang_pada) }}</span>
               <span v-if="r.keterangan" class="block text-xs text-teks2">{{ r.keterangan }}</span></span>
-            <span :class="['lencana shrink-0', 'w-' + (STATUS_HADIR[r.status]?.w || 'beranda')]">{{ STATUS_HADIR[r.status]?.n }}</span>
+            <span :class="['lencana shrink-0', 'w-' + (STATUS_HADIR[r.status]?.w || 'hakakses')]">{{ STATUS_HADIR[r.status]?.n }}</span>
           </li>
         </ul>
         <div v-if="rinciIndividu.length" class="kartu hidden overflow-x-auto lg:block">
@@ -355,7 +355,7 @@ const subjudul = computed(() => lk.data ? `Periode ${formatPanjang(lk.data.mulai
               <tr v-for="(r, i) in rinciIndividu" :key="i" class="border-b border-garis last:border-0 [&>td]:p-2.5">
                 <td class="whitespace-nowrap">{{ formatHari(r.tanggal) }}</td><td>{{ r.nama_sesi }}<span class="block text-xs text-teks3">{{ r.nama_pola }}</span></td>
                 <td class="tabular-nums">{{ jadwal(r) }}</td><td class="tabular-nums">{{ jam(r.datang_pada) }}</td><td class="tabular-nums">{{ jam(r.pulang_pada) }}</td><td class="text-xs">{{ r.titik || '–' }}</td>
-                <td><span :class="['lencana', 'w-' + (STATUS_HADIR[r.status]?.w || 'beranda')]">{{ STATUS_HADIR[r.status]?.n }}{{ r.status === 'terlambat' ? ` ${r.terlambat_menit} mnt` : '' }}</span></td>
+                <td><span :class="['lencana', 'w-' + (STATUS_HADIR[r.status]?.w || 'hakakses')]">{{ STATUS_HADIR[r.status]?.n }}{{ r.status === 'terlambat' ? ` ${r.terlambat_menit} mnt` : '' }}</span></td>
                 <td class="text-xs text-teks3">{{ r.keterangan || '' }}</td>
               </tr>
             </tbody>

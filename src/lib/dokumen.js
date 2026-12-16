@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/dokumen.js | v1.5 | 14.21.0: alamat Cek Keabsahan memakai alamat resmi aplikasi; jenis suket tahsin | 24/10/2026
+// SIMKA PRO | src/lib/dokumen.js | v1.6 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
 // Kode validasi dokumen bertanda tangan elektronik: alamat halaman Cek Keabsahan (dibuka dengan memindai QR),
 // penyeragaman kode ketikan, label status, dan QR (SVG, tanpa layanan luar).
 import { svgQR } from './kartu'
@@ -17,9 +17,9 @@ export function rapikanKode(k) {
 export const STATUS_DOKUMEN = {
   sah: { n: 'Sah', w: 'presensi', ket: 'Dokumen sah dan tercatat di SIMKA PRO' },
   draf: { n: 'Menunggu tanda tangan', w: 'shift', ket: 'Dokumen belum disahkan oleh semua penanda tangan' },
-  ditolak: { n: 'Ditolak', w: 'beranda', ket: 'Penanda tangan menolak dokumen ini' },
+  ditolak: { n: 'Ditolak', w: 'bahaya', ket: 'Penanda tangan menolak dokumen ini' },
   direvisi: { n: 'Direvisi', w: 'pengajuan', ket: 'Dokumen sudah diganti dengan versi baru' },
-  dicabut: { n: 'Dicabut', w: 'beranda', ket: 'Dokumen sudah dicabut dan tidak berlaku lagi' },
+  dicabut: { n: 'Dicabut', w: 'bahaya', ket: 'Dokumen sudah dicabut dan tidak berlaku lagi' },
 }
 export const JENIS_DOKUMEN = {
   pengajuan_pegawai: 'Surat pengajuan pegawai',

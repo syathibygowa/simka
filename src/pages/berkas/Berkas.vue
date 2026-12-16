@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/berkas/Berkas.vue | v1.5 | 14.2.0: tombol WhatsApp hijau | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/berkas/Berkas.vue | v1.6 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Berkas Saya: berkas untuk pegawai dengan kategori yang dapat dibuat sendiri. Berkas tersimpan di Google Drive pondok
 // dan dibuka lewat tautan sementara (tidak publik); setiap pembukaan tercatat. Tanpa masa berlaku: berkas tetap ada
@@ -158,7 +158,7 @@ async function simpanKat(k, baru) {
           <template v-if="kelola">
             <button class="tombol-wa-garis" @click="lihatPembuka(terpilih)"><PhWhatsappLogo :size="20" weight="duotone" /> Pembukaan dan WA</button>
             <button class="tombol-garis" @click="ubah(terpilih)"><PhPencilSimple :size="20" weight="duotone" /> Ubah</button>
-            <button class="tombol-garis w-beranda" style="color: var(--c)" @click="hapus(terpilih)"><PhTrash :size="20" weight="duotone" /> Hapus</button>
+            <button class="tombol-garis w-bahaya" style="color: var(--c)" @click="hapus(terpilih)"><PhTrash :size="20" weight="duotone" /> Hapus</button>
           </template>
         </div>
         <p class="mt-3 text-xs text-teks3">Berkas dibuka lewat tautan sementara yang hanya berlaku untuk akun Anda. Berkas tetap tersedia sampai dihapus pengelola.</p>

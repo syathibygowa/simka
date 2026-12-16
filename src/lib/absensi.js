@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/absensi.js | v1.1 | Fase 4 – Tahap 4 Ekskul | 04/10/2026
+// SIMKA PRO | src/lib/absensi.js | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
 // Kode HISBAT, label sesi, dan ringkasan kehadiran santri. Di aplikasi kode dipakai agar cepat diketuk;
 // pada laporan cetak status ditulis dengan kata lengkap.
 export const KODE = {
@@ -6,7 +6,7 @@ export const KODE = {
   I: { n: 'Izin', w: 'pengajuan' },
   S: { n: 'Sakit', w: 'klinik' },
   B: { n: 'Bolos', w: 'tahfizh' },
-  A: { n: 'Absen', w: 'beranda' },
+  A: { n: 'Absen', w: 'bahaya' },
   T: { n: 'Terlambat', w: 'laporan' },
 }
 export const URUT_KODE = ['H', 'I', 'S', 'B', 'A', 'T']

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/notifikasi/Notifikasi.vue | v1.2 | Fase 5 – Perbaikan tampilan tab seragam | 05/10/2026 -->
+<!-- SIMKA PRO | src/pages/notifikasi/Notifikasi.vue | v1.3 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
@@ -56,7 +56,7 @@ async function buka(n) { pilihan.value = null; await notif.tandai(n.id); if (n.t
           @click="pilihan.dibaca_pada ? notif.tandaiBelum(pilihan.id) : notif.tandai(pilihan.id); pilihan = null">
           <component :is="pilihan.dibaca_pada ? PhEnvelopeSimple : PhEnvelopeOpen" :size="22" weight="duotone" style="color: var(--c)" />
           {{ pilihan.dibaca_pada ? 'Tandai belum dibaca' : 'Tandai sudah dibaca' }}</button></li>
-        <li><button class="w-beranda flex min-h-[52px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2" @click="notif.hapus(pilihan.id); pilihan = null">
+        <li><button class="w-bahaya flex min-h-[52px] w-full items-center gap-3 rounded-xl px-2 font-semibold hover:bg-permukaan2" @click="notif.hapus(pilihan.id); pilihan = null">
           <PhTrash :size="22" weight="duotone" style="color: var(--c)" /> Hapus notifikasi</button></li>
       </ul>
     </LembarBawah>

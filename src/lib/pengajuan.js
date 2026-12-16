@@ -1,14 +1,14 @@
-// SIMKA PRO | src/lib/pengajuan.js | v1.1 | Fase 8 – Tahap 0b Kepala Unit tidak lagi menyetujui pengajuan | 10/10/2026
+// SIMKA PRO | src/lib/pengajuan.js | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
 // Label, warna, dan kalimat aturan pengajuan pegawai.
 import { PhThermometer, PhHandPalm, PhBriefcase, PhUmbrella } from '@phosphor-icons/vue'
 
 export const STATUS_PENGAJUAN = {
   menunggu: { n: 'Menunggu', w: 'tahfizh' }, disetujui: { n: 'Disetujui', w: 'presensi' },
-  ditolak: { n: 'Ditolak', w: 'beranda' }, dibatalkan: { n: 'Dibatalkan', w: 'hakakses' },
+  ditolak: { n: 'Ditolak', w: 'bahaya' }, dibatalkan: { n: 'Dibatalkan', w: 'hakakses' },
 }
 export const STATUS_JENJANG = {
   antre: { n: 'Belum', w: 'hakakses' }, menunggu: { n: 'Menunggu', w: 'tahfizh' }, disetujui: { n: 'Disetujui', w: 'presensi' },
-  ditolak: { n: 'Ditolak', w: 'beranda' }, dilewati: { n: 'Dilewati', w: 'hakakses' },
+  ditolak: { n: 'Ditolak', w: 'bahaya' }, dilewati: { n: 'Dilewati', w: 'hakakses' },
 }
 export const KELOMPOK = {
   sakit: { n: 'Sakit', ikon: PhThermometer, w: 'klinik' }, izin: { n: 'Izin', ikon: PhHandPalm, w: 'pengajuan' },

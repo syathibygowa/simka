@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/PanelResmi.vue | v1.0 | Fase 8 – Tahap 5 Penerbitan laporan resmi bertanda tangan elektronik | 10/10/2026 -->
+<!-- SIMKA PRO | src/components/PanelResmi.vue | v1.1 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Bilah "Dokumen resmi" di setiap laporan:
 //   • Data terkini: menampilkan status versi resmi laporan yang sama (menunggu tanda tangan, sah, ditolak) dan tombol
@@ -43,7 +43,7 @@ watch(() => [props.kunci, props.beku], periksa, { immediate: true })
 const kiriDok = (d) => d?.penanda?.find((x) => x.posisi === 'kiri')
 const saya = computed(() => sesi.pengguna?.id)
 const tugasSaya = computed(() => props.beku?.status === 'draf' && props.beku.penanda?.some((x) => x.status === 'menunggu' && x.employee_id === saya.value))
-const status = (d) => STATUS_DOKUMEN[d.status] || { n: d.status === 'ditolak' ? 'Ditolak' : d.status, w: 'beranda' }
+const status = (d) => STATUS_DOKUMEN[d.status] || { n: d.status === 'ditolak' ? 'Ditolak' : d.status, w: 'bahaya' }
 
 // ---------- Ajukan ----------
 const lembar = ref(false); const f = ref({}); const proses = ref(false)

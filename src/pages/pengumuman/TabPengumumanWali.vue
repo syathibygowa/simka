@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pengumuman/TabPengumumanWali.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/pengumuman/TabPengumumanWali.vue | v1.5 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Pengumuman → tab "Untuk wali": pengumuman yang tampil di Portal Wali (dan notifikasi HP wali yang berlangganan).
 // Sasaran: semua wali, jenjang, tingkat kelas, kelompok (kelas/kamar/halaqah/ekskul), santri tertentu, dan putra/putri.
@@ -111,7 +111,7 @@ const pesanIngat = (r) => `Assalamu'alaikum warahmatullahi wabarakatuh. Bapak/Ib
           <span class="chip-ikon h-10 w-10 shrink-0"><component :is="p.penting ? PhPushPin : PhMegaphone" :size="22" weight="duotone" /></span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap gap-1.5">
-              <span v-if="p.penting" class="lencana w-beranda">Penting</span>
+              <span v-if="p.penting" class="lencana w-bahaya">Penting</span>
               <span v-if="!masihBerlaku(p)" class="lencana w-hakakses">Sudah lewat</span>
             </div>
             <h3 class="mt-1 font-bold leading-snug">{{ p.judul }}</h3>

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/musyrif/TabRingkasanMusyrif.vue | v1.3 | Perbaikan 13.6.0: sub-tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/musyrif/TabRingkasanMusyrif.vue | v1.4 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
 <script setup>
 // Dasbor pemantauan seluruh kamar untuk admin, superadmin, dan pimpinan: kehadiran asrama, keterisian sesi,
 // santri sakit/izin per kamar (keaktifan jurnal musyrif tidak lagi ditampilkan; tab Jurnal dihapus). Ketuk kartu kamar untuk membuka dasbor kamar itu.
@@ -58,7 +58,7 @@ function buka(x) { mu.pilih = x.id; emit('buka') }
             <div class="h-full rounded-full" :style="{ width: (persenIsi(x) ?? 0) + '%', background: 'var(--c)' }" /></div>
           <p class="mt-1 text-xs text-teks3">Sesi terisi {{ x.sesi_terisi }}/{{ x.sesi_rencana }}{{ x.hari_ini_terisi ? ` · hari ini ${x.hari_ini_terisi} sesi` : ' · hari ini belum diisi' }}</p>
           <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
-            <span class="lencana w-pengajuan">I {{ x.izin }}</span><span class="lencana w-klinik">S {{ x.sakit }}</span><span class="lencana w-beranda">A {{ x.absen }}</span>
+            <span class="lencana w-pengajuan">I {{ x.izin }}</span><span class="lencana w-klinik">S {{ x.sakit }}</span><span class="lencana w-bahaya">A {{ x.absen }}</span>
             <span v-if="x.sakit_aktif" class="lencana w-klinik"><PhFirstAidKit :size="12" /> {{ x.sakit_aktif }} di klinik</span>
             <span v-if="x.izin_aktif" class="lencana w-pengajuan"><PhSignOut :size="12" /> {{ x.izin_aktif }} izin</span>
             <span v-if="x.izin_terlambat" class="lencana w-klinik"><PhWarningCircle :size="12" /> {{ x.izin_terlambat }} terlambat</span>
