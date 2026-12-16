@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.5 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/rapor/LembarRapor.vue | v1.6 | 14.38.11: latar pratinjau kembali transparan (latar belakang terlihat) | 16/12/2026 -->
 <script setup>
 // Pratinjau dan cetak dokumen BERHALAMAN BANYAK (rapor per santri, sampul, leger). Isi berupa beberapa <HalRapor>;
 // setiap HalRapor dimulai pada halaman baru dan kepalanya (kop + identitas) berulang di setiap halaman lanjutan.
@@ -40,7 +40,7 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
 </template>
 <style>
 @media screen {
-  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .95); }
+  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .82); }
   .gulir-munculan { flex: 1; overflow: auto; padding: 16px; position: relative; }
   .tumpuk-rapor .hal-rapor { margin: 0 auto 16px; }
   .tumpuk-rapor.mendatar .hal-rapor { width: 330mm; min-height: 215mm; }

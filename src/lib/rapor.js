@@ -1,9 +1,9 @@
-// SIMKA PRO | src/lib/rapor.js | v1.5 | 14.37.0: tanggal rapor bawaan memakai tanggal WITA hari ini | 30/10/2026
+// SIMKA PRO | src/lib/rapor.js | v1.6 | 14.38.11: deskripsi gabungan Wustha memakai Kalimat deskripsi rapor dan {tp} | 16/12/2026
 // Pengolah data cetak rapor (data_rapor / data_rapor_tahfizh): nilai per mapel rapor (pembulatan, predikat, deskripsi
 // otomatis), jumlah/rata-rata/peringkat untuk leger, kehadiran (persentase dan kalimat), keputusan akhir tahun,
 // identitas sekolah, serta label kelas Romawi.
 import { predikatDari, bulatkan } from './penilaian'
-import { deskripsiOtomatis, deskripsiCapaian } from './nilai'
+import { deskripsiOtomatis, deskripsiCapaian, kalimatGabung, sambungTP } from './nilai'
 import { formatPanjang, hariIniISO } from './tanggal'
 import { deskripsiKokurikuler, deskripsiPd } from './catatanRapor'
 
@@ -73,9 +73,10 @@ function gabungan(n, k, x, pred, tp, pakaiTp, des, capai = null) {
   if (tulis.length) d = tulis.map((t) => (/[.!?]$/.test(t) ? t : t + '.')).join(' ')
   else if (g != null && capai != null && tp.length) d = deskripsiCapaian(g, pred, tp, capai, { gabung: k != null }) || ''   // 14.26.0: ceklist TP
   else if (g != null) {
-    let kal = String(p?.deskripsi || '').trim()
-    if (k != null && /pengetahuan/i.test(kal) && !/keterampilan/i.test(kal)) kal = kal.replace(/pengetahuan/i, 'pengetahuan dan keterampilan')
-    d = rapikan(pakaiTp && tp.length ? `${kal} ${tp.map((t) => t.teks || t).join(', ')}` : kal, pakaiTp && tp.length > 0)
+    // 14.38.11: "Kalimat deskripsi rapor" dari Penilaian → Predikat (bila diisi); {tp} = daftar tujuan pembelajaran
+    const kal = kalimatGabung(p, k != null)
+    const adaTp = pakaiTp && tp.length > 0
+    d = rapikan(adaTp || kal.includes('{tp}') ? sambungTP(kal, adaTp ? tp : []) : kal, adaTp)
   }
   return { nilai_gabung: g, huruf_gabung: p?.huruf || '', deskripsi_gabung: d }
 }

@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/nilai.js | v1.2 | 14.26.0: deskripsi capaian tertinggi/terendah dari ceklist TP | 25/10/2026
+// SIMKA PRO | src/lib/nilai.js | v1.3 | 14.38.11: kalimat deskripsi rapor gabungan yang dapat diatur ({tp}) | 16/12/2026
 // Hitung nilai guru mapel di aplikasi (sama dengan fungsi SQL nilai_akumulasi): rata-rata setiap komponen aktif ×
 // bobot, bobot dinormalkan atas komponen yang sudah berisi; serta deskripsi capaian otomatis dari predikat.
 // v1.1: komponen bersumber 'kehadiran' memakai persentase kehadiran pelajaran santri (kehadiran: { [santriId]: { persen, p } }).
@@ -29,12 +29,32 @@ export function deskripsiOtomatis(nilai, predikat, { tp = [], pakaiTp = false, k
   return `${kalimat} ${tp.map((t) => t.teks || t).join(', ')}`.trim()
 }
 
+// ---------- 14.38.11: Deskripsi rapor gabungan (Wustha) ----------
+/** Kalimat predikat untuk deskripsi gabungan pengetahuan + keterampilan: "Kalimat deskripsi rapor" bila diisi di
+    Penilaian → Predikat; bila kosong, kalimat pengetahuan dengan "pengetahuan" menjadi "pengetahuan dan keterampilan". */
+export function kalimatGabung(p, adaKeterampilan = true) {
+  const r = String(p?.deskripsi_rapor || '').trim()
+  if (r) return r
+  const t = String(p?.deskripsi || '').trim()
+  return adaKeterampilan && /pengetahuan/i.test(t) && !/keterampilan/i.test(t) ? t.replace(/pengetahuan/i, 'pengetahuan dan keterampilan') : t
+}
+/** Sambung kalimat dengan daftar tujuan pembelajaran: {tp} diganti daftarnya; TP berawalan huruf besar (kalimat utuh)
+    menjadi kalimat baru setelah titik; selain itu disambung dengan spasi. */
+export function sambungTP(kalimat, tp = []) {
+  const k = String(kalimat || '').trim(); const isi = tp.map((t) => String(t.teks || t).trim()).filter(Boolean).join(', ')
+  if (k.includes('{tp}')) return k.replace(/\{tp\}/g, isi).replace(/\s{2,}/g, ' ').replace(/\s+([.,;])/g, '$1').trim()
+  if (!isi) return k
+  if (!k) return isi
+  return /^\p{Lu}/u.test(isi) ? `${k.replace(/[,;:]+$/, '')}${/[.!?]$/.test(k) ? '' : '.'} ${isi}` : `${k} ${isi}`
+}
+
 // ---------- 14.26.0: Capaian TP (ceklist guru mapel) ----------
 const SAMBUNG = /\b(dalam|pada|mengenai|tentang|materi|memahami|menguasai|terhadap|yaitu)\s*:?$/i
 /** "A", "A dan B", "A, B, dan C" */
 export const daftarKata = (xs) => (xs.length <= 1 ? xs.join('') : xs.length === 2 ? `${xs[0]} dan ${xs[1]}` : `${xs.slice(0, -1).join(', ')}, dan ${xs[xs.length - 1]}`)
 /** Kalimat predikat + daftar TP. Bila kalimat tidak diakhiri kata sambung (dalam/pada/mengenai …), disisipkan "terutama pada". */
 export function kalimatTP(kalimat, tp) {
+  if (String(kalimat || '').includes('{tp}')) { const t = sambungTP(kalimat, tp); return t && !/[.!?]$/.test(t) ? `${t}.` : t }
   const k = String(kalimat || '').trim().replace(/[.,;]+$/, '')
   if (!tp.length) return k ? `${k}.` : ''
   const isi = daftarKata(tp)
@@ -57,11 +77,11 @@ export function deskripsiCapaian(nilai, predikat, tp = [], capai = null, { gabun
   const semua = tp.map((t) => t.teks || t).filter(Boolean)
   if (!semua.length) return null
   const set = new Set(capai); const tinggi = semua.filter((t) => set.has(t)); const rendah = semua.filter((t) => !set.has(t))
-  const ganti = (t) => (gabung && /pengetahuan/i.test(t || '') && !/keterampilan/i.test(t || '') ? t.replace(/pengetahuan/i, 'pengetahuan dan keterampilan') : t)
+  const ganti = (x) => (gabung ? kalimatGabung(x) : x?.deskripsi)   // 14.38.11: kalimat deskripsi rapor gabungan bila diatur
   const p = predikatDari(nilai, predikat); const d = predikatTerendah(predikat)
   // Nilai sudah berpredikat terendah: satu kalimat saja untuk semua TP (tidak mengulang kalimat yang sama)
-  if (p && d && p.huruf === d.huruf) return kalimatTP(ganti(p.deskripsi), semua)
-  return [tinggi.length ? kalimatTP(ganti(p?.deskripsi), tinggi) : '', rendah.length ? kalimatTP(ganti(d?.deskripsi), rendah) : ''].filter(Boolean).join(' ')
+  if (p && d && p.huruf === d.huruf) return kalimatTP(ganti(p), semua)
+  return [tinggi.length ? kalimatTP(ganti(p), tinggi) : '', rendah.length ? kalimatTP(ganti(d), rendah) : ''].filter(Boolean).join(' ')
 }
 
 export const LABEL_SEMESTER = { 1: 'Semester 1 (Ganjil)', 2: 'Semester 2 (Genap)' }

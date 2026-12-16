@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/penilaian.js | v1.1 | Fase 12 – Tahap 6 Status efektif periode, permintaan ubah nilai | 13/10/2026
+// SIMKA PRO | src/lib/penilaian.js | v1.2 | 14.38.11: predikat Wustha bertanda gabung (Kalimat deskripsi rapor) | 16/12/2026
 // v1.1: statusEfektif (Dibuka tetapi batas pengisian lewat = Ditutup), STATUS_UBAH, LABEL_UBAH.
 // Label baku penilaian dan rapor: jenis rapor, cara menentukan nilai rapor, kelompok predikat, sumber nilai mapel rapor,
 // bank kalimat catatan, serta fungsi bantu predikat dan pembulatan.
@@ -25,7 +25,7 @@ export const STATUS_PERIODE = {
 /** Kelompok predikat: rentang angka (sma, wustha, utas) atau pilihan huruf (pd = pengembangan diri, sikap). */
 export const KELOMPOK_PREDIKAT = {
   sma: { n: 'Mapel SMA', angka: true, jenis: 'sma', ket: 'Satu tabel untuk semua mapel rapor SMA. Kalimat capaian diikuti daftar tujuan pembelajaran (TP).' },
-  wustha: { n: 'Mapel Wustha', angka: true, jenis: 'wustha', dua: true, ket: 'Satu tabel untuk semua mapel rapor Wustha; kalimat capaian pengetahuan dan keterampilan.' },
+  wustha: { n: 'Mapel Wustha', angka: true, jenis: 'wustha', dua: true, gabung: true, ket: 'Satu tabel untuk semua mapel rapor Wustha. Rapor Wustha memakai satu deskripsi per mapel: isi "Kalimat deskripsi rapor" untuk mengatur kalimatnya sendiri.' },
   utas: { n: 'UTAS tahfizh', angka: true, jenis: 'tahfizh', arab: true, ket: 'Predikat Ujian Tahfizh Akhir Semester (rapor tahfizh dan bagian tahfizh rapor sekolah).' },
   pd: { n: 'Pengembangan diri', angka: false, jenis: null, ket: 'Nilai huruf dari pembina. Deskripsi boleh memuat {kegiatan} (nama ekskul).' },
   sikap: { n: 'Sikap', angka: false, jenis: null, ket: 'Diisi guru di akhir semester. Dicetak di rapor Wustha; di SMA hanya tampil di leger.' },

@@ -1,13 +1,16 @@
-<!-- SIMKA PRO | src/pages/penilaian/TabPredikatNilai.vue | v1.1 | Perbaikan 13.5.0: tab bergaris bawah | 15/10/2026 -->
+<!-- SIMKA PRO | src/pages/penilaian/TabPredikatNilai.vue | v1.2 | 14.38.11: Kalimat deskripsi rapor (gabungan) untuk predikat Wustha | 16/12/2026 -->
 <script setup>
 // Tabel predikat per kelompok: Mapel SMA, Mapel Wustha (pengetahuan + keterampilan), UTAS tahfizh (sebutan Arab/Indonesia
 // dengan tombol pilihan bahasa), Pengembangan diri (nilai huruf + templat deskripsi {kegiatan}), dan Sikap.
 // Rentang tidak boleh bertumpuk; celah ditandai. Uji cepat: ketik nilai, lihat predikatnya.
+// 14.38.11: Wustha memiliki "Kalimat deskripsi rapor" — kalimat bebas untuk satu deskripsi gabungan di rapor ({tp} = daftar
+// tujuan pembelajaran). Kosong = kalimat pengetahuan dengan "pengetahuan dan keterampilan".
 import { ref, computed, watch } from 'vue'
 import { PhPlus, PhX, PhFloppyDisk, PhWarningCircle, PhTranslate, PhMagnifyingGlass } from '@phosphor-icons/vue'
 import { usePenilaian } from '@/stores/penilaian'
 import { useUI } from '@/stores/ui'
 import { KELOMPOK_PREDIKAT, predikatDari, sebutanPredikat, celahPredikat } from '@/lib/penilaian'
+import { kalimatGabung, sambungTP } from '@/lib/nilai'
 
 const pn = usePenilaian(); const ui = useUI(); const proses = ref('')
 const kel = ref('sma')
@@ -20,8 +23,11 @@ const celah = computed(() => (info.value.angka ? celahPredikat(daftar.value) : [
 const bahasa = ref('arab')
 watch(() => pn.ketentuan.tahfizh?.bahasa_predikat, (v) => { bahasa.value = v || 'arab' }, { immediate: true })
 const uji = ref(''); const hasilUji = computed(() => predikatDari(uji.value, daftar.value))
+// Contoh deskripsi rapor gabungan dengan satu tujuan pembelajaran contoh
+const CONTOH_TP = [{ teks: 'Santri mampu memahami pengertian, tujuan, dan manfaat mempelajari akidah' }]
+const contohGabung = (p) => { const t = sambungTP(kalimatGabung(p), CONTOH_TP); return t && !/[.!?]$/.test(t) ? `${t}.` : t }
 
-function tambah() { daftar.value.push({ huruf: '', nilai_min: '', nilai_maks: '', sebutan: '', sebutan_arab: '', deskripsi: '', deskripsi_2: '', tuntas: true }) }
+function tambah() { daftar.value.push({ huruf: '', nilai_min: '', nilai_maks: '', sebutan: '', sebutan_arab: '', deskripsi: '', deskripsi_2: '', deskripsi_rapor: '', tuntas: true }) }
 async function simpan() {
   const d = daftar.value
   if (d.length < 2) return ui.toast('Predikat minimal dua baris.', 'galat')
@@ -29,7 +35,7 @@ async function simpan() {
   if (info.value.angka && d.some((p) => p.nilai_min === '' || p.nilai_maks === '' || Number(p.nilai_min) > Number(p.nilai_maks))) return ui.toast('Isi rentang nilai dengan batas bawah tidak melebihi batas atas.', 'galat')
   proses.value = 'predikat'
   try {
-    await pn.simpanPredikat(kel.value, d.map((p, i) => ({ huruf: String(p.huruf).trim(), sebutan: p.sebutan, sebutan_arab: p.sebutan_arab || '', deskripsi: p.deskripsi || '', deskripsi_2: p.deskripsi_2 || '',
+    await pn.simpanPredikat(kel.value, d.map((p, i) => ({ huruf: String(p.huruf).trim(), sebutan: p.sebutan, sebutan_arab: p.sebutan_arab || '', deskripsi: p.deskripsi || '', deskripsi_2: p.deskripsi_2 || '', deskripsi_rapor: p.deskripsi_rapor || '',
       tuntas: !!p.tuntas, urutan: i + 1, ...(info.value.angka ? { nilai_min: Number(p.nilai_min), nilai_maks: Number(p.nilai_maks) } : {}) })))
     ui.toast('Predikat disimpan.')
   } catch (e) { ui.toast(e.message, 'galat') } finally { proses.value = '' }
@@ -79,10 +85,22 @@ async function simpanBahasa(b) {
               <textarea :id="`pd-d${i}`" v-model="p.deskripsi" rows="1" class="isian" :disabled="!boleh" /></div>
             <div v-if="info.dua"><label class="label-isian" :for="`pd-d2${i}`">Kalimat capaian keterampilan</label><textarea :id="`pd-d2${i}`" v-model="p.deskripsi_2" rows="1" class="isian" :disabled="!boleh" /></div>
           </div>
+          <div v-if="info.gabung" class="mt-2">
+            <label class="label-isian" :for="`pd-dr${i}`">Kalimat deskripsi rapor <span class="font-normal text-teks3">(satu deskripsi pengetahuan dan keterampilan)</span></label>
+            <textarea :id="`pd-dr${i}`" v-model="p.deskripsi_rapor" rows="2" class="isian" :disabled="!boleh"
+              :placeholder="kalimatGabung({ deskripsi: p.deskripsi }) || 'Mis. Mampu menguasai seluruh kompetensi dengan baik'" />
+            <p class="mt-1 text-xs text-teks3"><b>Contoh di rapor:</b> {{ contohGabung(p) || '–' }}</p>
+          </div>
           <label class="mt-2 flex min-h-[36px] items-center gap-2 text-sm"><input v-model="p.tuntas" type="checkbox" class="h-5 w-5 accent-[#6D44B8]" :disabled="!boleh" /> Dihitung tuntas/lulus</label>
         </li>
       </ul>
       <p v-for="c in celah" :key="c[0]" class="mt-2 flex items-center gap-1.5 text-sm font-semibold text-merah"><PhWarningCircle :size="16" weight="bold" /> Ada celah: nilai di antara {{ c[0] }} dan {{ c[1] }} tidak masuk predikat mana pun.</p>
+      <div v-if="info.gabung" class="mt-3 rounded-xl bg-permukaan2 p-3 text-xs leading-relaxed text-teks2">
+        <p class="font-bold text-teks">Cara menulis kalimat deskripsi rapor</p>
+        <p>Kalimat ini dipakai di kolom Deskripsi rapor Wustha untuk semua mapel, lalu diikuti tujuan pembelajaran (TP) mapel. Bila kosong, dipakai kalimat capaian pengetahuan dengan kata "pengetahuan dan keterampilan".</p>
+        <p>Tulis <code class="rounded bg-permukaan px-1 font-bold">{tp}</code> untuk menempatkan TP di tengah kalimat, mis. "Ananda sangat baik dalam memahami {tp}". Tanpa {tp}, TP ditaruh di akhir; TP yang berupa kalimat utuh (huruf besar di awal) menjadi kalimat baru.</p>
+        <p>Deskripsi yang ditulis guru per santri tetap dipakai apa adanya.</p>
+      </div>
       <p v-if="kel === 'sma'" class="mt-2 text-xs text-teks3">Di rapor SMA kalimat capaian diikuti daftar tujuan pembelajaran, mis. "Perlu bimbingan dan pendalaman materi mengenai Demokrasi, Hak Asasi".</p>
       <button v-if="boleh" class="tombol-utama mt-3 w-full" :disabled="!!proses" @click="simpan"><PhFloppyDisk :size="20" weight="duotone" /> {{ proses === 'predikat' ? 'Menyimpan…' : 'Simpan predikat' }}</button>
     </section>
@@ -93,7 +111,8 @@ async function simpanBahasa(b) {
       <p class="min-w-[180px] flex-1 text-sm">
         <template v-if="uji === ''"><span class="text-teks3">Ketik nilai untuk melihat predikatnya.</span></template>
         <template v-else-if="hasilUji"><b class="text-lg">{{ hasilUji.huruf }}</b> · {{ sebutanPredikat(hasilUji, kel === 'utas' ? bahasa : 'indonesia') }}{{ hasilUji.tuntas ? '' : ' (belum tuntas)' }}
-          <span v-if="hasilUji.deskripsi" class="block text-xs text-teks3">{{ hasilUji.deskripsi }}</span></template>
+          <span v-if="info.gabung" class="block text-xs text-teks3">{{ contohGabung(hasilUji) }}</span>
+          <span v-else-if="hasilUji.deskripsi" class="block text-xs text-teks3">{{ hasilUji.deskripsi }}</span></template>
         <span v-else class="font-semibold text-merah">Tidak masuk predikat mana pun.</span></p>
     </section>
   </div>

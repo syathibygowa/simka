@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/DokumenCetak.vue | v1.11 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/DokumenCetak.vue | v1.12 | 14.38.11: latar pratinjau kembali transparan (latar belakang terlihat) | 16/12/2026 -->
 <script setup>
 // Kerangka dokumen cetak F4: kop surat, judul, isi (slot), tanda tangan, catatan cetak.
 // Pratinjau tampil sebagai jendela munculan (pop-up) dengan tombol Cetak dan Tutup.
@@ -97,7 +97,7 @@ const { jumlah: jumlahHal, gagal: halGagal } = usePratinjauBerhalaman(pratinjau,
 </template>
 <style>
 @media screen {
-  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .95); }
+  .munculan { position: fixed; inset: 0; z-index: 80; display: flex !important; flex-direction: column; background: rgba(20, 12, 14, .82); }
   .gulir-munculan { flex: 1; overflow: auto; padding: 16px; position: relative; }
   .munculan .lembar-f4 { margin: 0 auto; }
   .lembar-f4.mendatar { width: 330mm; min-height: 215mm; }

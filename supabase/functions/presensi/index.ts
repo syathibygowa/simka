@@ -1,4 +1,4 @@
-// SIMKA PRO | supabase/functions/presensi/index.ts | v1.0 | Fase 2 – Tahap 2 Edge Function presensi | 03/10/2026
+// SIMKA PRO | supabase/functions/presensi/index.ts | v1.1 | 14.38.11: pembersihan selfie batal diperiksa dan diulang; berkas tidak dihapus bila catatannya gagal dihapus | 16/12/2026
 // Versi satu berkas (modul bersama sudah digabung) agar dapat ditempel di editor dashboard Supabase.
 // Pengaturan fungsi di dashboard: Verify JWT = MENYALA.
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
@@ -146,9 +146,27 @@ function ipPemanggil(req: Request): string {
   return (f.split(",")[0] || req.headers.get("x-real-ip") || "").trim().slice(0, 60);
 }
 
+/**
+ * Batalkan selfie yang tidak jadi dipakai (presensi ditolak atau kiriman ganda).
+ * 14.38.11: hasil penghapusan catatan diperiksa dan dicoba ulang (database bisa sibuk pada jam presensi).
+ * Bila catatan tetap gagal dihapus, berkas TIDAK dihapus agar tidak ada catatan tanpa berkas
+ * (sebelumnya menyebabkan "Berkas gagal dipindah" di Setelan → Integrasi).
+ */
 async function hapusSelfie(admin: SupabaseClient, idObjek: string | null, kunci: string | null) {
   try {
-    if (idObjek) await admin.from("storage_objects").delete().eq("id", idObjek);
+    if (idObjek) {
+      let galat: unknown = null;
+      for (let i = 0; i < 3; i++) {
+        const { error } = await admin.from("storage_objects").delete().eq("id", idObjek);
+        galat = error;
+        if (!error) break;
+        await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+      }
+      if (galat) {
+        console.error("Catatan selfie gagal dihapus; berkas dibiarkan:", galat);
+        return;
+      }
+    }
     if (kunci) await admin.storage.from("antrian").remove([kunci]);
   } catch (e) {
     console.error("Gagal membersihkan selfie:", e);
