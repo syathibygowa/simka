@@ -1,3 +1,4 @@
+<!-- SIMKA PRO | src/components/DaftarToast.vue | v1.1 | 14.38.16: pesan singkat tampil di atas jendela pratinjau (z 95) | 17/12/2026 -->
 <script setup>
 import { useRouter } from 'vue-router'
 import { PhX } from '@phosphor-icons/vue'
@@ -11,7 +12,7 @@ async function aksi(t) {
 }
 </script>
 <template>
-  <div class="layar-saja pointer-events-none fixed inset-x-0 z-[60] flex flex-col items-center gap-2 px-4 posisi" aria-live="polite">
+  <div class="layar-saja pointer-events-none fixed inset-x-0 z-[95] flex flex-col items-center gap-2 px-4 posisi" aria-live="polite">
     <TransitionGroup name="toast">
       <div v-for="t in ui.toasts" :key="t.id"
         class="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl bg-[#2B1F22] px-4 py-3 text-sm text-white shadow-apung dark:bg-[#F8EEEB] dark:text-[#1F1416]">

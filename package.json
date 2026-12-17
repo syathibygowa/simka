@@ -1,6 +1,6 @@
 {
   "name": "simka-pro",
-  "version": "14.38.15",
+  "version": "14.38.16",
   "private": true,
   "description": "SIMKA PRO - Sistem Manajemen Kepegawaian Terintegrasi, Pondok Pesantren Tahfizhul Qur'an Imam Asy-Syathiby Wahdah Islamiyah Gowa",
   "type": "module",
@@ -15,9 +15,7 @@
     "@phosphor-icons/vue": "^2.2.1",
     "@supabase/supabase-js": "^2.117.2",
     "html-to-image": "^1.11.11",
-    "jspdf": "^4.2.1",
     "leaflet": "^1.9.4",
-    "modern-screenshot": "^4.7.0",
     "pinia": "^2.3.1",
     "qrcode-generator": "^1.4.4",
     "vue": "^3.5.43",

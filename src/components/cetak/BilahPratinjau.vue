@@ -1,18 +1,19 @@
-<!-- SIMKA PRO | src/components/cetak/BilahPratinjau.vue | v1.1 | 14.38.15: peringatan bila gambar luar tidak dapat dimasukkan ke PDF | 16/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/BilahPratinjau.vue | v1.2 | 14.38.16: PDF memakai mesin cetak (Simpan sebagai PDF) agar sama persis dengan hasil cetak; nama berkas otomatis | 17/12/2026 -->
 <script setup>
 // Bilah atas jendela pratinjau cetak. Menentukan skala tampilan lembar F4:
 //   Pas lebar   : lembar selebar layar (paling besar 100%) — bawaan, enak dibaca di HP
 //   Satu halaman: satu halaman F4 utuh terlihat (pas tinggi layar)
 //   − / +       : perkecil atau perbesar bertahap (25%–200%)
-// Unduh PDF menyusun lembar-lembar pratinjau menjadi berkas PDF F4 (lib/unduhPdf.js).
+// PDF (14.38.16): membuka jendela cetak yang sama dengan tombol Cetak, dengan tujuan "Simpan sebagai PDF", sehingga hasilnya
+// identik dengan hasil cetak (teks tajam dan dapat disalin). Judul halaman sementara diganti nama berkas agar nama PDF
+// otomatis terisi. Petunjuk memilih "Simpan sebagai PDF" tampil sekali per peramban.
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { PhPrinter, PhX, PhMagnifyingGlassMinus, PhMagnifyingGlassPlus, PhArrowsHorizontal, PhFrameCorners, PhFilePdf, PhCircleNotch } from '@phosphor-icons/vue'
-import { unduhPdf } from '@/lib/unduhPdf'
+import { PhPrinter, PhX, PhMagnifyingGlassMinus, PhMagnifyingGlassPlus, PhArrowsHorizontal, PhFrameCorners, PhFilePdf } from '@phosphor-icons/vue'
 import { useUI } from '@/stores/ui'
 
 const props = defineProps({
   judul: { type: String, default: '' },
-  namaBerkas: { type: String, default: '' },          // nama berkas PDF (bawaan: judul)
+  namaBerkas: { type: String, default: '' },          // nama berkas PDF/cetak (bawaan: judul)
   mendatar: { type: Boolean, default: false },
   wadah: { type: Function, default: () => null },     // mengembalikan elemen berisi lembar pratinjau
   siap: { type: Boolean, default: true },             // false = halaman masih disusun
@@ -43,16 +44,24 @@ function ubah(arah) {
   const berikut = arah > 0 ? TAHAP.find((x) => x > kini + 0.001) : [...TAHAP].reverse().find((x) => x < kini - 0.001)
   if (berikut) { mode.value = 'manual'; skala.value = berikut }
 }
-const unduh = ref('')
+// ---------- Cetak dan PDF: mesin cetak peramban, nama berkas dari judul dokumen ----------
+const namaPdf = computed(() => String(props.namaBerkas || props.judul || 'Dokumen SIMKA PRO').replace(/\.pdf$/i, '').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 120))
+function cetakBernama() {
+  const lama = document.title; document.title = namaPdf.value || lama
+  const pulih = () => { document.title = lama; removeEventListener('afterprint', pulih) }
+  addEventListener('afterprint', pulih); setTimeout(pulih, 60000)
+  emit('cetak')
+}
+const KUNCI_PETUNJUK = 'simka.petunjuk.pdf'
 async function pdf() {
-  if (unduh.value) return
-  unduh.value = 'Menyiapkan…'
-  try {
-    await nextTick()
-    const h = await unduhPdf(props.wadah(), props.namaBerkas || props.judul, (i, n) => { unduh.value = n > 1 ? `${i}/${n}` : 'Menyusun…' })
-    if (h?.gambarGagal) ui.toast('PDF diunduh, tetapi sebagian logo/tanda air tidak dapat dimuat dari situs asalnya. Gunakan Cetak → Simpan sebagai PDF, atau salin logo ke penyimpanan di Setelan → Logo.', 'info')
-    else ui.toast('PDF diunduh.')
-  } catch (e) { ui.toast('PDF gagal dibuat: ' + (e?.message || e), 'galat') } finally { unduh.value = '' }
+  let sudah = false; try { sudah = !!localStorage.getItem(KUNCI_PETUNJUK) } catch { /* abaikan */ }
+  if (!sudah) {
+    const ok = await ui.konfirmasi({ judul: 'Unduh sebagai PDF', ya: 'Lanjutkan',
+      pesan: 'Jendela cetak akan terbuka. Pada pilihan printer, pilih "Simpan sebagai PDF", lalu ketuk tombol unduh (ikon PDF) atau Simpan. Nama berkas sudah terisi otomatis. Hasilnya sama persis dengan hasil cetak.' })
+    if (!ok) return
+    try { localStorage.setItem(KUNCI_PETUNJUK, '1') } catch { /* abaikan */ }
+  }
+  cetakBernama()
 }
 watch(() => props.mendatar, hitung)
 onMounted(() => { hitung(); addEventListener('resize', hitung) })
@@ -74,11 +83,10 @@ onBeforeUnmount(() => removeEventListener('resize', hitung))
       </div>
       <span class="flex-1" />
       <slot />
-      <button type="button" class="tombol-pdf" :disabled="!!unduh || !siap" title="Unduh PDF" aria-label="Unduh PDF" @click="pdf">
-        <PhCircleNotch v-if="unduh" :size="20" class="animate-spin" /><PhFilePdf v-else :size="20" weight="duotone" />
-        <span :class="!unduh && 'hidden sm:inline'">{{ unduh || 'PDF' }}</span>
+      <button type="button" class="tombol-pdf" :disabled="!siap" title="Unduh PDF (Simpan sebagai PDF)" aria-label="Unduh PDF" @click="pdf">
+        <PhFilePdf :size="20" weight="duotone" /><span class="hidden sm:inline">PDF</span>
       </button>
-      <button type="button" class="tombol-cetak" @click="emit('cetak')"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
+      <button type="button" class="tombol-cetak" @click="cetakBernama"><PhPrinter :size="20" weight="duotone" /> Cetak</button>
     </div>
   </div>
 </template>
