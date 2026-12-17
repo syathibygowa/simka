@@ -1,9 +1,12 @@
-<!-- SIMKA PRO | src/components/TurPanduan.vue | v1.1 | 14.38.9: tur otomatis saat aplikasi dibuka, tombol Jangan tampilkan lagi, gulir tab ke sasaran | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/TurPanduan.vue | v1.2 | 14.38.17: kartu penjelasan selalu tampil (tidak nyangkut), batas waktu pindah halaman dan pencarian sasaran | 17/12/2026 -->
 <script setup>
 // Menjalankan tur dari stores/tur.js: membuka rute langkah (bila ada), menunggu sasaran tampil, menggulirnya ke tengah,
 // menyorotnya, dan menampilkan kartu penjelasan dengan Sebelumnya / Berikutnya / Lewati. Esc menutup, panah kiri/kanan berpindah.
 // 14.38.9: sekali per pembukaan aplikasi (sessionStorage), di Beranda, tur utama yang belum selesai dimulai otomatis
 // selama tur panduan aktif. Tab yang disorot digulir mendatar ke tengah bilah tab.
+// 14.38.17: kartu penjelasan tidak pernah disembunyikan. Selama langkah disiapkan (pindah halaman, mencari sasaran,
+// menggulir), sorotan lama dilepas dan kartu tampil di tengah dengan tanda "Menyiapkan…". Pindah halaman dibatasi 3 detik,
+// pencarian sasaran 2 detik; galat apa pun tetap mengakhiri penyiapan (finally) sehingga tur tidak terkunci.
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { PhX, PhArrowLeft, PhArrowRight, PhCheck } from '@phosphor-icons/vue'
@@ -37,31 +40,38 @@ function ukur(el) {
 async function aturKartu() {
   await nextTick()
   const vw = window.innerWidth; const vh = window.innerHeight
-  const lebar = Math.min(360, vw - 24); const tinggi = kartu.value?.offsetHeight || 220
-  if (!kotak.value) { posisi.value = { left: (vw - lebar) / 2 + 'px', top: Math.max(16, (vh - tinggi) / 2) + 'px', width: lebar + 'px' }; return }
+  const lebar = Math.min(360, vw - 24); const tinggi = Math.min(kartu.value?.offsetHeight || 220, vh - 24)
+  if (!kotak.value) { posisi.value = { left: (vw - lebar) / 2 + 'px', top: Math.max(12, (vh - tinggi) / 2) + 'px', width: lebar + 'px' }; return }
   const k = kotak.value
   let top = k.y + k.h + 12
   if (top + tinggi > vh - 12) top = k.y - tinggi - 12
   if (top < 12) top = Math.max(12, vh - tinggi - 12)
   const left = Math.min(Math.max(12, k.x + k.w / 2 - lebar / 2), vw - lebar - 12)
-  posisi.value = { left: left + 'px', top: top + 'px', width: lebar + 'px' }
+  posisi.value = { left: left + 'px', top: Math.min(top, vh - tinggi - 12) + 'px', width: lebar + 'px' }
 }
+const batas = (janji, ms) => Promise.race([janji, tunggu(ms)])
 async function tampilkan() {
   const ke = ++urutan
   const l = langkah.value; if (!l) return
-  memuat.value = true
-  if (l.rute && route.path !== l.rute) { await router.push(l.rute).catch(() => {}); await tunggu(350) }
-  let el = null
-  for (let i = 0; i < 30 && ke === urutan; i++) { el = cariSasaran(l.sasaran); if (el || !l.sasaran) break; await tunggu(120) }
-  if (ke !== urutan) return
-  if (el && el.closest('.bilah-tab')) { el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); await tunggu(320) }
-  if (el) {
-    const r = el.getBoundingClientRect(); const posTetap = ['fixed', 'sticky'].includes(getComputedStyle(el).position) || el.closest('header, nav, aside')
-    if (!posTetap && (r.top < 70 || r.bottom > window.innerHeight - 90)) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await tunggu(380) }
+  memuat.value = true; kotak.value = null; aturKartu()   // kartu langsung tampil di tengah, sorotan lama dilepas
+  try {
+    if (l.rute && route.path !== l.rute) { await batas(router.push(l.rute).catch(() => {}), 3000); await tunggu(300) }
+    if (ke !== urutan) return
+    let el = null
+    for (let i = 0; i < 17 && ke === urutan; i++) { el = cariSasaran(l.sasaran); if (el || !l.sasaran) break; await tunggu(120) }
+    if (ke !== urutan) return
+    if (el && el.closest('.bilah-tab')) { el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); await tunggu(320) }
+    if (el) {
+      const r = el.getBoundingClientRect(); const posTetap = ['fixed', 'sticky'].includes(getComputedStyle(el).position) || el.closest('header, nav, aside')
+      if (!posTetap && (r.top < 70 || r.bottom > window.innerHeight - 90)) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await tunggu(420) }
+    }
+    if (ke !== urutan) return
+    ukur(el && el.isConnected ? el : null)
+  } catch (e) {
+    console.warn('Tur panduan: langkah tanpa sorotan', e); if (ke === urutan) kotak.value = null
+  } finally {
+    if (ke === urutan) { memuat.value = false; await aturKartu(); kartu.value?.querySelector('[data-fokus]')?.focus({ preventScroll: true }) }
   }
-  if (ke !== urutan) return
-  ukur(el); memuat.value = false; await aturKartu()
-  kartu.value?.querySelector('[data-fokus]')?.focus({ preventScroll: true })
 }
 watch(() => [tur.berjalan, tur.langkah], () => { if (tur.berjalan) tampilkan(); else { kotak.value = null; urutan++ } })
 // ---------- Tur otomatis: sekali setiap aplikasi dibuka ----------
@@ -90,11 +100,12 @@ onBeforeUnmount(() => { window.removeEventListener('resize', segarkan); window.r
       <div v-else class="fixed inset-0 bg-black/60 transition-opacity" />
       <div class="fixed inset-0" @click.self="() => {}" />
 
-      <div ref="kartu" :style="posisi" class="fixed rounded-[1.25rem] bg-permukaan p-4 text-teks shadow-apung ring-1 ring-garis transition-[top,left] duration-300" :class="memuat && 'opacity-0'">
+      <div ref="kartu" :style="posisi" class="fixed max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[1.25rem] bg-permukaan p-4 text-teks shadow-apung ring-1 ring-garis transition-[top,left] duration-300" aria-live="polite" :aria-busy="memuat">
         <div class="flex items-start gap-3">
           <span :class="['chip-ikon h-10 w-10 shrink-0 rounded-xl', 'w-' + tur.tur.warna]"><component :is="tur.tur.ikon" :size="22" weight="duotone" /></span>
           <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold uppercase tracking-wide text-teks3">{{ tur.tur.judul }} · {{ tur.langkah + 1 }} dari {{ jumlah }}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-teks3">{{ tur.tur.judul }} · {{ tur.langkah + 1 }} dari {{ jumlah }}
+              <span v-if="memuat" class="ml-1 normal-case tracking-normal text-utama">· Menyiapkan…</span></p>
             <h2 class="mt-0.5 text-base font-extrabold leading-snug">{{ langkah.judul }}</h2>
           </div>
           <button type="button" class="tombol-ikon -mr-2 -mt-2 h-10 w-10" aria-label="Tutup tur" @click="tur.akhiri()"><PhX :size="20" /></button>
