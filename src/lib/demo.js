@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/demo.js | v1.18 | 14.21.0: nama yayasan dan penanda tangan dokumen tahfizh (demo) | 24/10/2026
+// SIMKA PRO | src/lib/demo.js | v1.19 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Data contoh untuk MODE DEMO. Nama pegawai di bawah fiktif.
 import { KATALOG_FITUR } from './hakAkses'
 const menitLalu = (m) => new Date(Date.now() - m * 60000).toISOString()
@@ -32,7 +32,7 @@ export const PEGAWAI_DEMO = [
   status_kepegawaian, status_akun, status_keaktifan: 'aktif', tmt_tugas,
 }))
 
-export const NOTIFIKASI_DEMO = {
+const NOTIFIKASI_DEMO = {
   superadmin: [
     { judul: 'Pendaftaran pegawai baru', isi: 'Ustzh. Aisyah Putri, S.Pd. menunggu verifikasi akun.', tautan: '/verifikasi/menunggu', ikon: 'UserPlus', warna: 'biru', menit: 6 },
     { judul: 'Pendaftaran pegawai baru', isi: 'Ust. Yusuf Maulana, S.Pd. menunggu verifikasi akun.', tautan: '/verifikasi/menunggu', ikon: 'UserPlus', warna: 'biru', menit: 52 },

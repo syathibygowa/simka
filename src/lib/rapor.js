@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/rapor.js | v1.7 | 14.38.13: kalimat capaian tertinggi/terendah dari Ketentuan rapor | 16/12/2026
+// SIMKA PRO | src/lib/rapor.js | v1.8 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Pengolah data cetak rapor (data_rapor / data_rapor_tahfizh): nilai per mapel rapor (pembulatan, predikat, deskripsi
 // otomatis), jumlah/rata-rata/peringkat untuk leger, kehadiran (persentase dan kalimat), keputusan akhir tahun,
 // identitas sekolah, serta label kelas Romawi.
@@ -20,8 +20,6 @@ export function namaKelasRapor(k) {
   return ket && !rata(ket).includes(rata(dasar)) && !rata(ket).includes(rata(k.nama)) && rata(ket) !== rata(dasar) ? `${dasar} (${ket})` : dasar
 }
 export const SEMESTER_RAPOR = { 1: '1 (Ganjil)', 2: '2 (Genap)' }
-export const SEMESTER_KATA = { 1: 'GANJIL', 2: 'GENAP' }
-
 /** Isian identitas sekolah (Penilaian → Ketentuan) untuk sampul dan halaman identitas sekolah. */
 export const IDENTITAS_SEKOLAH = [
   { k: 'nama_sekolah', n: 'Nama sekolah', lebar: true }, { k: 'jenjang', n: 'Jenjang (sampul)', lebar: true },
@@ -80,7 +78,7 @@ function gabungan(n, k, x, pred, tp, pakaiTp, des, capai = null, kalimat = {}) {
   }
   return { nilai_gabung: g, huruf_gabung: p?.huruf || '', deskripsi_gabung: d }
 }
-export function barisNilai(santri, D) {
+function barisNilai(santri, D) {
   const ket = D.ketentuan || {}; const des = Number(ket.desimal || 0)
   const pred = (D.predikat || []).filter((p) => p.kelompok === D.kelas.jenjang)
   return (D.mapel || []).map((m) => {

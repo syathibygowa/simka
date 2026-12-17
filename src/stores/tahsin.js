@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/tahsin.js | v1.1 | 14.21.0: ujian tahsin (Makhraj, Shifat, hasil) dan riwayat ujian | 24/10/2026
+// SIMKA PRO | src/stores/tahsin.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Tahsin terpadu dengan Tahfizh. Penulisan hanya lewat fungsi SQL (security definer). Mode demo menyimpan data di memori.
 import { defineStore } from 'pinia'
 import { supabase, MODE_DEMO } from '@/lib/supabase'
@@ -12,7 +12,7 @@ import { hariIniISO } from '@/lib/tanggal'
 const rpc = async (nama, arg) => { const { data, error } = await supabase.rpc(nama, arg); if (error) throw new Error(pesanGalat(error)); return data }
 
 // ---------- Mode demo ----------
-let DEMO = null; let SET = null; let urut = 0
+let DEMO = null; let SET = null
 const geser = (hari) => { const d = new Date(Date.now() + 8 * 3600e3 - hari * 864e5); return d.toISOString().slice(0, 10) }
 const selisih = (a, b = hariIniISO()) => Math.round((new Date(b) - new Date(a)) / 864e5)
 const setDemo = () => (SET || (SET = { tahapan: TAHAPAN_BAWAAN.map((t) => ({ ...t })), catatan_lulus: CATATAN_LULUS_BAWAAN }))

@@ -1,20 +1,8 @@
-// SIMKA PRO | src/lib/musyrif.js | v1.1 | Fase 6 – Tahap 3 Jurnal musyrif dan klinik lanjutan | 06/10/2026
+// SIMKA PRO | src/lib/musyrif.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Pengolahan data absensi asrama (hasil absensi_asrama_rinci) menjadi rekap per santri, per pekan, per bulan,
 // matriks harian individu, dan teks WA. Terlambat dan Bolos dihitung hadir (sama dengan rekap absensi santri).
 import { BULAN, HARI, formatPanjang, formatPendek } from './tanggal'
-import { persen, teksPersen, jam } from './absensi'
-import { PhMosque, PhBroom, PhChalkboardTeacher, PhFirstAidKit, PhGavel, PhWarningCircle, PhDotsThreeCircle } from '@phosphor-icons/vue'
-
-// ---------- Jurnal musyrif (v1.1) ----------
-export const KATEGORI_JURNAL = {
-  ibadah: { n: 'Ibadah', w: 'musyrif', ikon: PhMosque }, kebersihan: { n: 'Kebersihan', w: 'rekap', ikon: PhBroom },
-  pembinaan: { n: 'Pembinaan', w: 'agenda', ikon: PhChalkboardTeacher }, kesehatan: { n: 'Kesehatan', w: 'klinik', ikon: PhFirstAidKit },
-  kedisiplinan: { n: 'Kedisiplinan', w: 'laporan', ikon: PhGavel }, kejadian: { n: 'Kejadian', w: 'pengajuan', ikon: PhWarningCircle },
-  lainnya: { n: 'Lainnya', w: 'hakakses', ikon: PhDotsThreeCircle },
-}
-export const WAKTU_JURNAL = { pagi: 'Pagi', siang: 'Siang', sore: 'Sore', malam: 'Malam', umum: 'Sepanjang hari' }
-/** Waktu bawaan mengikuti jam sistem saat ini. */
-export const waktuSekarang = () => { const j = new Date().getHours(); return j < 10 ? 'pagi' : j < 14 ? 'siang' : j < 18 ? 'sore' : 'malam' }
+import { persen, teksPersen } from './absensi'
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const tgl = (s) => new Date(`${s}T00:00:00`)
@@ -93,4 +81,3 @@ export function teksTidakHadir(tidak, batas = 12) {
   if (tidak.length > batas) baris.push(`• … dan ${tidak.length - batas} sesi lainnya`)
   return 'Rincian:\n' + baris.join('\n')
 }
-export const jamSesi = (s) => jam(s?.jam_mulai)

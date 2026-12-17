@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/santri.js | v1.7 | Perbaikan: penanda tangan kelompok sesuai bidang (ekskul → Kesantrian, rekap lintas jenjang → Direktur) | 14/10/2026
+// SIMKA PRO | src/lib/santri.js | v1.8 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Label baku, pembacaan NIS pondok, normalisasi isian, dan kolom templat Excel data santri.
 import { normalJK, normalHP } from './kepegawaian'
 import { supabase, MODE_DEMO } from './supabase'
@@ -15,10 +15,8 @@ export const STATUS_SANTRI = {
   berhenti: { n: 'Berhenti', w: 'hakakses' },
 }
 export const HUBUNGAN = { ayah: 'Ayah', ibu: 'Ibu', wali: 'Wali/darurat' }
-export const JALUR = { baru: 'Santri baru', pindahan: 'Pindahan (mutasi masuk)' }
-
 /** Kelas tampilan, mis. "Kelas 8 Wustha". */
-export const labelKelas = (s) => (s?.tingkat ? `Kelas ${s.tingkat} ${JENJANG_PENDEK[s.jenjang] || ''}`.trim() : '–')
+const labelKelas = (s) => (s?.tingkat ? `Kelas ${s.tingkat} ${JENJANG_PENDEK[s.jenjang] || ''}`.trim() : '–')
 
 /**
  * NIS pondok 7 digit: YY (tahun masuk) + AA (angkatan) + NNN (nomor santri).
@@ -57,8 +55,6 @@ export async function penandaJenjang(jenjang) {
 export const inisial = (nama) => String(nama || '?').split(/\s+/).slice(0, 2).map((k) => k[0]).join('').toUpperCase()
 /** Kontak utama (penerima WA bawaan). */
 export const kontakUtama = (s) => (s?.kontak || []).find((k) => k.utama) || (s?.kontak || [])[0] || null
-export const kontakDari = (s, hubungan) => (s?.kontak || []).find((k) => k.hubungan === hubungan) || null
-
 // ---------- Normalisasi isian Excel ----------
 const bersih = (v) => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
 export function normalJenjang(v) {

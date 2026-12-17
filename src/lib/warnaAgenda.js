@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/warnaAgenda.js | v1.0 | Fase 3 – Perbaikan P2 (agenda lanjutan) | 04/10/2026
+// SIMKA PRO | src/lib/warnaAgenda.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // 24 warna lembut untuk agenda (ala Google Kalender). Di tema gelap warna dicerahkan otomatis (kelas .warna-agenda di token.css).
 export const WARNA_AGENDA = [
   ['tomat', 'Tomat', '#C9483E'], ['flamingo', 'Flamingo', '#D97A70'], ['jeruk', 'Jeruk', '#E07B39'], ['mangga', 'Mangga', '#DE9B35'],
@@ -9,6 +9,6 @@ export const WARNA_AGENDA = [
   ['cokelat', 'Cokelat', '#87644F'], ['kayu', 'Kayu', '#A07A55'], ['grafit', 'Grafit', '#5E6A72'], ['batu', 'Batu', '#848D94'],
 ]
 const PETA = Object.fromEntries(WARNA_AGENDA.map(([k, n, h]) => [k, { n, h }]))
-export const hexAgenda = (k) => (PETA[k] || PETA.merak).h
+const hexAgenda = (k) => (PETA[k] || PETA.merak).h
 /** Gaya untuk elemen ber-kelas "warna-agenda". */
 export const gayaAgenda = (k) => ({ '--c0': hexAgenda(k) })

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/musyrif/TabRekapMusyrif.vue | v1.8 | 14.36.0: rincian WA ditulis lengkap (izin 4 kali), bukan singkatan I4 | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/musyrif/TabRekapMusyrif.vue | v1.9 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Rekap kehadiran asrama satu kamar. Empat tampilan:
 //   kamar   : per santri pada rentang (sesi, hadir, I, S, B, A, T, %)
@@ -15,7 +15,7 @@ import { useAmbang, unduhExcelAmbang } from '@/stores/ambang'
 import { useSantri } from '@/stores/santri'
 import { useSesi } from '@/stores/sesi'
 import { useUI } from '@/stores/ui'
-import { KODE, teksPersen, persen } from '@/lib/absensi'
+import { KODE, teksPersen } from '@/lib/absensi'
 import { kontakUtama, penandaKelompok } from '@/lib/santri'
 import { hariIniISO, formatPendek } from '@/lib/tanggal'
 import { pesanWA, tautanWA } from '@/lib/wa'

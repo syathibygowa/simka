@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pegawai/DetailPegawai.vue | v1.8 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/pegawai/DetailPegawai.vue | v1.9 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Biodata pegawai: kepala profil (foto, nama, NIY, status akun), ringkasan jabatan, profil lengkap per bagian
@@ -8,7 +8,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   PhIdentificationCard, PhBriefcase, PhCalendarBlank, PhBuildings, PhEye, PhPencilSimple, PhTrash, PhClockCounterClockwise, PhUser, PhAddressBook,
-  PhUsersThree, PhFileText, PhWarningOctagon, PhStethoscope,
+  PhFileText, PhWarningOctagon, PhStethoscope,
 } from '@phosphor-icons/vue'
 import { useUI } from '@/stores/ui'
 import { useOrganisasi } from '@/stores/organisasi'

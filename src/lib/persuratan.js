@@ -1,8 +1,8 @@
-// SIMKA PRO | src/lib/persuratan.js | v1.1 | 14.19.0: bagian penerbit/penerima surat (Yayasan, Pondok, Wustha, SMA) | 21/10/2026
+// SIMKA PRO | src/lib/persuratan.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Label baku persuratan (Blueprint Bagian 35): sifat, status, cara diterima, status disposisi.
 import {
   PhEnvelopeSimple, PhWarningOctagon, PhLightning, PhLockKey, PhPaperPlaneTilt, PhStamp, PhCheckCircle, PhArchive, PhProhibit,
-  PhEnvelopeOpen, PhCircleDashed, PhEye,
+  PhCircleDashed, PhEye,
 } from '@phosphor-icons/vue'
 
 export const SIFAT_SURAT = {
@@ -28,8 +28,6 @@ export const CARA_TERIMA = [
   { k: 'wa', n: 'WhatsApp' }, { k: 'lainnya', n: 'Lainnya' },
 ]
 export const namaCara = (k) => CARA_TERIMA.find((c) => c.k === k)?.n || k
-export const IKON_SURAT_MASUK = PhEnvelopeOpen
-
 /** Susun disposisi datar menjadi pohon (induk → anak) dengan kedalaman untuk tampilan berjenjang. */
 export function pohonDisposisi(daftar = []) {
   const anak = (id) => daftar.filter((d) => (d.induk_id || null) === id)
@@ -47,10 +45,7 @@ export function tambahHari(iso, n) {
 
 // ---------- 14.19.0: bagian (kop) surat ----------
 // Empat bagian yang menerbitkan dan menerima surat, masing-masing dengan kop dan urutan nomor sendiri.
-export const WARNA_BAGIAN = { yayasan: 'pengumuman', pondok: 'beranda', wustha: 'walikelas', sma: 'rapor' }
+const WARNA_BAGIAN = { yayasan: 'pengumuman', pondok: 'beranda', wustha: 'walikelas', sma: 'rapor' }
 /** Daftar bagian dari kop surat aktif: [{ k, n, w }]. */
 export const daftarBagian = (letterheads = []) => letterheads.filter((x) => x.aktif !== false)
   .sort((a, b) => (a.urutan ?? 0) - (b.urutan ?? 0)).map((x) => ({ k: x.kode, n: (x.nama || x.kode).replace(/^Kop\s+/i, ''), w: WARNA_BAGIAN[x.kode] || 'tatausaha' }))
-/** Nama pendek bagian dari kode kop. */
-export const namaBagian = (letterheads, kode) => daftarBagian(letterheads).find((b) => b.k === (kode || 'pondok'))?.n || kode || 'Pondok'
-

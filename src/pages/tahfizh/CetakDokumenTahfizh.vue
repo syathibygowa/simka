@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/tahfizh/CetakDokumenTahfizh.vue | v1.6 | 14.21.0: penanda tangan tunggal/ganda, kepala sertifikat dari Setelan Lembaga, suket hasil ujian tahsin | 24/10/2026 -->
+<!-- SIMKA PRO | src/pages/tahfizh/CetakDokumenTahfizh.vue | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Cetak dokumen tahfizh F4 dari salinan beku (data) dokumen yang sudah terbit:
@@ -17,7 +17,6 @@ import { useTahfizh } from '@/stores/tahfizh'
 import { useLembaga } from '@/stores/lembaga'
 import { formatPanjang, formatPendek, formatJam } from '@/lib/tanggal'
 import { svgQR, alamatCek } from '@/lib/dokumen'
-import { alamatAset } from '@/lib/penyimpanan'
 import { ringkasJuz } from '@/lib/tahfizh'
 import { PENGATURAN_SERTIFIKAT, PENGATURAN_KHATAMAN, miring } from '@/lib/dokumenTahfizh'
 import { ttdUnik } from '@/lib/aturanCetak'
@@ -42,7 +41,6 @@ const qr = (t) => (sisi(t).kode ? svgQR(alamatCek(props.dok.kode)) : '')
 const waktuEl = (t) => (t?.waktu ? `${formatPendek(t.waktu)} ${formatJam(t.waktu)} WITA` : '')
 const ttl = computed(() => [d.value.tempat_lahir, d.value.tanggal_lahir ? formatPanjang(d.value.tanggal_lahir) : ''].filter(Boolean).join(', '))
 const nisNisn = computed(() => `NIS. ${d.value.nis || '–'}${d.value.nisn ? '/NISN. ' + d.value.nisn : ''}`)
-const jenjangSekolah = computed(() => (d.value.jenjang === 'sma' ? 'SMA' : 'Kesetaraan Wustha'))
 const juzTeks = computed(() => ringkasJuz(d.value.juz || []))
 const angka = (n) => (n == null ? '–' : String(n).replace('.', ','))
 const kota = computed(() => lembaga.identitas?.kota_surat || 'Gowa')

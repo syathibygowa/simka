@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/hakAkses.js | v2.5 | 14.24.0: nama menu Pelaporan; dokumen resmi di Persuratan | 25/10/2026
+// SIMKA PRO | src/lib/hakAkses.js | v2.6 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Katalog Hak Akses Fitur: SATU fitur untuk setiap menu (atau sekelompok menu yang tidak terpisahkan), dikelompokkan sesuai
 // grup menu di sidebar. Isi ini sama dengan migrasi 20261020011200_hak_akses_semua_fitur.sql (+ 20261021011300, 20261022011400) dan dipakai sebagai cadangan bila
 // kolom keterangan belum ada di database serta sebagai data mode demo.
@@ -148,17 +148,6 @@ export const KATALOG_FITUR = [
     arti: {}, kunci: 'Khusus superadmin: kop, penanda tangan, dan nomor surat menentukan keabsahan dokumen bertanda tangan elektronik.' },
   { kode: 'hak_akses', nama: 'Hak Akses', kelompok: 'Sistem', urutan: 4, menu: 'Hak Akses',
     arti: {}, kunci: 'Khusus superadmin: pemegang menu ini dapat memberi dirinya sendiri semua akses.' },
-]
-
-/** Fitur lama yang tidak lagi diatur (tergabung dalam fitur lain). */
-export const FITUR_TIDAK_DIATUR = [
-  { kode: 'absensi_halaqah', keterangan: 'Tergabung dalam fitur Tahfizh dan muhaffizh pada halaqahnya.' },
-  { kode: 'titipan', keterangan: 'Tergabung dalam fitur Security.' },
-  { kode: 'buku_tamu', keterangan: 'Tergabung dalam fitur Security.' },
-  { kode: 'kunjungan', keterangan: 'Tergabung dalam fitur Security.' },
-  { kode: 'kartu_pegawai', keterangan: 'Kartu sendiri di Profil; cetak massal tergabung dalam Data pegawai.' },
-  { kode: 'template_wa', keterangan: 'Tergabung dalam Setelan (khusus superadmin).' },
-  { kode: 'pengaturan_lembaga', keterangan: 'Tergabung dalam Setelan (khusus superadmin).' },
 ]
 
 /** Izin admin → fitur dan tingkat minimal yang juga memberi izin itu (dipakai mode demo). */

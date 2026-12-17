@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/musyrif/Musyrif.vue | v1.10 | 14.35.0: tab Sesi & kontrol dan Pengaturan sesi asrama | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/musyrif/Musyrif.vue | v1.11 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Menu Musyrif (kepengasuhan asrama). Musyrif/musyrifah melihat kamar asuhannya; admin, pimpinan, dan pemegang
 // hak fitur Absensi Asrama melihat semua kamar. Tab: Dasbor (statistik langsung, sesi hari ini, perlu perhatian)
@@ -13,7 +13,6 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { PhGauge, PhChartBar, PhHouseLine, PhLockSimple, PhWhatsappLogo, PhUsersThree, PhSignOut, PhSquaresFour, PhShieldCheck, PhGearSix } from '@phosphor-icons/vue'
 import { useMusyrif } from '@/stores/musyrif'
-import { useUI } from '@/stores/ui'
 import { useSantri } from '@/stores/santri'
 import { useSesi } from '@/stores/sesi'
 import BilahTab from '@/components/BilahTab.vue'
@@ -25,7 +24,7 @@ import TabSesiKontrol from './TabSesiKontrol.vue'
 import PengaturanSesiAsrama from './PengaturanSesiAsrama.vue'
 
 const props = defineProps({ tab: { type: String, default: '' } })
-const router = useRouter(); const mu = useMusyrif(); const ui = useUI(); const san = useSantri()
+const router = useRouter(); const mu = useMusyrif(); const san = useSantri()
 const sesi = useSesi(); const galat = ref('')
 async function muat(paksa = false) { galat.value = ''; try { await mu.muatKamar(paksa) } catch (e) { galat.value = e.message } }
 onMounted(() => muat(true))

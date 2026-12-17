@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/klinik/CetakSuratSakit.vue | v1.3 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/klinik/CetakSuratSakit.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Surat Keterangan Sakit santri (F4, Kop Pondok). Nomor SKS otomatis; tanda tangan elektronik petugas klinik
@@ -6,7 +6,7 @@ import { namaBerkas } from '@/lib/namaBerkas'
 // bila petugas memilihnya saat membuat surat.
 import { ref, computed, watch } from 'vue'
 import { penandaKelompok } from '@/lib/santri'
-import { formatPanjang, formatPendek, formatJam } from '@/lib/tanggal'
+import { formatPanjang, formatJam } from '@/lib/tanggal'
 import { useSesi } from '@/stores/sesi'
 import DokumenCetak from '@/components/cetak/DokumenCetak.vue'
 import TandaTangan from '@/components/cetak/TandaTangan.vue'

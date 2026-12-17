@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/tahfizh.js | v1.7 | 14.21.0: jenis penguji Ujian tahsin | 24/10/2026
+// SIMKA PRO | src/lib/tahfizh.js | v1.8 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Konversi posisi hafalan (Juz + Halaman ↔ total halaman), rentang juz, label program, dan penanda tangan tahfizh.
 // Posisi disimpan di server sebagai TOTAL HALAMAN: 20 halaman = 1 juz (10 juz 2 halaman = 202).
 import { supabase, MODE_DEMO } from './supabase'
@@ -28,9 +28,6 @@ export function formatPosisi(h, lengkap = false) {
   if (!juz) return `${hal} ${kh}`
   return `${juz} juz ${hal} ${kh}`
 }
-/** Halaman → teks juz desimal untuk ringkasan, mis. 205 → "10,25 juz" */
-export const juzDesimal = (h) => `${(Math.round(((Number(h) || 0) / HAL_PER_JUZ) * 100) / 100).toLocaleString('id-ID')} juz`
-
 /** "1-5, 30; 28" → [1,2,3,4,5,28,30]. Mengembalikan { juz, galat }. */
 export function uraiJuz(teks) {
   const juz = new Set(); const galat = []
@@ -67,7 +64,7 @@ export function kategoriJuz(total, terdata = true) {
 }
 
 /** Predikat untuk sebuah nilai menurut rentang pengaturan. */
-export const predikatDari = (nilai, rentang = []) => rentang.find((r) => Number(nilai) >= Number(r.nilai_min) && Number(nilai) <= Number(r.nilai_maks)) || null
+const predikatDari = (nilai, rentang = []) => rentang.find((r) => Number(nilai) >= Number(r.nilai_min) && Number(nilai) <= Number(r.nilai_maks)) || null
 
 /** Penanda tangan dokumen tahfizh: Kepala Bidang Tahfizh dari Setelan → Penanda tangan (bila belum ada, nama dikosongkan). */
 export async function penandaTahfizh() {
@@ -119,7 +116,6 @@ export const STATUS_UJIAN = {
 export const HASIL_UJIAN = { tuntas: { n: 'Tuntas', w: 'presensi' }, remidi: { n: 'Remidi', w: 'klinik' } }
 /** Keterangan hasil ujian untuk muhaffizh: Tuntas = Lulus; Remidi = Perbaikan (ujian ulang setelah diperbaiki) atau Tidak lulus. */
 export const KETERANGAN_UJIAN = { lulus: { n: 'Lulus', w: 'presensi' }, perbaikan: { n: 'Perbaikan', w: 'laporan' }, tidak_lulus: { n: 'Tidak lulus', w: 'klinik' } }
-export const JENJANG_SERTIFIKASI = [5, 10, 15, 20, 25, 30]
 /** Pratinjau nilai akhir sesuai bobot pengaturan (perhitungan resmi tetap di server). */
 export function hitungNilai(tajwid, itqan, pengaturan, rentang = []) {
   if (tajwid === '' || itqan === '' || tajwid == null || itqan == null) return null

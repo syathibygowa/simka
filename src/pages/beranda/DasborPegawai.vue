@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborPegawai.vue | v1.23 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborPegawai.vue | v1.24 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import KartuPersuratanBeranda from '@/components/KartuPersuratanBeranda.vue'
 import KartuSantriBeranda from '@/components/KartuSantriBeranda.vue'
@@ -6,8 +6,7 @@ import KartuTahfizhBeranda from '@/components/KartuTahfizhBeranda.vue'
 import KartuPenilaianBeranda from '@/components/KartuPenilaianBeranda.vue'
 import KartuLayananBeranda from '@/components/KartuLayananBeranda.vue'
 import KartuSecurityBeranda from '@/components/KartuSecurityBeranda.vue'
-import { computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed } from 'vue'
 import { useNotifikasi } from '@/stores/notifikasi'
 import { useSesi } from '@/stores/sesi'
 import Sapaan from './Sapaan.vue'
@@ -28,7 +27,7 @@ import AksiWajib from '@/components/AksiWajib.vue'
 import GrafikPeriodik from './GrafikPeriodik.vue'
 
 const PANEL = panelBeranda(['pimpinan', 'santri', 'tahfizh', 'penilaian', 'layanan', 'surat', 'security'])
-const notif = useNotifikasi(); const sesi = useSesi(); const router = useRouter(); const br = useBeranda()
+const notif = useNotifikasi(); const sesi = useSesi(); const br = useBeranda()
 // Ringkasan presensi hari ini pada kartu sapaan
 // Pimpinan (berhak Layar Pantauan): slider kartu diganti grafik periodik; kartu statistik ada di Layar Pantauan
 const pimpinan = computed(() => sesi.isAdmin || sesi.tingkat('pantauan') >= 1)

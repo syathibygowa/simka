@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/supabase.js | v1.5 | 14.37.0: batas waktu juga untuk Edge Function (masuk tidak lagi memproses terus); peredam kanal dibatalkan saat kanal dihentikan | 30/10/2026
+// SIMKA PRO | src/lib/supabase.js | v1.6 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Klien Supabase. Tanpa VITE_SUPABASE_URL aplikasi berjalan dalam MODE DEMO
 // (data contoh di memori) agar tampilan dapat dicoba sebelum server siap.
 import { createClient } from '@supabase/supabase-js'
@@ -12,7 +12,7 @@ export const MODE_DEMO = !url || !anon || import.meta.env.MODE === 'demo'
 
 // 14.36.0: setiap permintaan data dibatasi 30 detik. Saat server sibuk (mis. puluhan pegawai masuk bersamaan), halaman tidak lagi
 // "memproses terus": permintaan dihentikan, pesan "Server sibuk" tampil, dan pengguna dapat mencoba lagi. Unggahan berkas tidak dibatasi.
-export const BATAS_PERMINTAAN_MS = 30000
+const BATAS_PERMINTAAN_MS = 30000
 function fetchBerbatas(input, init = {}) {
   const alamat = typeof input === 'string' ? input : input?.url || ''
   if (init.signal || alamat.includes('/storage/v1/')) return fetch(input, init)

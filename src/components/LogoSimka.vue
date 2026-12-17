@@ -1,10 +1,10 @@
-<!-- SIMKA PRO | src/components/LogoSimka.vue | v1.2 | Fase 8 – Perbaikan: nama menu ringkas | 10/10/2026 -->
+<!-- SIMKA PRO | src/components/LogoSimka.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Logo aplikasi. Memakai "Ikon SIMKA PRO" dari Setelan → Identitas lembaga;
 // bila belum diisi atau gagal dimuat, memakai tanda bawaan (bintang delapan).
 import { ref, computed, watch } from 'vue'
 import { useLembaga } from '@/stores/lembaga'
-const props = defineProps({ size: { type: Number, default: 40 } })
+defineProps({ size: { type: Number, default: 40 } })
 const lembaga = useLembaga()
 const url = computed(() => lembaga.identitas?.ikon_url || '')
 const gagal = ref(false)

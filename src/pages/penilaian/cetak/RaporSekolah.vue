@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/penilaian/cetak/RaporSekolah.vue | v1.3 | 14.23.0: rapor Wustha sederhana (nilai pengetahuan, keterampilan, satu predikat dan deskripsi) | 25/10/2026 -->
+<!-- SIMKA PRO | src/pages/penilaian/cetak/RaporSekolah.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Rapor sekolah per santri (data_rapor):
 //   SMA (Kurikulum Merdeka) : Nilai + Capaian Kompetensi per mapel (berkelompok), Kokurikuler, Ekstrakurikuler,
@@ -11,7 +11,7 @@
 import { computed } from 'vue'
 import HalRapor from '@/components/cetak/rapor/HalRapor.vue'
 import TtdRapor from '@/components/cetak/rapor/TtdRapor.vue'
-import { barisNilai, kelompokkan, hitungLeger, namaKelasRapor, SEMESTER_RAPOR, nisNisn, persenHadir, kalimatHadir, deskripsiKok, barisPd,
+import { kelompokkan, hitungLeger, namaKelasRapor, SEMESTER_RAPOR, nisNisn, persenHadir, kalimatHadir, deskripsiKok, barisPd,
   teksKeputusan, kopRapor, tanggalRapor, waliUtama } from '@/lib/rapor'
 import { predikatDari, sebutanPredikat } from '@/lib/penilaian'
 import { ringkasJuz } from '@/lib/tahfizh'

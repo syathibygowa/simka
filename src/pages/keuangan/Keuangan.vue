@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/keuangan/Keuangan.vue | v1.1 | 14.7.0: tab Kas dan bank (buku kas, pengeluaran) dan Laporan satu halaman | 18/10/2026 -->
+<!-- SIMKA PRO | src/pages/keuangan/Keuangan.vue | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Menu Keuangan santri (Blueprint Bagian 37; Fase 13 dipercepat). Hanya superadmin dan pegawai yang ditunjuk
 // superadmin (Hak Akses → Fitur sensitif → Keuangan santri), mis. Bendahara Pondok. Data tidak tampil di portal wali.
@@ -15,7 +15,6 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { PhChartPieSlice, PhStudent, PhInvoice, PhReceipt, PhWarningCircle, PhSlidersHorizontal, PhLockSimple, PhSignature, PhBank, PhPresentationChart } from '@phosphor-icons/vue'
 import { useKeuangan } from '@/stores/keuangan'
-import { useSesi } from '@/stores/sesi'
 import BilahTab from '@/components/BilahTab.vue'
 import TabRingkasanKeu from './TabRingkasanKeu.vue'
 import TabSantriKeu from './TabSantriKeu.vue'
@@ -29,7 +28,7 @@ import LembarSantriKeu from './LembarSantriKeu.vue'
 
 const props = defineProps({ tab: { type: String, default: '' } })
 const router = useRouter(); const route = useRoute()
-const keu = useKeuangan(); const sesi = useSesi()
+const keu = useKeuangan()
 const siap = ref(false); const galat = ref(''); const versi = ref(0)
 
 const TAB = computed(() => (keu.hak.lihat ? [

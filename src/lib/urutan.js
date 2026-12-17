@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/urutan.js | v1.0 | 14.27.0: urutan halaman isian (Sebelumnya/Berikutnya) | 26/10/2026
+// SIMKA PRO | src/lib/urutan.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Halaman daftar (absensi hari ini, dasbor wali kelas/musyrif, setoran, ekskul, Tugas hari ini, daftar lembar nilai) menyimpan
 // urutan item yang sedang tampil sebelum membuka satu isian. Halaman isian (Isi Absensi, Lembar Nilai) membacanya untuk tombol
 // Sebelumnya dan Berikutnya. Disimpan di sessionStorage (per tab peramban); bila kosong tombol tidak tampil.
@@ -7,7 +7,7 @@ const KUNCI = 'simka.urutan.'
 export function aturUrutan(jenis, daftar) {
   try { sessionStorage.setItem(KUNCI + jenis, JSON.stringify((daftar || []).filter((x) => x?.ke))) } catch { /* abaikan */ }
 }
-export function bacaUrutan(jenis) {
+function bacaUrutan(jenis) {
   try { return JSON.parse(sessionStorage.getItem(KUNCI + jenis) || '[]') } catch { return [] }
 }
 const jalur = (ke) => (typeof ke === 'string' ? ke : ke?.path || '')

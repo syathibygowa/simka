@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pegawai/RekamPegawai.vue | v1.4 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/pegawai/RekamPegawai.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Rekam Kepegawaian: laporan menyeluruh satu pegawai pada satu periode, seperti rekam medis.
 //   Kepala     : foto, nama, NIY, jabatan struktural/fungsional/Plt, unit, status, masa kerja
@@ -16,7 +16,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import * as XLSX from 'xlsx'
 import { PhUserCircle, PhCalendarCheck, PhTimer, PhWarningCircle, PhFileText, PhNotebook, PhChalkboardTeacher, PhClockCountdown, PhPrinter, PhFileXls,
-  PhCheckCircle, PhInfo, PhWarning, PhStethoscope, PhWarningOctagon, PhArrowLeft, PhCaretLeft, PhCaretRight, PhUsersThree, PhWallet, PhShieldWarning } from '@phosphor-icons/vue'
+  PhCheckCircle, PhInfo, PhWarning, PhStethoscope, PhArrowLeft, PhCaretLeft, PhCaretRight, PhUsersThree, PhWallet, PhShieldWarning } from '@phosphor-icons/vue'
 import { usePegawai } from '@/stores/pegawai'
 import { useSesi } from '@/stores/sesi'
 import { useLembaga } from '@/stores/lembaga'

@@ -1,9 +1,9 @@
-// SIMKA PRO | src/lib/laporanTahfizh.js | v1.2 | 14.11.0: status Tahsin tidak dihitung sebagai bulan wajib target | 18/10/2026
+// SIMKA PRO | src/lib/laporanTahfizh.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Katalog dan penyusun 15 laporan tahfizh (Blueprint Bagian 20). Setiap penyusun menghasilkan bentuk seragam:
 //   { judul, subjudul?, mendatar, bagian: [{ judul, kunci, kolom: [{ n, lebar, tengah }], baris: [{ sel: [], sorot }], catatan: [] }], grafik? }
 // sehingga satu penampil dipakai untuk layar, cetak F4, dan Excel.
 import { formatPosisi, kategoriJuz, labelBulan, PROGRAM, STATUS_BULANAN, ringkasJuz } from './tahfizh'
-import { formatPanjang, formatPendek } from './tanggal'
+import { formatPendek } from './tanggal'
 
 export const KATALOG = [
   { k: 'pekanan', n: 'Capaian hafalan setiap pekan', periode: 'bulan', mendatar: true, w: 'tahfizh' },
@@ -26,7 +26,7 @@ export const KELOMPOK = { halaqah: 'Per halaqah', kelas: 'Per kelas', tingkat: '
 export const kunciKelompok = (r, k) => (k === 'halaqah' ? r.halaqah || 'Belum masuk halaqah' : k === 'kelas' ? r.kelas || 'Belum masuk kelas'
   : k === 'tingkat' ? `Kelas ${r.tingkat}` : k === 'kamar' ? r.kamar || 'Belum masuk kamar' : 'Seluruh santri')
 
-export const WARNA_KATEGORI = { 'Tidak terdata': '#8C8C8C', 'Di bawah 5 juz': '#C7332F', 'Di atas 5 juz': '#E07B39', 'Di atas 10 juz': '#D9A21B',
+const WARNA_KATEGORI = { 'Tidak terdata': '#8C8C8C', 'Di bawah 5 juz': '#C7332F', 'Di atas 5 juz': '#E07B39', 'Di atas 10 juz': '#D9A21B',
   'Di atas 15 juz': '#4E9A3E', 'Di atas 20 juz': '#1E7D7D', 'Di atas 25 juz': '#2F5FA8', 'Khatam 30 juz': '#7A3FA0' }
 const WARNA_STATUS = { tercapai: '#1E7D4F', tidak_tercapai: '#C7332F', murojaah: '#2F5FA8', khatam: '#7A3FA0', tidak_terdata: '#8C8C8C', tahsin: '#6E4A1F' }
 const pct = (n, d) => (d ? `${(Math.round((n / d) * 1000) / 10).toLocaleString('id-ID')}%` : '0%')
@@ -119,7 +119,7 @@ export function susunLaporan(jenis, ctx) {
     }
     case 'tidakcapai': {
       const per = new Map()
-      for (const [b, rs] of Object.entries(ctx.dataBulan || {})) for (const r of rs) {
+      for (const rs of Object.values(ctx.dataBulan || {})) for (const r of rs) {
         const x = per.get(r.student_id) || { ...r, tambahSmt: 0, targetSmt: 0, bulanTerdata: 0 }
         if (!['tidak_terdata', 'murojaah', 'tahsin'].includes(r.status)) { x.tambahSmt += r.tambah_hal; x.targetSmt += r.target_hal; x.bulanTerdata++ }
         x.posisi_akhir_hal = r.posisi_akhir_hal; x.total_resmi = r.total_resmi; per.set(r.student_id, x)
@@ -246,4 +246,3 @@ export function susunLaporan(jenis, ctx) {
     default: return { judul: '', bagian: [] }
   }
 }
-export const tanggalCetak = () => formatPanjang(new Date())

@@ -1,6 +1,7 @@
+// SIMKA PRO | src/lib/tanggal.js | v1.1 | 14.38.18: perapian (alias ekspor ganda dihapus) | 17/12/2026
 // Format tanggal dan jam baku Indonesia (zona WITA, Asia/Makassar).
 // dd/mm/yyyy  → formatPendek     dd mmmm yyyy → formatPanjang
-export const ZONA = 'Asia/Makassar'
+const ZONA = 'Asia/Makassar'
 export const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
   'Agustus', 'September', 'Oktober', 'November', 'Desember']
 export const HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
@@ -87,5 +88,3 @@ export function salamWaktu() {
 }
 
 // Nama pendek untuk modul Excel
-export const tglPendek = formatPendek
-export const dariPendek = uraiPendek

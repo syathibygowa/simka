@@ -1,18 +1,17 @@
-<!-- SIMKA PRO | src/pages/musyrif/TabRingkasanMusyrif.vue | v1.4 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
+<!-- SIMKA PRO | src/pages/musyrif/TabRingkasanMusyrif.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Dasbor pemantauan seluruh kamar untuk admin, superadmin, dan pimpinan: kehadiran asrama, keterisian sesi,
 // santri sakit/izin per kamar (keaktifan jurnal musyrif tidak lagi ditampilkan; tab Jurnal dihapus). Ketuk kartu kamar untuk membuka dasbor kamar itu.
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { PhChartLineUp, PhCheckSquareOffset, PhFirstAidKit, PhSignOut, PhArrowRight, PhWarningCircle } from '@phosphor-icons/vue'
 import { useMusyrif } from '@/stores/musyrif'
-import { useUI } from '@/stores/ui'
 import { teksPersen } from '@/lib/absensi'
 import { awalPekan, awalBulanDari, akhirBulanDari, tambahHari, teksRentang } from '@/lib/musyrif'
 import { hariIniISO } from '@/lib/tanggal'
 import KartuStatistik from '@/components/KartuStatistik.vue'
 
 const emit = defineEmits(['buka'])
-const mu = useMusyrif(); const ui = useUI(); const hari = hariIniISO()
+const mu = useMusyrif(); const hari = hariIniISO()
 const PERIODE = [{ k: 'hari', n: 'Hari ini', m: hari, s: hari }, { k: 'pekan', n: 'Pekan ini', m: awalPekan(hari), s: hari },
   { k: 'bulan', n: 'Bulan ini', m: awalBulanDari(hari), s: hari }, { k: 'lalu', n: 'Bulan lalu', m: awalBulanDari(tambahHari(awalBulanDari(hari), -1)), s: akhirBulanDari(tambahHari(awalBulanDari(hari), -1)) }]
 const periode = ref('pekan'); const data = ref([]); const memuat = ref(false); const galat = ref('')

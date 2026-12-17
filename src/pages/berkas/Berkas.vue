@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/berkas/Berkas.vue | v1.6 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
+<!-- SIMKA PRO | src/pages/berkas/Berkas.vue | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Berkas Saya: berkas untuk pegawai dengan kategori yang dapat dibuat sendiri. Berkas tersimpan di Google Drive pondok
 // dan dibuka lewat tautan sementara (tidak publik); setiap pembukaan tercatat. Tanpa masa berlaku: berkas tetap ada
@@ -6,7 +6,7 @@
 // ulang), hapus, lihat pembukaan, konfirmasi WA ke penerima, dan kelola kategori.
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhFolderOpen, PhPlus, PhMagnifyingGlass, PhDownloadSimple, PhArrowSquareOut, PhUsers, PhTrash, PhPaperclip, PhX, PhTray, PhListChecks, PhPencilSimple, PhWhatsappLogo, PhTag, PhFloppyDisk } from '@phosphor-icons/vue'
+import { PhFolderOpen, PhPlus, PhMagnifyingGlass, PhDownloadSimple, PhArrowSquareOut, PhTrash, PhPaperclip, PhX, PhTray, PhListChecks, PhPencilSimple, PhWhatsappLogo, PhTag, PhFloppyDisk } from '@phosphor-icons/vue'
 import { useBerkasPegawai } from '@/stores/berkasPegawai'
 import { usePengumuman } from '@/stores/pengumuman'
 import { useUI } from '@/stores/ui'

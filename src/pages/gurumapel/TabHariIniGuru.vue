@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gurumapel/TabHariIniGuru.vue | v1.1 | 14.4.0: tombol laporan hari ini/pekan ini ke grup WA | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/gurumapel/TabHariIniGuru.vue | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Halaman kerja guru mapel: statistik (JP hari ini, jurnal terisi, keterlaksanaan bulan ini, kelas diampu), jadwal
 // mengajar hari ini beserta status jurnal tiap jam dan tombol "Isi jurnal mengajar", pengingat jurnal kemarin yang
@@ -8,7 +8,6 @@ import { useRouter } from 'vue-router'
 import { PhSun, PhNotePencil, PhChartLineUp, PhChalkboard, PhWarningCircle, PhBookOpenText, PhCheckSquareOffset, PhWhatsappLogo } from '@phosphor-icons/vue'
 import { useJadwal } from '@/stores/jadwal'
 import { useKelompokSantri } from '@/stores/kelompokSantri'
-import { useSesi } from '@/stores/sesi'
 import { useUI } from '@/stores/ui'
 import { teksPersen } from '@/lib/absensi'
 import { awalBulanDari, tambahHari } from '@/lib/musyrif'
@@ -16,7 +15,7 @@ import { STATUS_JP, statusSlot, rekapPenugasan, persenJP } from '@/lib/guruMapel
 import { hariIniISO, formatHari } from '@/lib/tanggal'
 import KartuStatistik from '@/components/KartuStatistik.vue'
 
-const jd = useJadwal(); const kel = useKelompokSantri(); const sesi = useSesi(); const ui = useUI(); const router = useRouter()
+const jd = useJadwal(); const kel = useKelompokSantri(); const ui = useUI(); const router = useRouter()
 const hari = hariIniISO(); const awal = awalBulanDari(hari); const kemarin = tambahHari(hari, -1)
 const slot = ref([]); const memuat = ref(true)
 const saya = computed(() => jd.idSaya())

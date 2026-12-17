@@ -1,8 +1,8 @@
-<!-- SIMKA PRO | src/pages/organisasi/Organisasi.vue | v1.6 | 14.38.9: penanda data-tur pada tab untuk tur panduan | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/organisasi/Organisasi.vue | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { computed, onMounted, ref, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhTreeStructure, PhIdentificationBadge, PhCrown, PhEye, PhPrinter } from '@phosphor-icons/vue'
+import { PhTreeStructure, PhIdentificationBadge, PhCrown, PhEye } from '@phosphor-icons/vue'
 import { useOrganisasi } from '@/stores/organisasi'
 import { useLembaga } from '@/stores/lembaga'
 import { useSesi } from '@/stores/sesi'

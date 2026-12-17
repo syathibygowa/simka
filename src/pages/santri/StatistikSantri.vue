@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/santri/StatistikSantri.vue | v1.2 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/santri/StatistikSantri.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Statistik dan laporan data santri: jumlah per jenjang dan kelas (putra/putri), kohort angkatan (masuk, aktif,
 // lulus, keluar, retensi), kehadiran hari ini. Ekspor Excel dan cetak F4 "Rekapitulasi Jumlah Santri".
@@ -8,7 +8,7 @@ import { PhStudent, PhGraduationCap, PhSignOut, PhUsersThree, PhDownloadSimple, 
 import { useTahunAjaran } from '@/stores/tahunAjaran'
 import { useKelompokSantri } from '@/stores/kelompokSantri'
 import { useSesi } from '@/stores/sesi'
-import { JENJANG, JENJANG_PENDEK } from '@/lib/santri'
+import { JENJANG } from '@/lib/santri'
 import { persen, teksPersen } from '@/lib/absensi'
 import { hariIniISO, formatPanjang } from '@/lib/tanggal'
 import { ambilPenandaTangan } from '@/lib/penandatangan'

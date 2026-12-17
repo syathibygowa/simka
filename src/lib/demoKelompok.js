@@ -1,7 +1,6 @@
-// SIMKA PRO | src/lib/demoKelompok.js | v1.4 | 14.9.3: anggota kelompok demo hanya santri aktif | 18/10/2026
+// SIMKA PRO | src/lib/demoKelompok.js | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Kelompok santri contoh untuk MODE DEMO (dibangun dari data santri contoh). Pengasuh memakai id pegawai contoh (p1 = Ust. Hasan Basri).
 const TA = { id: 'ta1', nama: '2026/2027', mulai: '2026-07-13', selesai: '2027-06-30', aktif: true, terkunci: false }
-const hariIni = () => new Date().toISOString().slice(0, 10)
 
 let data = null
 /** Satu salinan data demo bersama untuk store santri dan store kelompok. */
@@ -55,4 +54,3 @@ export function kelompokSantriDemo(id) {
     .map((k) => ({ id: k.id, jenis: k.jenis, nama: k.nama })).sort((a, b) => URUT.indexOf(a.jenis) - URUT.indexOf(b.jenis))
 }
 export const ID_PEGAWAI_DEMO = 'p1' // akun demo "Pegawai" = Ust. Hasan Basri
-export { hariIni as hariIniDemo }

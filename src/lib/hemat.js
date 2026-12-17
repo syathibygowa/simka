@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/hemat.js | v1.1 | 14.37.0: peredam dapat dibatalkan (pendengar tidak menumpuk, tidak memuat halaman yang sudah ditutup) | 30/10/2026
+// SIMKA PRO | src/lib/hemat.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Setiap permintaan ke Supabase tercatat sebagai log (kuota "Logs Ingest"). Dua alat ini mengurangi permintaan berulang:
 //   redam(fn, jeda)    — pemicu beruntun (mis. 100 presensi masuk berdekatan) digabung menjadi paling banyak satu muat ulang per `jeda` ms;
 //                        saat tab/aplikasi tidak terlihat, muat ulang ditunda sampai layar dibuka kembali.
@@ -8,7 +8,7 @@
 //   berkala(fn, ms)    — muat ulang berkala hanya saat layar terlihat; saat layar dibuka kembali dan sudah lewat `ms`, langsung dimuat.
 const terlihat = () => typeof document === 'undefined' || document.visibilityState !== 'hidden'
 
-export const JEDA_LANGSUNG = 10000   // paling sering satu muat ulang per 10 detik dari pembaruan langsung
+const JEDA_LANGSUNG = 10000   // paling sering satu muat ulang per 10 detik dari pembaruan langsung
 const JEDA_MIN = 1500                // tunggu 1,5 detik agar perubahan beruntun tergabung
 
 export function redam(fn, jeda = JEDA_LANGSUNG) {

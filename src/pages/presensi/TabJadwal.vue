@@ -1,10 +1,10 @@
-<!-- SIMKA PRO | src/pages/presensi/TabJadwal.vue | v1.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/TabJadwal.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Jadwal per pegawai: pola dari jabatan (otomatis) dapat disesuaikan per orang —
 // memegang sebagian sesi, dinonaktifkan, ditambah pola lain, atau jadwal khusus pribadi.
 // Sistem memberi peringatan bila ada sesi yang bertumpuk.
 import { ref, computed, watch } from 'vue'
-import { PhMagnifyingGlass, PhArrowsClockwise, PhWarning, PhCalendarCheck, PhPlus, PhTrash, PhUserGear, PhCaretRight, PhInfo, PhFloppyDisk } from '@phosphor-icons/vue'
+import { PhMagnifyingGlass, PhArrowsClockwise, PhWarning, PhCalendarCheck, PhPlus, PhTrash, PhUserGear, PhCaretRight, PhInfo } from '@phosphor-icons/vue'
 import { useAturPresensi } from '@/stores/aturPresensi'
 import { usePegawai } from '@/stores/pegawai'
 import { useUI } from '@/stores/ui'

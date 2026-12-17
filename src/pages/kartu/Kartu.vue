@@ -1,12 +1,12 @@
-<!-- SIMKA PRO | src/pages/kartu/Kartu.vue | v1.8 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
+<!-- SIMKA PRO | src/pages/kartu/Kartu.vue | v1.9 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Kartu pegawai. Kartu saya: lihat depan/belakang, ganti pas foto, cetak, dan ganti kode bila kartu hilang.
 // Cetak massal (admin ber-izin cetak_kartu): pilih pegawai, cetak 9 kartu tegak per F4 (bolak-balik) atau berdampingan.
 // Kartu otomatis tidak berlaku (verifikasi QR) bila pegawai berstatus nonaktif.
 // v1.1: kartu tegak (portrait); foto kartu = foto profil akun (diganti di sini atau di Profil); 9 kartu per F4.
 // v1.3: dibuka dari Profil (Kartu saya); Cetak massal pindah ke Data Pegawai → tab Cetak kartu (prop bagian="massal").
-import { ref, computed, onMounted, watch, nextTick } from 'vue'
-import { PhIdentificationCard, PhCards, PhCamera, PhPrinter, PhArrowsClockwise, PhMagnifyingGlass, PhCheckSquare, PhSquare, PhInfo, PhQrCode, PhLink, PhImage, PhDownloadSimple } from '@phosphor-icons/vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
+import { PhCamera, PhPrinter, PhArrowsClockwise, PhMagnifyingGlass, PhCheckSquare, PhSquare, PhInfo, PhQrCode, PhLink, PhImage, PhDownloadSimple } from '@phosphor-icons/vue'
 import { useKartu } from '@/stores/kartu'
 import { useLembaga } from '@/stores/lembaga'
 import { usePegawai } from '@/stores/pegawai'

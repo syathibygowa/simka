@@ -1,10 +1,10 @@
-<!-- SIMKA PRO | src/components/InputSandi.vue | v1.0 | Fase 1 – Akun dan hak akses | 03/10/2026 -->
+<!-- SIMKA PRO | src/components/InputSandi.vue | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { ref, computed } from 'vue'
 import { PhLockKey, PhEye, PhEyeSlash } from '@phosphor-icons/vue'
 import { kekuatanSandi } from '@/lib/sandi'
 const model = defineModel({ type: String, default: '' })
-const props = defineProps({ label: String, id: String, kekuatan: Boolean, autocomplete: { type: String, default: 'new-password' } })
+defineProps({ label: String, id: String, kekuatan: Boolean, autocomplete: { type: String, default: 'new-password' } })
 const lihat = ref(false)
 const n = computed(() => kekuatanSandi(model.value))
 const LABEL = ['Terlalu pendek', 'Lemah', 'Cukup', 'Kuat']

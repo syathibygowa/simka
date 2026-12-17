@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/shift.js | v1.0 | Fase 2 – Tahap 5 Jadwal shift | 03/10/2026
+// SIMKA PRO | src/lib/shift.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Bantuan jadwal shift: tanggal pekan, pembuat jadwal bergilir, dan pemeriksaan keterisian.
 
 /** yyyy-mm-dd + n hari */
@@ -7,7 +7,7 @@ export function tambahHari(iso, n) {
   return d.toISOString().slice(0, 10)
 }
 /** 0 = Ahad … 6 = Sabtu */
-export const hariKe = (iso) => new Date(iso + 'T00:00:00Z').getUTCDay()
+const hariKe = (iso) => new Date(iso + 'T00:00:00Z').getUTCDay()
 /** Senin pada pekan tanggal tersebut */
 export const seninDari = (iso) => tambahHari(iso, -((hariKe(iso) + 6) % 7))
 /** Tujuh tanggal Senin–Ahad mulai senin */

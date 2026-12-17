@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/hakakses/TabRekapJabatan.vue | v2.2 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/hakakses/TabRekapJabatan.vue | v2.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Rekap hak akses fitur dalam satu tabel centang (khusus superadmin):
 //   baris = fitur (dengan menu yang dikendalikan), kolom = jabatan fungsional / jabatan struktural / bidang,
@@ -52,7 +52,6 @@ const sasaran = computed(() => {
   return semuaSasaran.value.filter((x) => (!q || x.n.toLowerCase().includes(q)) && (!ringkas.value || x.semua || akses.jumlahAturan(mode.value, x.id) > 0))
 })
 const grup = computed(() => { let no = 0; const k = {}; for (const f of akses.fiturAtur) (k[f.kelompok] ||= []).push({ ...f, no: ++no }); return Object.entries(k) })
-const pemegang = (kode) => sasaran.value.filter((x) => !x.semua && punya(sel(x, kode))).length
 /** Teks sel: tambah t → "Lihat"/"Input/ubah"/"Kelola"; cabut t → batasan */
 const teksSel = (g) => (!g ? '' : g.mode === 'tambah' ? TINGKAT[g.tingkat] + (g.bawaan ? ' (bawaan)' : '') : g.tingkat === 1 ? 'Dicabut' : `Maks. ${TINGKAT[g.tingkat - 1].toLowerCase()}`)
 const cetakSel = (g) => (!g ? '' : g.mode === 'tambah' ? (g.tingkat ? `✓ ${SINGKAT[g.tingkat]}${g.bawaan ? '*' : ''}` : '✕') : `✕${g.tingkat > 1 ? ' ≤' + SINGKAT[g.tingkat - 1] : ''}`)

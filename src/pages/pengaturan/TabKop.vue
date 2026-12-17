@@ -1,9 +1,9 @@
-<!-- SIMKA PRO | src/pages/pengaturan/TabKop.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/pengaturan/TabKop.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import PilihLogo from '@/components/PilihLogo.vue'
 // Empat kop surat: pratinjau langsung saat diketik dan cetak uji F4.
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { PhPencilSimple, PhPrinter, PhUploadSimple, PhPlus, PhTrash, PhFloppyDisk, PhArrowLeft, PhCopySimple } from '@phosphor-icons/vue'
+import { PhPencilSimple, PhPrinter, PhUploadSimple, PhPlus, PhTrash, PhFloppyDisk, PhArrowLeft } from '@phosphor-icons/vue'
 import { useLembaga } from '@/stores/lembaga'
 import { useUI } from '@/stores/ui'
 import { useSesi } from '@/stores/sesi'
@@ -46,13 +46,6 @@ async function unggah(e, kolom) {
   if (!berkas) return
   mengunggah.value = kolom
   try { draf.value[kolom] = await lembaga.unggahGambar(berkas, `${draf.value.kode}-${kolom.replace('_url', '')}`); ui.toast('Gambar diunggah. Tekan Simpan kop untuk menerapkan.') }
-  catch (err) { ui.toast(err.message, 'galat') } finally { mengunggah.value = '' }
-}
-async function salin(kolom) {
-  const u = draf.value[kolom]
-  if (!/^https:\/\//.test(u || '')) return ui.toast('Tempel tautan gambar yang diawali https:// terlebih dahulu.', 'galat')
-  mengunggah.value = kolom
-  try { draf.value[kolom] = await lembaga.salinLogo(u, `${draf.value.kode}-${kolom.replace('_url', '')}`); ui.toast('Logo disalin ke penyimpanan sistem.') }
   catch (err) { ui.toast(err.message, 'galat') } finally { mengunggah.value = '' }
 }
 const tambahBaris = () => draf.value.baris.push({ teks: '', tebal: false, ukuran: 12 })

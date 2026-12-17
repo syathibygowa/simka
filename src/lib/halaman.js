@@ -1,9 +1,9 @@
-// SIMKA PRO | src/lib/halaman.js | v1.0 | 14.14.0: lanjutkan otomatis jawaban server yang terpotong 1.000 baris | 19/10/2026
+// SIMKA PRO | src/lib/halaman.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // 14.14.0: server Supabase membatasi setiap jawaban berbaris paling banyak 1.000 baris (Max rows). Tanpa penanganan,
 // daftar yang lebih panjang (mis. rekap absensi semua santri) terpotong diam-diam sehingga sebagian santri tampak
 // "tanpa absensi". Setiap pembacaan (select tabel atau RPC berbaris) yang tidak memakai limit/range sendiri dan
 // menerima tepat 1.000 baris otomatis dilanjutkan per halaman sampai habis.
-export const BARIS_PER_HALAMAN = 1000
+const BARIS_PER_HALAMAN = 1000
 const HALAMAN_MAKS = 200
 export function pasangHalamanOtomatis(supabase) {
   let proto = Object.getPrototypeOf(supabase.rpc('_cek_halaman'))

@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/BilahPratinjau.vue | v1.2 | 14.38.16: PDF memakai mesin cetak (Simpan sebagai PDF) agar sama persis dengan hasil cetak; nama berkas otomatis | 17/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/BilahPratinjau.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Bilah atas jendela pratinjau cetak. Menentukan skala tampilan lembar F4:
 //   Pas lebar   : lembar selebar layar (paling besar 100%) — bawaan, enak dibaca di HP
@@ -7,7 +7,7 @@
 // PDF (14.38.16): membuka jendela cetak yang sama dengan tombol Cetak, dengan tujuan "Simpan sebagai PDF", sehingga hasilnya
 // identik dengan hasil cetak (teks tajam dan dapat disalin). Judul halaman sementara diganti nama berkas agar nama PDF
 // otomatis terisi. Petunjuk memilih "Simpan sebagai PDF" tampil sekali per peramban.
-import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { PhPrinter, PhX, PhMagnifyingGlassMinus, PhMagnifyingGlassPlus, PhArrowsHorizontal, PhFrameCorners, PhFilePdf } from '@phosphor-icons/vue'
 import { useUI } from '@/stores/ui'
 

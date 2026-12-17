@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/alumni.js | v1.0 | 14.25.0: label dan bantuan menu Alumni | 25/10/2026
+// SIMKA PRO | src/lib/alumni.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Pilihan rencana lanjut studi alumni (sama dengan batasan tabel alumni_profiles) dan bantuan teks.
 export const LANJUT = {
   kuliah: { n: 'Kuliah', w: 'rapor' },
@@ -16,7 +16,6 @@ export const STATUS_DAFTAR = {
   tidak_diterima: { n: 'Tidak diterima', w: 'klinik' },
   berjalan: { n: 'Sedang menjalani', w: 'rapor' },
 }
-export const JENIS_KELOMPOK_ALUMNI = { kelas: 'Kelas', halaqah: 'Halaqah', kamar: 'Kamar', ekskul: 'Ekskul' }
 export const JENIS_SERTIFIKAT = { sertifikat_hafalan: 'Sertifikat hafalan', sertifikat_tahfizh: 'Sertifikat tahfizh', sertifikat_khataman: 'Sertifikat khataman' }
 
 /** Ringkasan rencana studi satu baris: "Kuliah · UIN Alauddin Makassar · Hukum Keluarga Islam". */

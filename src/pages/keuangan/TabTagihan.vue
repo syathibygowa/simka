@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/keuangan/TabTagihan.vue | v1.6 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/keuangan/TabTagihan.vue | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Buat tagihan massal: pilih jenis biaya → periode (bulan-bulan untuk bulanan; tahun ajaran untuk tahunan; sekali)
 // → sasaran (jenjang, tingkat, santri baru saja, atau santri tertentu) → pratinjau (standar, subsidi, tagihan, sudah ada)
@@ -13,7 +13,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import * as XLSX from 'xlsx'
-import { PhPlus, PhEye, PhCheckCircle, PhFileXls, PhMagnifyingGlass, PhInvoice, PhX, PhWhatsappLogo, PhClockCounterClockwise, PhInfo } from '@phosphor-icons/vue'
+import { PhPlus, PhEye, PhCheckCircle, PhFileXls, PhMagnifyingGlass, PhX, PhWhatsappLogo, PhClockCounterClockwise, PhInfo } from '@phosphor-icons/vue'
 import { useKeuangan } from '@/stores/keuangan'
 import { useLembaga } from '@/stores/lembaga'
 import { useUI } from '@/stores/ui'
@@ -25,7 +25,7 @@ import LembarBawah from '@/components/LembarBawah.vue'
 import InputTanggal from '@/components/InputTanggal.vue'
 import LembarImporRiwayat from './LembarImporRiwayat.vue'
 
-const emit = defineEmits(['berubah'])
+defineEmits(['berubah'])
 const keu = useKeuangan(); const lembaga = useLembaga(); const ui = useUI(); const router = useRouter(); const route = useRoute()
 const daftar = ref([]); const memuat = ref(true)
 const saring = ref({ fee_type_id: '', kunci_periode: '', status: typeof route.query.status === 'string' ? route.query.status : '', q: '', group_id: '' })

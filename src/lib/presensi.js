@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/presensi.js | v1.2 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
+// SIMKA PRO | src/lib/presensi.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Bantuan presensi pegawai: label, format jam, jendela sesi, jarak, dan pemeriksaan jadwal bertumpuk.
 // Perhitungan resmi (waktu, jarak, status) tetap dilakukan server; fungsi di sini hanya untuk tampilan.
 
@@ -87,7 +87,7 @@ export function periksaSesi(s) {
 }
 
 /** Jarak dua koordinat dalam meter (haversine) — sama dengan fungsi server jarak_meter */
-export function jarakMeter(lat1, lng1, lat2, lng2) {
+function jarakMeter(lat1, lng1, lat2, lng2) {
   const r = (x) => (x * Math.PI) / 180
   const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lng2 - lng1) / 2) ** 2
   return 2 * 6371000 * Math.asin(Math.sqrt(a))
@@ -160,7 +160,7 @@ export const STATUS_PULANG = {
   belum: { n: 'Belum pulang', w: 'hakakses' }, tepat: { n: 'Pulang tepat', w: 'presensi' }, cepat: { n: 'Pulang cepat', w: 'tahfizh' },
   tidak_presensi: { n: 'Tidak presensi pulang', w: 'laporan' }, menunggu_verval: { n: 'Pulang menunggu verval', w: 'pengajuan' },
 }
-export const KEADAAN_SESI = {
+const KEADAAN_SESI = {
   akan_datang: { n: 'Akan datang', w: 'hakakses' }, terbuka: { n: 'Sedang terbuka', w: 'presensi' },
   menunggu_pulang: { n: 'Berlangsung', w: 'santri' }, selesai: { n: 'Selesai', w: 'presensi' }, terlewat: { n: 'Terlewat', w: 'bahaya' },
 }

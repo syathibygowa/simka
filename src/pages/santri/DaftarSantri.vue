@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/santri/DaftarSantri.vue | v1.11 | 14.33.0: label Tata letak cetak disembunyikan | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/santri/DaftarSantri.vue | v1.12 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Daftar santri sesuai cakupan pengguna (RLS): kartu statistik langsung, cari dan saring,
 // ekspor Excel, cetak daftar F4 berkop jenjang. v1.4: cetak kartu pelajar massal (santri aktif yang tampil, per rombel).
@@ -11,7 +11,7 @@ import {
 } from '@phosphor-icons/vue'
 import { useSantri } from '@/stores/santri'
 import { useSesi } from '@/stores/sesi'
-import { JENJANG, JENJANG_PENDEK, TINGKAT, STATUS_SANTRI, HUBUNGAN, kontakUtama, inisial, penandaJenjang, labelRombel, namaKelompok, KOLOM_IMPOR, nilaiEkspor, kurangWajib } from '@/lib/santri'
+import { JENJANG, TINGKAT, STATUS_SANTRI, HUBUNGAN, kontakUtama, inisial, penandaJenjang, labelRombel, namaKelompok, KOLOM_IMPOR, nilaiEkspor, kurangWajib } from '@/lib/santri'
 import { formatPanjang, formatPendek, hariIniISO } from '@/lib/tanggal'
 import { ambilPenandaTangan } from '@/lib/penandatangan'
 import KartuStatistik from '@/components/KartuStatistik.vue'

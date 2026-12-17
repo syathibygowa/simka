@@ -1,8 +1,8 @@
-// SIMKA PRO | src/lib/lapor.js | v1.1 | Fase 8 – Perbaikan: nama menu ringkas | 10/10/2026
+// SIMKA PRO | src/lib/lapor.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Label baku Laporan Terkait (Blueprint Bagian 30).
 import { PhGavel, PhFirstAidKit, PhShieldCheck, PhWrench, PhBookOpenText, PhDotsThreeCircle, PhPaperPlaneTilt, PhCheck, PhArrowsClockwise, PhCheckCircle } from '@phosphor-icons/vue'
 
-export const IKON_KATEGORI = {
+const IKON_KATEGORI = {
   pelanggaran: { ikon: PhGavel, w: 'laporan' }, kesehatan: { ikon: PhFirstAidKit, w: 'klinik' }, keamanan: { ikon: PhShieldCheck, w: 'security' },
   sarana: { ikon: PhWrench, w: 'shift' }, akademik: { ikon: PhBookOpenText, w: 'tahfizh' }, lainnya: { ikon: PhDotsThreeCircle, w: 'hakakses' },
 }

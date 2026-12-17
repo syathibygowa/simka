@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/walikelas/NilaiKelasMapel.vue | v1.2 | 14.15.0: penanda tangan dan kop dari Setelan → Penanda tangan | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/walikelas/NilaiKelasMapel.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Wali Kelas → Pelajaran → Nilai per mapel: nilai rapor setiap santri pada setiap mata pelajaran rapor (dari guru mapel),
 // kemajuan pengisian per mapel, nilai di bawah KKM bertanda merah, rata-rata santri. Excel dan cetak F4 mendatar.
@@ -7,12 +7,11 @@ import { PhFileXls, PhPrinter } from '@phosphor-icons/vue'
 import { useRapor } from '@/stores/rapor'
 import { useLembaga } from '@/stores/lembaga'
 import { useSesi } from '@/stores/sesi'
-import { useUI } from '@/stores/ui'
 import DokumenCetak from '@/components/cetak/DokumenCetak.vue'
 import TandaTangan from '@/components/cetak/TandaTangan.vue'
 
 const props = defineProps({ groupId: { type: String, required: true } })
-const rp = useRapor(); const lembaga = useLembaga(); const sesi = useSesi(); const ui = useUI()
+const rp = useRapor(); const lembaga = useLembaga(); const sesi = useSesi()
 const smt = ref(1); const d = ref(null); const memuat = ref(false); const pratinjau = ref(false); const galat = ref('')
 async function muat() {
   memuat.value = true; galat.value = ''

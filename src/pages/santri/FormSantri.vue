@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/santri/FormSantri.vue | v1.4 | Perbaikan 13.9.0: navigasi dari Kelengkapan Data (kembali, sebelumnya, berikutnya) | 16/10/2026 -->
+<!-- SIMKA PRO | src/pages/santri/FormSantri.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Tambah dan ubah data santri: identitas, pendidikan dan masuk (baru/pindahan), kontak ayah/ibu/wali.
 // v1.4: dibuka dari Kelengkapan Data (?dari=kelengkapan) → bilah navigasi santri sebelumnya/berikutnya; setelah simpan tetap di formulir,
@@ -94,7 +94,7 @@ async function simpan(lanjut = false) {
     const ada = kontak.find((k) => !k.hapus && k.no_hp)
     if (ada) { ada.utama = true; d.utama = ada.hubungan }
   }
-  const { utama, ...isi } = d
+  const { utama: _utama, ...isi } = d
   if (d.telepon_rumah && !/^[0-9+()\-\s]{5,20}$/.test(d.telepon_rumah.trim())) return ui.toast('Telepon rumah hanya berisi angka (5–20 karakter).', 'galat')
   Object.assign(isi, { nis: d.nis.trim(), nisn: d.nisn.trim(), nik: d.nik.trim(), no_kk: d.no_kk.trim(), tingkat: Number(d.tingkat), kontak,
     diterima_tingkat: d.diterima_tingkat === '' ? '' : Number(d.diterima_tingkat) })

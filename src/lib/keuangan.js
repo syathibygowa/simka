@@ -1,6 +1,6 @@
-// SIMKA PRO | src/lib/keuangan.js | v1.2 | Fase 13 – Tarif putra/putri dan tahun ajaran lalu | 12/10/2026
+// SIMKA PRO | src/lib/keuangan.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Konstanta tampilan, pengelompokan laporan, dan isian pesan WA keuangan santri.
-import { BULAN, formatPanjang, formatPendek } from '@/lib/tanggal'
+import { BULAN, formatPanjang } from '@/lib/tanggal'
 import { rupiah, angka, terbilang, bacaRupiah } from '@/lib/gaji'
 import { pesanWA } from '@/lib/wa'
 import { alamatCek } from '@/lib/dokumen'
@@ -37,8 +37,6 @@ export function bulanTahunAjaran(namaTA) {
   return Array.from({ length: 12 }, (_, i) => { const b = (6 + i) % 12; const th = t + (6 + i >= 12 ? 1 : 0); return `${th}-${String(b + 1).padStart(2, '0')}` })
 }
 export const kelasSantri = (s) => s?.kelas || (s?.tingkat ? `Tingkat ${s.tingkat}` : '–')
-export const labelSantri = (s) => `${s.nama} · ${s.nis}${s.kelas ? ' · ' + s.kelas : ''}`
-
 /** Kelompokkan baris tunggakan (posisi_tunggakan) menurut kunci. */
 export function kelompokTunggakan(baris, cakupan) {
   const kunci = {
@@ -60,11 +58,8 @@ export function kelompokTunggakan(baris, cakupan) {
 }
 
 /** Rincian tagihan untuk pesan WA (satu baris per tagihan). */
-export const rincianWA = (tagihan) => (tagihan || []).map((t) => `• ${t.tagihan || t.nama}: ${rupiah(t.sisa ?? t.jumlah)}${t.lewat ? ' (lewat jatuh tempo)' : ''}`).join('\n')
-export const rekeningWA = (rek) => (rek || []).map((r) => `• ${r.bank} ${r.nomor} a.n. ${r.atas_nama}`).join('\n') || '• (rekening lembaga belum diatur)'
-
-export const tanggalPanjang = formatPanjang
-export const tanggalPendek = formatPendek
+const rincianWA = (tagihan) => (tagihan || []).map((t) => `• ${t.tagihan || t.nama}: ${rupiah(t.sisa ?? t.jumlah)}${t.lewat ? ' (lewat jatuh tempo)' : ''}`).join('\n')
+const rekeningWA = (rek) => (rek || []).map((r) => `• ${r.bank} ${r.nomor} a.n. ${r.atas_nama}`).join('\n') || '• (rekening lembaga belum diatur)'
 
 // ---------- Pesan WA ke wali (template dapat disunting di Setelan → Template WA) ----------
 const HUB = { ayah: 'Ayah', ibu: 'Ibu', wali: 'Wali' }

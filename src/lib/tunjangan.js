@@ -1,8 +1,7 @@
-// SIMKA PRO | src/lib/tunjangan.js | v1.2 | Fase 11 – Tahap 2 Honorer guru/muhaffizh tanpa tunjangan fungsionalnya (dibayar per jam) | 11/10/2026
+// SIMKA PRO | src/lib/tunjangan.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Perkiraan tunjangan per pegawai dari tarif berlaku (Bagian 36 blueprint).
 // Ini PERKIRAAN untuk pemetaan jabatan; slip gaji resmi dihitung server pada Fase 11
 // (termasuk honor per jam dari jurnal mengajar dan potongan berbasis kehadiran).
-import { masaKerja } from './kepegawaian'
 
 export const KATEGORI = {
   struktural: { n: 'Jabatan struktural', w: 'pengaturan', ket: 'Satu jabatan, tidak dapat rangkap' },

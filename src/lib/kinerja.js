@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/kinerja.js | v1.0 | 14.18.0: rumus indikator kinerja bidang (satu sumber untuk layar, cetak, dan Excel) | 21/10/2026
+// SIMKA PRO | src/lib/kinerja.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Indikator Kinerja Bidang (IKB): enam indikator yang SAMA untuk setiap bidang agar penilaian adil.
 // Angka mentah berasal dari fungsi server kinerja_bidang(mulai, selesai); persentase, skor, predikat, dan catatan dihitung di sini.
 //   Skor = rata-rata indikator yang berlaku (bobot sama). Indikator tidak berlaku bila bidang tidak memiliki tugas itu
@@ -33,8 +33,6 @@ export const INDIKATOR = [
     ket: 'Butir tupoksi = ceklist jurnal harian sesuai jabatan/unit, dikalikan hari wajib. JP mengajar dihitung pada bidang jenjang kelas yang diajar.',
     hitung: (r) => [n(r.jp_isi) + n(r.butir_isi), n(r.jp) + n(r.butir)] },
 ]
-export const INDIKATOR_PETA = Object.fromEntries(INDIKATOR.map((x) => [x.k, x]))
-
 export const PREDIKAT = [
   { min: 90, n: 'Sangat baik', w: 'presensi', warna: '#1E7D4F' },
   { min: 80, n: 'Baik', w: 'pegawai', warna: '#2F5FA8' },
@@ -48,7 +46,7 @@ export const persenTeks = (p) => (p == null ? '–' : `${String(p).replace('.', 
 export const skorTeks = (s) => (s == null ? '–' : String(s).replace('.', ','))
 
 /** Hitung semua indikator, skor, dan predikat sebuah baris (bidang atau pegawai). */
-export function nilai(r) {
+function nilai(r) {
   const ind = {}; const berlaku = []
   for (const x of INDIKATOR) {
     const [a, b] = x.hitung(r)
@@ -63,7 +61,7 @@ export function nilai(r) {
 }
 
 /** Catatan otomatis: kekuatan, indikator di bawah 80%, dan hal yang perlu ditindaklanjuti (dengan angka). */
-export function catatan(r, h = nilai(r)) {
+function catatan(r, h = nilai(r)) {
   const out = []
   if (h.skor == null) return ['Belum ada data tugas pada periode ini.']
   const urut = INDIKATOR.filter((x) => h.ind[x.k].p != null).sort((a, b) => h.ind[a.k].p - h.ind[b.k].p)

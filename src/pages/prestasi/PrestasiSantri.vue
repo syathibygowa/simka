@@ -1,10 +1,9 @@
-<!-- SIMKA PRO | src/pages/prestasi/PrestasiSantri.vue | v1.3 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/prestasi/PrestasiSantri.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Prestasi dan capaian santri (santri yang terlihat oleh pengguna): kartu statistik langsung, saringan rentang tanggal,
 // bidang, tingkat, jenjang, dan pencarian; catat/ubah/hapus (wali kelas, musyrif, muhaffizh, pembina ekskul santri tersebut,
 // pimpinan, admin Kelola santri, superadmin); rekap cetak F4 mendatar dan ekspor Excel.
 import { ref, computed, onMounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import * as XLSX from 'xlsx'
 import { PhTrophy, PhPlus, PhStudent, PhMedal, PhBookOpenText, PhNotebook, PhMagnifyingGlass, PhPrinter, PhFileXls, PhPencilSimple, PhTrash, PhCaretRight } from '@phosphor-icons/vue'
 import { usePrestasi } from '@/stores/prestasi'
@@ -21,7 +20,7 @@ import DokumenCetak from '@/components/cetak/DokumenCetak.vue'
 import TandaTangan from '@/components/cetak/TandaTangan.vue'
 import LembarPrestasi from './LembarPrestasi.vue'
 
-const pr = usePrestasi(); const sesi = useSesi(); const ui = useUI(); const router = useRouter()
+const pr = usePrestasi(); const sesi = useSesi(); const ui = useUI()
 // Rentang bawaan: awal tahun ajaran berjalan (1 Juli) sampai hari ini
 const hari = hariIniISO(); const th = Number(hari.slice(0, 4)) - (Number(hari.slice(5, 7)) < 7 ? 1 : 0)
 const mulai = ref(`${th}-07-01`); const selesai = ref(hari)

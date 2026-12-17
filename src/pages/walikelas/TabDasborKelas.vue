@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/walikelas/TabDasborKelas.vue | v1.2 | 14.27.0: urutan Sebelumnya/Berikutnya untuk halaman isian | 26/10/2026 -->
+<!-- SIMKA PRO | src/pages/walikelas/TabDasborKelas.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Dasbor satu kelas: kartu statistik langsung (hari ini, pekan ini, bulan ini, tidak hadir hari ini), absensi kelas
 // hari ini dengan tombol isi, pelajaran hari ini (jurnal mengajar setiap jam: terlaksana/belum diisi), santri yang perlu
@@ -18,7 +18,7 @@ import { kontakUtama } from '@/lib/santri'
 import { labelKasus } from '@/lib/klinik'
 import { hariIniISO, formatPendek, formatHari } from '@/lib/tanggal'
 import { pesanWA, tautanWA } from '@/lib/wa'
-import { olahRinci, ringkasKamar, awalPekan, awalBulanDari, tambahHari, teksRekapSantri, teksTidakHadir, teksRentang, namaHari, teksKode } from '@/lib/musyrif'
+import { olahRinci, ringkasKamar, awalPekan, awalBulanDari, teksRekapSantri, teksTidakHadir, teksRentang, namaHari, teksKode } from '@/lib/musyrif'
 import { STATUS_JP, statusSlot } from '@/lib/guruMapel'
 import KartuStatistik from '@/components/KartuStatistik.vue'
 

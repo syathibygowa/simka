@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/santri/DetailSantri.vue | v1.16 | 14.20.0: tombol Rekap izin (pengganti buku saku perizinan) | 22/10/2026 -->
+<!-- SIMKA PRO | src/pages/santri/DetailSantri.vue | v1.17 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { namaBerkas } from '@/lib/namaBerkas'
 // Biodata santri: identitas, kontak orang tua/wali (tombol WA), riwayat status dan mutasi;
@@ -151,7 +151,6 @@ async function bukaRekapIzin() {
 }
 const pratinjauBio = ref(false); const pratinjauPindah = ref(false); const mutasiCetak = ref(null)
 const mutasiKeluar = computed(() => riwayat.value.mutasi.find((m) => m.jenis === 'keluar'))
-const mutasiMasuk = computed(() => riwayat.value.mutasi.find((m) => m.jenis === 'masuk'))
 function bukaSuratPindah(m) { mutasiCetak.value = m; pratinjauPindah.value = true }
 const alasanSurat = computed(() => { const a = (mutasiCetak.value?.alasan || '').trim().replace(/\.$/, ''); return a.charAt(0).toLowerCase() + a.slice(1) })
 const kopJenjang = computed(() => (s.value?.jenjang === 'sma' ? 'sma' : 'wustha'))

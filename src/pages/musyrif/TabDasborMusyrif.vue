@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/musyrif/TabDasborMusyrif.vue | v1.3 | 14.35.0: tombol Kontrol & laporan (sesi asrama dan laporan WA) menggantikan Salin | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/musyrif/TabDasborMusyrif.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Dasbor musyrif untuk satu kamar: kartu statistik langsung (hari ini, pekan ini, bulan ini, tidak hadir hari ini),
 // sesi asrama hari ini dengan tombol isi absensi, grafik kehadiran 14 hari, santri yang perlu perhatian
@@ -18,7 +18,7 @@ import { useUI } from '@/stores/ui'
 import { STATUS_SESI, KODE, jam, teksPersen } from '@/lib/absensi'
 import { kontakUtama } from '@/lib/santri'
 import { labelKasus } from '@/lib/klinik'
-import { hariIniISO, formatPendek, formatHari } from '@/lib/tanggal'
+import { hariIniISO, formatPendek } from '@/lib/tanggal'
 import { pesanWA, tautanWA } from '@/lib/wa'
 import { olahRinci, ringkasKamar, awalPekan, awalBulanDari, tambahHari, daftarTanggal, persenDari, teksRekapSantri, teksTidakHadir, teksRentang, namaHari, teksKode } from '@/lib/musyrif'
 import KartuStatistik from '@/components/KartuStatistik.vue'

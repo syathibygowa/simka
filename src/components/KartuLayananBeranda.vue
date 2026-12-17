@@ -1,10 +1,10 @@
-<!-- SIMKA PRO | src/components/KartuLayananBeranda.vue | v1.3 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/KartuLayananBeranda.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Kartu statistik langsung layanan santri di Beranda: Klinik (antrean, lewat batas, dirawat, kontrol), Perizinan
 // (menunggu keputusan, di luar pondok, terlambat kembali), dan Laporan (laporan baru, mendesak, laporan saya).
 // Kartu tampil sesuai hak; diperbarui otomatis saat ada perubahan.
 import { computed, onMounted, onBeforeUnmount } from 'vue'
-import { PhHourglass, PhSiren, PhBed, PhCalendarCheck, PhSealCheck, PhSignOut, PhWarningCircle, PhMegaphone, PhTray, PhPaperPlaneTilt, PhFirstAidKit } from '@phosphor-icons/vue'
+import { PhHourglass, PhSiren, PhBed, PhSealCheck, PhSignOut, PhWarningCircle, PhMegaphone, PhTray, PhPaperPlaneTilt, PhFirstAidKit } from '@phosphor-icons/vue'
 import { useLayanan } from '@/stores/layanan'
 import KartuStatistik from './KartuStatistik.vue'
 const ly = useLayanan()

@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/teksKaya.js | v2.0 | Perbaikan 13.8.0: garis bawah, daftar bernomor, daftar simbol, penomoran otomatis | 16/10/2026
+// SIMKA PRO | src/lib/teksKaya.js | v2.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Format sederhana mengikuti kebiasaan WhatsApp sehingga tetap rapi saat dibagikan lewat WA:
 //   *teks tebal*   _teks miring_   __teks bergaris bawah__   (boleh digabung: *_tebal miring_*)
 //   Baris berawalan "1. " / "a. " = daftar bernomor; "- " atau "• " = daftar simbol (WhatsApp juga mengenali keduanya).
@@ -14,7 +14,7 @@ const pola = (t) => {
 }
 const GARIS = pola('__'); const TEBAL = pola('*'); const MIRING = pola('_')
 /** Penanda butir daftar di awal baris: 1. 1) a. a) (bernomor) atau - • * (simbol), diikuti spasi. */
-export const RE_BUTIR = /^([ \t]*)(\d{1,3}[.)]|[a-z][.)]|[-•*])[ \t]+(.*)$/
+const RE_BUTIR = /^([ \t]*)(\d{1,3}[.)]|[a-z][.)]|[-•*])[ \t]+(.*)$/
 
 const gayaSebaris = (h) => h.replace(GARIS, '$1<u>$2</u>').replace(TEBAL, '$1<strong>$2</strong>').replace(MIRING, '$1<em>$2</em>')
 
@@ -52,7 +52,7 @@ export function teksWA(s) {
 }
 
 /** Penomoran ulang otomatis: setiap rangkaian butir bernomor angka pada tingkat yang sama diurutkan 1, 2, 3, … */
-export function nomoriUlang(nilai) {
+function nomoriUlang(nilai) {
   const baris = nilai.split('\n'); const hitung = {}
   for (let i = 0; i < baris.length; i++) {
     const m = /^([ \t]*)(\d{1,3})([.)])([ \t]+.*)?$/.exec(baris[i])

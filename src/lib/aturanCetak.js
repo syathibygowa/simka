@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/aturanCetak.js | v1.5 | 14.34.0: dokumen kehadiran per jam pelajaran dan per pertemuan mapel | 30/10/2026
+// SIMKA PRO | src/lib/aturanCetak.js | v1.6 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Katalog dokumen cetak beserta penanda tangan kiri ("Mengetahui", pimpinan/atasan), kanan (pegawai terkait), dan kop.
 // Nilai yang dipilih superadmin disimpan di tabel signer_rules (kiri, kanan, kop_kode); setiap DokumenCetak yang diberi
 // prop `jenis` membaca aturan ini lalu TandaTangan memakainya.
@@ -146,7 +146,7 @@ const DAFTAR = {
 
 /** Katalog datar: [{ kode, nama, menu, kelompok, urutan, asli, bawaan }] */
 export const KATALOG = Object.entries(DAFTAR).flatMap(([kelompok, x], i) => x.map((r, j) => ({ ...r, kelompok, urutan: (i + 1) * 100 + j + 1 })))
-export const cariDokumen = (kode) => KATALOG.find((x) => x.kode === kode)
+const cariDokumen = (kode) => KATALOG.find((x) => x.kode === kode)
 
 /** Peran yang masuk akal untuk satu dokumen (pejabat selalu; peran dokumen hanya bila halaman menyediakannya). */
 export function peranUntuk(dok) {
@@ -182,7 +182,7 @@ export const DOK_TTD_TAHFIZH = [
   { kode: 'suket_tahsin', nama: 'Surat Keterangan Hasil Ujian Tahsin', peran: ['muhaffizh', 'penguji', 'kepala_tahfizh', 'direktur'], bawaan: ['kepala_tahfizh', 'penguji'] },
 ]
 /** Peringkat jabatan tertulis (untuk menyaring penanda tangan ganda pada dokumen lama). */
-export function peringkatJabatan(j) {
+function peringkatJabatan(j) {
   const t = String(j || '').toLowerCase()
   if (/direktur|mudir/.test(t)) return 4
   if (/kepala|ka\.? ?bid/.test(t)) return 3
@@ -209,7 +209,7 @@ export function ttdUnik(daftar = []) {
 const bersih = (s) => (s ? { jabatan: s.jabatan_tertulis ?? s.jabatan ?? '', nama: s.nama || '', niy: s.niy || '' } : null)
 
 /** Pejabat dari daftar signatories. */
-export function pejabat(peran, signatories, jenjang = null, kelompok = null, bagian = null) {
+function pejabat(peran, signatories, jenjang = null, kelompok = null, bagian = null) {
   const aktif = (signatories || []).filter((s) => s.aktif !== false)
   const cari = (re) => aktif.find((s) => re.test(s.jabatan_tertulis || ''))
   const direktur = () => bersih(aktif.find((s) => s.sumber_jabatan === 'DIREKTUR') || cari(/^direktur$/i) || cari(/^direktur/i)) || { jabatan: 'Direktur', nama: '', niy: '' }

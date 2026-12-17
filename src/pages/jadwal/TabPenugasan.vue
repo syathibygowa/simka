@@ -1,9 +1,9 @@
-<!-- SIMKA PRO | src/pages/jadwal/TabPenugasan.vue | v1.2 | 14.13.0: tombol disederhanakan (Pratinjau, Ekspor, Impor, Cetak Rekap) | 19/10/2026 -->
+<!-- SIMKA PRO | src/pages/jadwal/TabPenugasan.vue | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Penugasan mengajar per kelas: mapel, guru, JP per pekan. Tambah/ubah/hapus, impor dan ekspor Excel.
 import { ref, computed, onMounted } from 'vue'
 import * as XLSX from 'xlsx'
-import { PhPlus, PhPencilSimple, PhFileXls, PhDownloadSimple, PhUploadSimple, PhTrash } from '@phosphor-icons/vue'
+import { PhPlus, PhPencilSimple, PhDownloadSimple, PhUploadSimple, PhTrash } from '@phosphor-icons/vue'
 import { useJadwal } from '@/stores/jadwal'
 import { useKelompokSantri } from '@/stores/kelompokSantri'
 import { usePegawai } from '@/stores/pegawai'

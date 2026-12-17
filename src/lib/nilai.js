@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/nilai.js | v1.4 | 14.38.13: kalimat capaian tertinggi dan terendah (ceklist TP) dari Ketentuan rapor | 16/12/2026
+// SIMKA PRO | src/lib/nilai.js | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Hitung nilai guru mapel di aplikasi (sama dengan fungsi SQL nilai_akumulasi): rata-rata setiap komponen aktif ×
 // bobot, bobot dinormalkan atas komponen yang sudah berisi; serta deskripsi capaian otomatis dari predikat.
 // v1.1: komponen bersumber 'kehadiran' memakai persentase kehadiran pelajaran santri (kehadiran: { [santriId]: { persen, p } }).
@@ -51,9 +51,9 @@ export function sambungTP(kalimat, tp = []) {
 // ---------- 14.26.0: Capaian TP (ceklist guru mapel) ----------
 const SAMBUNG = /\b(dalam|pada|mengenai|tentang|materi|memahami|menguasai|terhadap|yaitu)\s*:?$/i
 /** "A", "A dan B", "A, B, dan C" */
-export const daftarKata = (xs) => (xs.length <= 1 ? xs.join('') : xs.length === 2 ? `${xs[0]} dan ${xs[1]}` : `${xs.slice(0, -1).join(', ')}, dan ${xs[xs.length - 1]}`)
+const daftarKata = (xs) => (xs.length <= 1 ? xs.join('') : xs.length === 2 ? `${xs[0]} dan ${xs[1]}` : `${xs.slice(0, -1).join(', ')}, dan ${xs[xs.length - 1]}`)
 /** Kalimat predikat + daftar TP. Bila kalimat tidak diakhiri kata sambung (dalam/pada/mengenai …), disisipkan "terutama pada". */
-export function kalimatTP(kalimat, tp) {
+function kalimatTP(kalimat, tp) {
   if (String(kalimat || '').includes('{tp}')) { const t = sambungTP(kalimat, tp); return t && !/[.!?]$/.test(t) ? `${t}.` : t }
   const k = String(kalimat || '').trim().replace(/[.,;]+$/, '')
   if (!tp.length) return k ? `${k}.` : ''

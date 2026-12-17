@@ -1,3 +1,4 @@
+<!-- SIMKA PRO | src/components/InputJam.vue | v1.1 | 14.38.18: perapian (props tak terpakai) | 17/12/2026 -->
 <script setup>
 // Isian jam. Bawaan mengikuti jam sistem saat ini dan terus berjalan
 // sampai pengguna mengubahnya sendiri; tombol "Sekarang" mengembalikannya.
@@ -6,7 +7,7 @@ import { PhClock } from '@phosphor-icons/vue'
 import { jamSekarang } from '@/lib/tanggal'
 
 const model = defineModel({ type: String, default: '' })
-const props = defineProps({ label: String, wajib: Boolean, id: { type: String, default: () => 'jam-' + Math.random().toString(36).slice(2, 7) } })
+defineProps({ label: String, wajib: Boolean, id: { type: String, default: () => 'jam-' + Math.random().toString(36).slice(2, 7) } })
 const ikutJam = ref(!model.value)
 let detak
 const segarkan = () => { if (ikutJam.value) model.value = jamSekarang() }

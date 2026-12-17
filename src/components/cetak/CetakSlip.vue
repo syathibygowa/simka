@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/cetak/CetakSlip.vue | v1.4 | 14.38.10: pratinjau dengan BilahPratinjau (perbesaran, unduh PDF), judul tanpa teks Pratinjau dan keterangan kertas | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/cetak/CetakSlip.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Slip gaji F4 tegak: kop, judul SLIP GAJI, periode dan nomor; identitas (NIY, nama, jabatan, unit, status, masa kerja,
 // pendidikan, rekening); pendapatan dan potongan dengan subtotal; jumlah diterima beserta terbilang; tanda tangan
@@ -14,7 +14,7 @@ import { namaPeriode, rupiah, terbilang } from '@/lib/gaji'
 import { PENDIDIKAN, STATUS_PEGAWAI } from '@/lib/kepegawaian'
 import { svgQR, alamatCek } from '@/lib/dokumen'
 import KopSurat from './KopSurat.vue'
-import { namaBerkas, pasangJudul, lepasJudul, periodeBulan } from '@/lib/namaBerkas'
+import { namaBerkas, pasangJudul, lepasJudul } from '@/lib/namaBerkas'
 
 const lembaga = useLembaga(); lembaga.muat()
 const pratinjau = defineModel('pratinjau', { type: Boolean, default: false })

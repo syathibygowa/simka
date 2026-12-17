@@ -1,10 +1,9 @@
-// SIMKA PRO | src/stores/laporanKehadiran.js | v1.2 | 14.24.0: laporan fungsional per jenis tugas sesi | 25/10/2026
+// SIMKA PRO | src/stores/laporanKehadiran.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Memuat laporan kehadiran pegawai dari server (hak cakupan diperiksa server) atau data contoh pada mode demo.
 import { defineStore } from 'pinia'
 import { supabase, MODE_DEMO } from '@/lib/supabase'
 import { pesanGalat } from './lembaga'
 import { usePegawai } from './pegawai'
-import { useSesi } from './sesi'
 import { daftarTanggal } from '@/lib/laporanKehadiran'
 
 const acak = (s) => { let x = 7; for (const c of s) x = (x * 31 + c.charCodeAt(0)) % 99991; const y = Math.sin(x) * 10000; return y - Math.floor(y) }
@@ -55,4 +54,3 @@ export const useLaporanKehadiran = defineStore('laporanKehadiran', {
     },
   },
 })
-export const bolehPantau = () => { const s = useSesi(); return s.isAdmin || s.pimpinanTinggi || s.tingkat('laporan') >= 2 }

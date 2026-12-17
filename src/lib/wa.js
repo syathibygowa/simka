@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/wa.js | v1.19 | 14.21.0: alamat resmi aplikasi, template WA minta tanda tangan dan ujian tahsin | 24/10/2026
+// SIMKA PRO | src/lib/wa.js | v1.20 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Tautan WhatsApp wa.me dari WA pribadi pegawai (Bagian 25). Isi pesan diambil dari template WA yang
 // dikelola superadmin (Setelan → Template WA); bila belum dimuat, dipakai isi bawaan di bawah.
 import { supabase, MODE_DEMO } from '@/lib/supabase'
@@ -7,7 +7,7 @@ import { useSesi } from '@/stores/sesi'
 import { formatHari, formatJam, sekarang } from '@/lib/tanggal'
 import { alamatAplikasi } from './alamat'
 
-export function nomorWA(hp) {
+function nomorWA(hp) {
   let n = String(hp || '').replace(/[^0-9]/g, '')
   if (n.startsWith('0')) n = '62' + n.slice(1)
   else if (n.startsWith('8')) n = '62' + n
@@ -113,7 +113,7 @@ export const ISIAN_WA = [
 ]
 
 /** Isian umum yang selalu tersedia. */
-export function isianUmum() {
+function isianUmum() {
   let l = {}; let p = null
   try { l = useLembaga().identitas || {}; p = useSesi().pengguna } catch { /* di luar aplikasi */ }
   const kini = sekarang()

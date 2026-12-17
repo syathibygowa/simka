@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/security/TabGerbang.vue | v1.1 | Fase 7 – Tahap 2 Titipan, buku tamu, kunjungan | 06/10/2026 -->
+<!-- SIMKA PRO | src/pages/security/TabGerbang.vue | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Gerbang santri (mode "gerbang") dan santri di luar pondok (mode "diluar").
 //   Gerbang : cari nama → daftar "Nama – Kelas" atau "Nama – Kamar" (pilihan akhiran); kata kedua boleh nama kelas/kamar
@@ -7,7 +7,7 @@
 // Diperbarui langsung (Realtime). Tautan notifikasi ?santri=<id> membuka lembar santri itu.
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { PhMagnifyingGlass, PhCheckCircle, PhSignOut, PhSignIn, PhSiren, PhProhibit, PhCaretRight, PhClockCounterClockwise } from '@phosphor-icons/vue'
+import { PhMagnifyingGlass, PhCheckCircle, PhSignOut, PhSignIn, PhSiren, PhCaretRight, PhClockCounterClockwise } from '@phosphor-icons/vue'
 import { useSecurity } from '@/stores/security'
 import { useUI } from '@/stores/ui'
 import { STATUS_GERBANG, JENIS_LOG, durasi, akhiranSantri } from '@/lib/security'
@@ -16,7 +16,7 @@ import KartuStatistik from '@/components/KartuStatistik.vue'
 import FotoBerkas from '@/components/FotoBerkas.vue'
 import LembarGerbang from './LembarGerbang.vue'
 
-const props = defineProps({ mode: { type: String, default: 'gerbang' } })
+defineProps({ mode: { type: String, default: 'gerbang' } })
 const sc = useSecurity(); const ui = useUI(); const route = useRoute(); const router = useRouter()
 const cari = ref(''); const hasil = ref([]); const mencari = ref(false)
 const akhiran = ref((() => { try { return localStorage.getItem('simka.gerbang.akhiran') || 'kelas' } catch { return 'kelas' } })())

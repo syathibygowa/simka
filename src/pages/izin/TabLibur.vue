@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/izin/TabLibur.vue | v1.6 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/izin/TabLibur.vue | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Penentuan libur santri (Blueprint Bagian 23).
 //   Daftar periode → pilih periode → nilai otomatis (boleh / tidak / perlu pertimbangan, lengkap dengan angka)
@@ -17,7 +17,7 @@ import { useUI } from '@/stores/ui'
 import { HASIL_LIBUR, STATUS_PERIODE, JENIS_PERIODE, SYARAT_LIBUR } from '@/lib/izin'
 import { JENJANG_PENDEK, penandaKelompok } from '@/lib/santri'
 import { pesanWA, tautanWA } from '@/lib/wa'
-import { formatWaktu, formatPanjang, formatPendek } from '@/lib/tanggal'
+import { formatWaktu, formatPendek } from '@/lib/tanggal'
 import KartuStatistik from '@/components/KartuStatistik.vue'
 import LembarBawah from '@/components/LembarBawah.vue'
 import TombolAksi from '@/components/TombolAksi.vue'

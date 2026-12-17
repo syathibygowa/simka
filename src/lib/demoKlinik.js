@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/demoKlinik.js | v1.1 | Fase 6 – Tahap 3 Jurnal musyrif dan klinik lanjutan | 06/10/2026
+// SIMKA PRO | src/lib/demoKlinik.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Data klinik contoh untuk MODE DEMO (semua fiktif). Disusun sekali dari daftar santri demo.
 import { PENGATURAN_KLINIK_BAWAAN } from './klinik'
 
@@ -22,7 +22,7 @@ export function dataKlinikDemo(santri = []) {
   }
   const buat = (s, o) => {
     const id = 'kk' + (D.kasus.length + 1)
-    D.kasus.push({ id, student_id: s.id, klinik: s.jenis_kelamin === 'P' ? 'putri' : 'putra', status: 'menunggu', tindak_lanjut: null, sumber: 'pengasuh',
+    D.kasus.push({ student_id: s.id, klinik: s.jenis_kelamin === 'P' ? 'putri' : 'putra', status: 'menunggu', tindak_lanjut: null, sumber: 'pengasuh',
       dibuka_oleh: 'p3', sakit_mulai: null, kontrol_pada: null, selesai_pada: null, hasil: null, catatan_selesai: null, ...o, id })
     D.rujukan.push({ case_id: id, student_id: s.id, sumber: o.sumber || 'pengasuh', keluhan: o.keluhan, waktu_periksa: o.waktu_periksa || 'hari_ini',
       batas_waktu: o.batas_waktu, dirujuk_pada: o.dibuka_pada, perujuk: o.perujuk || 'Ust. Muhammad Ikhsan, S.Pd.I.', dirujuk_oleh: o.perujuk_id || 'p3' })

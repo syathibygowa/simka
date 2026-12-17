@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/santri/KelengkapanSantri.vue | v1.4 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/santri/KelengkapanSantri.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Kelengkapan data santri di seluruh basis data: identitas, alamat, orang tua/wali, masuk dan sekolah asal, kelompok pondok.
 // Kartu statistik langsung, kolom yang paling sering kosong (ketuk untuk menyaring), daftar santri beserta data yang belum diisi,
@@ -15,7 +15,7 @@ import {
 import { useSantri } from '@/stores/santri'
 import { useSesi } from '@/stores/sesi'
 import { useLembaga } from '@/stores/lembaga'
-import { TINGKAT, labelRombel, inisial } from '@/lib/santri'
+import { TINGKAT, labelRombel } from '@/lib/santri'
 import { KATEGORI_KELENGKAPAN, SEMUA_KOLOM, KOLOM_BAWAAN, periksaSantri } from '@/lib/kelengkapanSantri'
 import { formatPendek, hariIniISO } from '@/lib/tanggal'
 import KartuStatistik from '@/components/KartuStatistik.vue'

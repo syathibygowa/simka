@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/suratKeluar.js | v1.7 | 14.5.0: isian jenis tabel (data otomatis, mis. lampiran SK Kenaikan Kelas) | 18/10/2026
+// SIMKA PRO | src/lib/suratKeluar.js | v1.8 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Mesin template surat keluar (template sistem, bukan Word). Isi template ditulis sebagai teks biasa:
 //   {kunci}, {kunci.bagian}   isian (lihat ISIAN_GLOBAL dan isian template), mis. {santri.nama}, {pegawai.jabatan}, {lembaga}
 //   *tebal*  _miring_          gaya teks (seperti WhatsApp)
@@ -53,7 +53,7 @@ const JENJANG = { wustha: 'Kesetaraan Wustha', sma: 'SMA' }
 export const ttlSantri = (s) => [s?.tempat_lahir, s?.tanggal_lahir ? formatPanjang(s.tanggal_lahir) : ''].filter(Boolean).join(', ')
 
 /** Nama satuan sesuai kop: { lembaga, npsn } dari konteks.kop[kode]; bila kosong, nama lembaga (pondok). */
-export const lembagaKop = (L = {}, kop = 'pondok') => ({ ...L, lembaga: L.kop?.[kop]?.lembaga || L.lembaga, npsn: L.kop?.[kop]?.npsn || L.npsn })
+const lembagaKop = (L = {}, kop = 'pondok') => ({ ...L, lembaga: L.kop?.[kop]?.lembaga || L.lembaga, npsn: L.kop?.[kop]?.npsn || L.npsn })
 /**
  * Jabatan diikuti nama satuan tanpa pengulangan: "Kepala SMA" + "SMAS Tahfizhul Qur'an …" → "Kepala SMAS Tahfizhul Qur'an …";
  * "Kepala Kesetaraan Wustha (SMP)" + "Kesetaraan Wustha PPS …" → "Kepala Kesetaraan Wustha PPS …"; "Direktur" + "Pondok …" tetap.

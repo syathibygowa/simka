@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/auth/Daftar.vue | v1.0 | Fase 1 – Akun dan hak akses | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/auth/Daftar.vue | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Pendaftaran mandiri pegawai. Akun baru menunggu verifikasi admin sebelum dapat dipakai.
 import { ref, computed, onMounted } from 'vue'
@@ -44,7 +44,7 @@ async function kirim() {
   if (galat.value) { window.scrollTo({ top: 0, behavior: 'smooth' }); return }
   proses.value = true
   try {
-    const { ulang, ...isi } = d
+    const { ulang: _ulang, ...isi } = d
     await akun.daftar({ ...isi, email: d.email.trim().toLowerCase(), struktural_id: d.struktural_id || null, org_unit_id: d.org_unit_id || null })
     selesai.value = true; window.scrollTo({ top: 0 })
   } catch (e) { galat.value = e.message; window.scrollTo({ top: 0, behavior: 'smooth' }) } finally { proses.value = false }

@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/teguran.js | v1.0 | 14.1.0: Surat Teguran SP1–SP3 (usul, batal, terima, cabut, ketentuan, rekap) | 17/10/2026
+// SIMKA PRO | src/stores/teguran.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Toko Surat Teguran. Semua hak diperiksa server (hak_teguran, boleh_usul_teguran, RLS employee_warnings);
 // suratnya adalah surat keluar biasa di Persuratan (diperiksa TU, ditandatangani Direktur, nomor IZ).
 import { defineStore } from 'pinia'
@@ -9,8 +9,7 @@ import { hariIniISO } from '@/lib/tanggal'
 import { tambahHari } from '@/lib/persuratan'
 
 const rpc = async (nama, arg) => { const { data, error } = await supabase.rpc(nama, arg); if (error) throw new Error(pesanGalat(error)); return data }
-export const HAK_TEGURAN_KOSONG = { lihat: false, usul: false, kelola: false, tu: false, atasan: false, punya: false }
-export const SET_BAWAAN = {
+const SET_BAWAAN = {
   masa_bulan: { 1: 6, 2: 6, 3: 6 }, penanda: { 1: null, 2: null, 3: null },
   kategori: ['Tidak hadir tanpa keterangan', 'Terlambat berulang kali', 'Tidak mengisi jurnal harian atau jurnal mengajar',
     'Tidak melaksanakan tugas yang diberikan', 'Melanggar tata tertib dan adab pondok', 'Lainnya'],

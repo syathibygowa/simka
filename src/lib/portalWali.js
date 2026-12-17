@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/portalWali.js | v1.2 | Fase 9 – Tahap 13.4.0 Jenis dokumen santri bawaan | 15/10/2026
+// SIMKA PRO | src/lib/portalWali.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Daftar butir informasi Portal Wali (dinyalakan/dimatikan superadmin), label hubungan, dan penyimpanan sesi di perangkat.
 // Server (portal_data) hanya mengirim butir yang dinyalakan; daftar ini untuk tampilan pengaturan dan menu portal.
 import {
@@ -71,8 +71,3 @@ export function namaPerangkat() {
   return `${os} · ${br}`
 }
 
-/** Sapaan untuk wali sesuai hubungan dan jenis kelamin anak. */
-export function sapaanAnak(a) {
-  const nama = a?.panggilan || (a?.nama || '').split(' ')[0] || 'Ananda'
-  return `Ananda ${nama}`
-}

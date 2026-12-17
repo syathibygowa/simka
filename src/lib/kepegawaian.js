@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/kepegawaian.js | v1.2 | Perbaikan impor: judul kolom bertanda * dikenali | 06/10/2026
+// SIMKA PRO | src/lib/kepegawaian.js | v1.3 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Label baku, normalisasi isian, dan kolom templat Excel data pegawai.
 
 export const STATUS_PEGAWAI = { tetap: 'Tetap', kontrak: 'Kontrak', honorer: 'Honorer' }
@@ -15,7 +15,7 @@ export const STATUS_AKUN = {
 const bersih = (v) => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
 
 /** Cocokkan teks bebas ke kunci daftar (menerima kunci atau labelnya). */
-export function cocokkan(teks, daftar, alias = {}) {
+function cocokkan(teks, daftar, alias = {}) {
   const t = bersih(teks); if (!t) return ''
   if (alias[t] !== undefined) return alias[t]
   for (const [k, n] of Object.entries(daftar)) if (bersih(k) === t || bersih(n) === t) return k

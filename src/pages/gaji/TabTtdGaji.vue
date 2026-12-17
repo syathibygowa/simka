@@ -1,16 +1,15 @@
-<!-- SIMKA PRO | src/pages/gaji/TabTtdGaji.vue | v1.0 | Fase 11 – Tahap 4 Tanda tangan daftar gaji bagi pejabat tanpa akses data gaji | 11/10/2026 -->
+<!-- SIMKA PRO | src/pages/gaji/TabTtdGaji.vue | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Untuk penanda tangan yang tidak memegang hak baca data gaji (mis. Direktur bila Ketentuan meminta tanda tangan Direktur):
 // ringkasan daftar gaji per unit (tanpa rincian per pegawai), lalu tanda tangani atau tolak beralasan.
 import { ref, onMounted } from 'vue'
 import { PhSignature, PhXCircle, PhSealCheck, PhClock, PhUsersThree, PhHandCoins } from '@phosphor-icons/vue'
 import { useGaji } from '@/stores/gaji'
-import { useSesi } from '@/stores/sesi'
 import { useUI } from '@/stores/ui'
 import { formatWaktu, formatPendek } from '@/lib/tanggal'
 import { namaPeriode, rupiah } from '@/lib/gaji'
 
-const gaji = useGaji(); const sesi = useSesi(); const ui = useUI()
+const gaji = useGaji(); const ui = useUI()
 const daftar = ref([]); const memuat = ref(true); const proses = ref(false); const tolak = ref({})
 async function muat() { try { daftar.value = await gaji.ttdSaya() } catch (e) { ui.toast(e.message, 'galat') } finally { memuat.value = false } }
 onMounted(muat)

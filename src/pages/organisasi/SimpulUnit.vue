@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/organisasi/SimpulUnit.vue | v1.1 | Perbaikan 14.0.0: tombol ubah hanya bagi pemegang Organisasi tingkat Input/ubah | 17/10/2026 -->
+<!-- SIMKA PRO | src/pages/organisasi/SimpulUnit.vue | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Satu simpul pohon bidang/unit beserta anak-anaknya (rekursif).
 import { PhCrown, PhBuildings, PhUsersFour, PhPlus, PhPencilSimple, PhStar } from '@phosphor-icons/vue'
@@ -6,7 +6,7 @@ import { computed } from 'vue'
 import { useOrganisasi } from '@/stores/organisasi'
 import { useSesi } from '@/stores/sesi'
 defineOptions({ name: 'SimpulUnit' })
-const props = defineProps({ unit: Object, tingkat: { type: Number, default: 0 } })
+defineProps({ unit: Object, tingkat: { type: Number, default: 0 } })
 const emit = defineEmits(['tambah', 'ubah'])
 const org = useOrganisasi()
 const sesi = useSesi(); const bolehUbah = computed(() => sesi.isSuperadmin || sesi.tingkat('organisasi') >= 2)

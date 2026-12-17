@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/catatanRapor.js | v1.0 | Fase 12 – Tahap 4 Catatan rapor otomatis | 13/10/2026
+// SIMKA PRO | src/lib/catatanRapor.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Penyusun catatan rapor dari bank kalimat (Penilaian → Kalimat rapor) dan data santri:
 //   catatan wali kelas  : pembuka + 1–2 apresiasi kelebihan (dipilih dari keunggulan santri) + 1 dorongan + penutup
 //   catatan muhaffizh   : susunan yang sama dengan pemicu hafalan, target bulanan, UTAS, dan kehadiran halaqah
@@ -25,7 +25,7 @@ const ambil = (daftar, acak) => (daftar.length ? daftar[Math.floor(acak() * daft
 function kocok(daftar, acak) { const a = [...daftar]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 
 /** Nama panggilan: kolom panggilan, atau kata pertama nama lengkap (melewati "Muhammad"/"Muh." bila ada kata berikutnya). */
-export function panggilan(s) {
+function panggilan(s) {
   if (s?.panggilan) return s.panggilan
   const k = String(s?.nama || '').trim().split(/\s+/)
   return (/^(muhammad|mohammad|muh\.?|moh\.?|m\.)$/i.test(k[0]) && k[1] ? k[1] : k[0]) || 'Ananda'
@@ -34,7 +34,7 @@ const persen = (k) => (k?.sesi ? Math.round((k.hadir / k.sesi) * 100) : null)
 const daftarKata = (a) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} dan ${a[a.length - 1]}`)
 
 /** Ganti isian {…} dalam kalimat. */
-export function isiKalimat(teks, nilai) {
+function isiKalimat(teks, nilai) {
   return String(teks || '').replace(/\{(\w+)\}/g, (m, k) => (nilai[k] != null && nilai[k] !== '' ? String(nilai[k]) : m))
 }
 /** Teks dengan _miring_ menjadi HTML (untuk tampilan/cetak). Teks lain di-escape. */

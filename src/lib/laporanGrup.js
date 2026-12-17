@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/laporanGrup.js | v1.1 | 14.4.0: laporan mengajar memuat tujuan, alat, sumber; laporan ekskul memuat jam latihan | 17/10/2026
+// SIMKA PRO | src/lib/laporanGrup.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Menyusun teks laporan siap kirim ke grup WhatsApp bidang agar pimpinan dapat membaca ringkasan tanpa membuka SIMKA.
 // Format mengikuti kebiasaan WhatsApp: *tebal*, _miring_, emoji sebagai penanda status.
 //   laporanAbsensi  — wali kelas, muhaffizh, musyrif, pembina ekskul (ekskul ikut memuat jurnal latihan)
@@ -9,7 +9,7 @@ import { formatHari, formatPendek, formatJam, sekarang } from '@/lib/tanggal'
 import { formatPosisi } from '@/lib/tahfizh'
 
 /** Penanda kehadiran. Terlambat dan bolos dipisah agar terbaca jelas oleh kepala bidang. */
-export const TANDA = {
+const TANDA = {
   H: { e: '✅', n: 'Hadir' }, T: { e: '⏰', n: 'Terlambat' }, I: { e: '📝', n: 'Izin' },
   S: { e: '🤒', n: 'Sakit' }, A: { e: '❌', n: 'Tanpa keterangan' }, B: { e: '⚠️', n: 'Bolos' },
 }

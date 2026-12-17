@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/rapat/Rapat.vue | v1.4 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/rapat/Rapat.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Menu Rapat. Semua pegawai melihat rapat yang mengundangnya (dari Agenda jenis Rapat atau dibuat admin), konfirmasi hadir/izin,
 // lalu membaca notulen. Admin dan superadmin melihat seluruh rapat, membuat/mengubah rapat, dan membuka Rekap kehadiran rapat.
@@ -7,7 +7,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import * as XLSX from 'xlsx'
-import { PhUsersThree, PhPlus, PhCalendarCheck, PhChartBar, PhCaretRight, PhClock, PhMapPin, PhNotebook, PhCheckCircle, PhHourglassMedium, PhPercent, PhPrinter, PhFileXls, PhCaretLeft, PhClockCounterClockwise, PhNotePencil } from '@phosphor-icons/vue'
+import { PhUsersThree, PhPlus, PhCalendarCheck, PhChartBar, PhCaretRight, PhClock, PhMapPin, PhNotebook, PhHourglassMedium, PhPercent, PhPrinter, PhFileXls, PhCaretLeft, PhClockCounterClockwise, PhNotePencil } from '@phosphor-icons/vue'
 import { useRapat } from '@/stores/rapat'
 import { useSesi } from '@/stores/sesi'
 import { useUI } from '@/stores/ui'

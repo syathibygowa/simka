@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/disiplin/TabSPSantri.vue | v1.3 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/disiplin/TabSPSantri.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Tab Surat peringatan (santri):
 //   Daftar  : SP yang boleh dilihat; saring keadaan, tingkat, jenjang, rentang tanggal usul. ?sp=<id> membuka rinciannya (notifikasi).
@@ -7,7 +7,7 @@
 //   Rekap   : cetak F4 mendatar berkop dan Excel.
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { PhPlus, PhMagnifyingGlass, PhWarningOctagon, PhHourglassMedium, PhCheckCircle, PhArrowCounterClockwise, PhPrinter, PhFileXls,
+import { PhPlus, PhMagnifyingGlass, PhWarningOctagon, PhHourglassMedium, PhCheckCircle, PhPrinter, PhFileXls,
   PhEnvelopeOpen, PhProhibit, PhXCircle, PhUserCircle, PhHandshake, PhSignOut } from '@phosphor-icons/vue'
 import { useDisiplin } from '@/stores/disiplin'
 import { useLembaga } from '@/stores/lembaga'

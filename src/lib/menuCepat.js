@@ -1,16 +1,9 @@
-// SIMKA PRO | src/lib/menuCepat.js | v2.0 | 14.38.9: Menu Utama per fungsional — tombol langsung ke fitur yang paling sering dibuka | 12/12/2026
+// SIMKA PRO | src/lib/menuCepat.js | v2.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Menu cepat beranda: tombol langsung ke fitur kerja sesuai tupoksi, diurutkan menurut yang paling mungkin dibuka lebih dulu.
 // Contoh: Security → Gerbang, Santri di Luar, Titipan, Tamu, Kunjungan, Riwayat; Medis → Antrean, Dirawat, Rujukan, Riwayat.
 // Pegawai merangkap: tupoksi lapangan (Security/Medis) dulu, lalu asrama, halaqah, kelas, mengajar, ekskul, penguji,
 // persuratan, keuangan, gaji, shift. Menu umum melengkapi sampai kelipatan 4 (sedikitnya 8 tombol).
-import {
-  PhBuildings, PhBookOpenText, PhCheckSquareOffset, PhMedal, PhChalkboardTeacher, PhCalendarDots, PhFirstAidKit, PhShieldCheck,
-  PhGraduationCap, PhCalendarStar, PhSignOut, PhUsersThree, PhFileText, PhMegaphone, PhCalendarCheck, PhFolderOpen, PhClockCountdown,
-  PhEnvelopeSimple, PhWallet, PhCashRegister, PhChalkboard, PhPresentationChart, PhDoorOpen, PhPackage, PhIdentificationBadge,
-  PhClockCounterClockwise, PhBed, PhPaperPlaneTilt, PhHourglass, PhListChecks, PhChartBar, PhExam, PhMicrophoneStage, PhTrophy,
-  PhUserList, PhSun, PhTray, PhEnvelopeOpen, PhBookBookmark, PhPaperPlaneRight, PhReceipt, PhInvoice, PhWarningCircle, PhChartPieSlice,
-  PhNotebook,
-} from '@phosphor-icons/vue'
+import { PhBuildings, PhBookOpenText, PhCheckSquareOffset, PhMedal, PhChalkboardTeacher, PhCalendarDots, PhGraduationCap, PhCalendarStar, PhSignOut, PhUsersThree, PhFileText, PhMegaphone, PhCalendarCheck, PhFolderOpen, PhClockCountdown, PhWallet, PhChalkboard, PhPresentationChart, PhDoorOpen, PhPackage, PhIdentificationBadge, PhClockCounterClockwise, PhBed, PhPaperPlaneTilt, PhHourglass, PhListChecks, PhChartBar, PhExam, PhMicrophoneStage, PhTrophy, PhUserList, PhSun, PhTray, PhEnvelopeOpen, PhBookBookmark, PhPaperPlaneRight, PhReceipt, PhInvoice, PhWarningCircle, PhChartPieSlice, PhNotebook } from '@phosphor-icons/vue'
 
 /** @param {object} t profil tugas (sesi.tugas), @param {object} c ciri tambahan: { shift, persuratan, gaji, gajiLihat, keuangan, beban, tingkat(kode) } */
 export function menuCepat(t = {}, c = {}) {

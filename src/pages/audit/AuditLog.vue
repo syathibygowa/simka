@@ -1,11 +1,11 @@
-<!-- SIMKA PRO | src/pages/audit/AuditLog.vue | v2.5 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
+<!-- SIMKA PRO | src/pages/audit/AuditLog.vue | v2.6 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Audit log 30 hari terakhir, KHUSUS SUPERADMIN (server juga menolak akun lain).
 // Kartu statistik per kategori aktivitas sekaligus menjadi saringan; saring tanggal, pelaku, dan jenis data;
 // rincian perubahan per kolom; ekspor Excel; cetak F4 mendatar. Log lebih dari 3 bulan dihapus otomatis (pg_cron).
 import { ref, computed, onMounted, watch } from 'vue'
 import * as XLSX from 'xlsx'
-import { PhPlusCircle, PhPencilSimpleLine, PhMinusCircle, PhLightning, PhMagnifyingGlass, PhEye, PhFileXls, PhArrowClockwise, PhInfo, PhListBullets, PhLockSimple } from '@phosphor-icons/vue'
+import { PhPlusCircle, PhPencilSimpleLine, PhMinusCircle, PhLightning, PhMagnifyingGlass, PhEye, PhFileXls, PhArrowClockwise, PhListBullets, PhLockSimple } from '@phosphor-icons/vue'
 import { KATEGORI_AUDIT, KATEGORI_LAIN, kategoriTabel, tabelKategori } from '@/lib/audit'
 import { useAudit } from '@/stores/audit'
 import { usePegawai } from '@/stores/pegawai'

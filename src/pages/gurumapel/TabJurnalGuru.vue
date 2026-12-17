@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gurumapel/TabJurnalGuru.vue | v1.3 | 14.33.0: label Bentuk laporan dan Kelas dan mapel disembunyikan | 30/10/2026 -->
+<!-- SIMKA PRO | src/pages/gurumapel/TabJurnalGuru.vue | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Guru Mapel → Jurnal mengajar: laporan jurnal untuk dicetak/diunduh.
 //   Per kelas dan mapel (disarankan untuk arsip kurikulum) · Per mapel (semua kelas yang diampu) · Semua yang diampu.
@@ -7,12 +7,11 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useJadwal } from '@/stores/jadwal'
 import { useKelompokSantri } from '@/stores/kelompokSantri'
-import { useSesi } from '@/stores/sesi'
 import LaporanJurnalMengajar from '@/components/LaporanJurnalMengajar.vue'
 import SaringCorong from '@/components/SaringCorong.vue'
 
 const props = defineProps({ pemantau: Boolean, mengajar: Boolean })
-const jd = useJadwal(); const kel = useKelompokSantri(); const sesi = useSesi()
+const jd = useJadwal(); const kel = useKelompokSantri()
 const route = useRoute()
 const emp = ref(''); const mode = ref(['tugas', 'mapel', 'semua'].includes(route.query.mode) ? route.query.mode : 'tugas'); const pilihTugas = ref(''); const pilihMapel = ref('')
 const MODE = [{ k: 'tugas', n: 'Per kelas dan mapel' }, { k: 'mapel', n: 'Per mapel (semua kelas)' }, { k: 'semua', n: 'Semua yang diampu' }]

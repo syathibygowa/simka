@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/gaji.js | v1.6 | Fase 11 – Pelengkap: impor komponen dan perkiraan potongan pegawai | 11/10/2026
+// SIMKA PRO | src/stores/gaji.js | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Modul Gaji (Blueprint Bagian 36). Hak dihitung server (hak_gaji):
 //   kelola = superadmin + pegawai yang ditunjuk superadmin (Hak Akses → Fitur sensitif) bertingkat kelola
 //   lihat  = kelola + yang ditunjuk bertingkat lihat. Jabatan Bendahara tidak otomatis membuka gaji.
@@ -13,7 +13,7 @@ import { useTunjangan } from './tunjangan'
 import { useOrganisasi } from './organisasi'
 import { demoGaji } from '@/lib/demoGaji'
 
-export const PENGATURAN_BAWAAN = {
+const PENGATURAN_BAWAAN = {
   slip_pegawai: false, ttd_direktur: false, pembulatan: 100, potong_izin: false, potong_sakit: false, potong_cuti: false,
   potong_terlambat: false, tanggal_gajian: 1, honorer_tunjangan_jabatan: true, info_beban_kerja: true, catatan_slip: '',
   label_penyesuaian: 'Penyesuaian ketetapan yayasan', potong_kehadiran: false,

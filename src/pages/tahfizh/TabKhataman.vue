@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/tahfizh/TabKhataman.vue | v1.5 | 14.38.6: ikon menu datar kembali, bilah aplikasi HP dan elemen pilihan mengikuti warna tema di semua halaman | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/tahfizh/TabKhataman.vue | v1.6 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Khataman Al-Qur'an 30 juz.
 //   Muhaffizh: "Usulkan khataman" untuk santri yang sudah khatam 30 juz (usulan tanggal, jam, tempat).
@@ -16,7 +16,7 @@ import { useTahfizh } from '@/stores/tahfizh'
 import { useUI } from '@/stores/ui'
 import { useSantri } from '@/stores/santri'
 import { STATUS_KHATAMAN, PENGATURAN_KHATAMAN } from '@/lib/dokumenTahfizh'
-import { formatHari, formatJam, formatWaktu, formatPendek, hariIniISO } from '@/lib/tanggal'
+import { formatHari, formatJam, formatWaktu, hariIniISO } from '@/lib/tanggal'
 import { pesanWA, halamanAplikasi } from '@/lib/wa'
 import { alamatCek } from '@/lib/dokumen'
 import TampilanDaftar from '@/components/TampilanDaftar.vue'

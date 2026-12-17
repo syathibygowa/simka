@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/components/SaringCorong.vue | v1.1 | 14.38.3: warna tema mengikuti pilihan pengguna | 12/12/2026 -->
+<!-- SIMKA PRO | src/components/SaringCorong.vue | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Wadah saringan halaman. Desktop/tablet (≥ 768 px): isi saringan tampil sebaris seperti biasa.
 // HP: hanya kolom cari (slot "cari", bila ada) + tombol corong berlencana jumlah saringan aktif; saringan lain
@@ -10,7 +10,7 @@ import { ref, computed, onMounted, onBeforeUnmount, useSlots } from 'vue'
 import { PhFunnel, PhArrowCounterClockwise } from '@phosphor-icons/vue'
 import LembarBawah from './LembarBawah.vue'
 
-const props = defineProps({
+defineProps({
   jumlah: { type: Number, default: 0 },          // jumlah saringan yang tidak bawaan
   ringkasan: { type: String, default: '' },      // mis. "Oktober 2026 · Bidang Kesantrian"
   judul: { type: String, default: 'Saring data' },

@@ -1,11 +1,11 @@
-<!-- SIMKA PRO | src/components/cetak/CatatanValidasi.vue | v1.1 | Fase 8 – Tahap 5 catatan untuk tanda tangan basah, direvisi, dicabut | 10/10/2026 -->
+<!-- SIMKA PRO | src/components/cetak/CatatanValidasi.vue | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Catatan kaki dokumen bertanda tangan elektronik: cara memeriksa keaslian (pindai QR atau ketik kode validasi
 // di halaman Cek Keabsahan Dokumen). Draf (belum disahkan) diberi tanda DRAF.
 // v1.1: mode tanda tangan basah (kode validasi tetap tercantum) dan status direvisi/dicabut/ditolak.
 import { computed } from 'vue'
 import { alamatCek } from '@/lib/dokumen'
-const props = defineProps({ kode: String, draf: Boolean, basah: Boolean, status: { type: String, default: '' } })
+defineProps({ kode: String, draf: Boolean, basah: Boolean, status: { type: String, default: '' } })
 const alamat = computed(() => alamatCek('').replace(/#\/cek\/$/, '#/cek'))
 const TIDAK_BERLAKU = { direvisi: 'sudah direvisi dengan versi baru', dicabut: 'sudah dicabut', ditolak: 'ditolak oleh penanda tangan' }
 </script>

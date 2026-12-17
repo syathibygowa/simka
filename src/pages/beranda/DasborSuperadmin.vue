@@ -1,13 +1,7 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborSuperadmin.vue | v1.17 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborSuperadmin.vue | v1.18 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
-import { ref, computed } from 'vue'
-import {
-  PhUsersThree, PhUserCheck, PhHourglass, PhUserCircleDashed, PhKey, PhTreeStructure, PhCloudArrowUp,
-  PhPulse, PhGearSix, PhPrinter, PhLightning, PhHeartbeat, PhWarningCircle, PhCheckCircle, PhChartBar, PhMapPinArea,
-  PhFileText, PhCalendarCheck, PhFolderOpen, PhSealCheck,
-} from '@phosphor-icons/vue'
-import { useStatistik } from '@/stores/statistik'
-import { formatRelatif, formatWaktu } from '@/lib/tanggal'
+import { ref } from 'vue'
+import { PhKey, PhTreeStructure, PhGearSix, PhPrinter, PhLightning, PhChartBar, PhMapPinArea, PhFileText, PhCalendarCheck, PhFolderOpen, PhSealCheck } from '@phosphor-icons/vue'
 import Sapaan from './Sapaan.vue'
 import BannerBeranda from '@/components/BannerBeranda.vue'
 import MenuUtama from '@/components/MenuUtama.vue'
@@ -16,27 +10,13 @@ import { PhSparkle } from '@phosphor-icons/vue'
 import GrafikPeriodik from './GrafikPeriodik.vue'
 import RingkasanPribadi from './RingkasanPribadi.vue'
 import { useBeranda } from '@/stores/beranda'
-import IndikatorLangsung from './IndikatorLangsung.vue'
-import SebaranBidang from './SebaranBidang.vue'
 import TugasHariIni from '@/components/TugasHariIni.vue'
 import AksiCepat from './AksiCepat.vue'
-import KartuStatistik from '@/components/KartuStatistik.vue'
-import KartuPenilaianBeranda from '@/components/KartuPenilaianBeranda.vue'
 import TombolAksi from '@/components/TombolAksi.vue'
 import LembarBawah from '@/components/LembarBawah.vue'
 
-const stat = useStatistik(); const br = useBeranda()
-const d = computed(() => stat.data || {})
-const ch = computed(() => stat.berubah)
+const br = useBeranda()
 const lembar = ref(false)
-
-const STATUS = [
-  { k: 'tetap', label: 'Tetap', w: 'presensi' }, { k: 'kontrak', label: 'Kontrak', w: 'pegawai' },
-  { k: 'honorer', label: 'Honorer', w: 'tahfizh' }, { k: 'belum_diisi', label: 'Belum diisi', w: 'hakakses' },
-]
-const totalStatus = computed(() => Object.values(d.value.per_status || {}).reduce((a, b) => a + b, 0) || 1)
-const jamHeartbeat = computed(() => d.value.heartbeat_terakhir ? (Date.now() - new Date(d.value.heartbeat_terakhir)) / 3600000 : null)
-const layananSehat = computed(() => jamHeartbeat.value !== null && jamHeartbeat.value < 30 && !d.value.berkas_gagal)
 
 const AKSI = [
   { label: 'Verval jurnal', ket: 'Kegiatan jurnal yang ditulis pegawai', ikon: PhSealCheck, warna: 'verval', ke: '/jurnal/verval' },

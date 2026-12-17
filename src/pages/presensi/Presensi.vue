@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.10 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026 -->
+<!-- SIMKA PRO | src/pages/presensi/Presensi.vue | v1.11 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Halaman presensi pegawai (Bagian 9 blueprint): kartu lokasi besar, satu tombol bulat,
 // selfie wajib dari kamera langsung dengan watermark, dan deretan sesi hari ini.
@@ -7,7 +7,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useTema } from '@/stores/tema'
 import { useRouter, useRoute } from 'vue-router'
-import { PhFingerprint, PhMapPin, PhWarningCircle, PhCheckCircle, PhNavigationArrow, PhClock, PhArrowClockwise, PhGearSix, PhCalendarStar, PhHourglassMedium, PhXCircle, PhInfo } from '@phosphor-icons/vue'
+import { PhFingerprint, PhMapPin, PhWarningCircle, PhCheckCircle, PhNavigationArrow, PhArrowClockwise, PhGearSix, PhCalendarStar, PhHourglassMedium, PhXCircle, PhInfo } from '@phosphor-icons/vue'
 import { useDataPresensi } from '@/stores/presensi'
 import { useSesi } from '@/stores/sesi'
 import { useUI } from '@/stores/ui'

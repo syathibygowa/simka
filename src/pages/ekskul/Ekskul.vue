@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/ekskul/Ekskul.vue | v1.6 | 14.27.0: urutan Sebelumnya/Berikutnya untuk halaman isian | 26/10/2026 -->
+<!-- SIMKA PRO | src/pages/ekskul/Ekskul.vue | v1.7 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Ekskul: Pertemuan (absensi HISBAT + jurnal materi per pertemuan), Jadwal pertemuan (otomatis menjadi sesi
 // presensi pembina/pelatih), dan Rekap (kehadiran santri, jurnal materi; Excel dan cetak F4).
@@ -18,7 +18,7 @@ import { useAbsensiSantri } from '@/stores/absensiSantri'
 import { useKelompokSantri } from '@/stores/kelompokSantri'
 import { useSesi } from '@/stores/sesi'
 import { useUI } from '@/stores/ui'
-import { STATUS_SESI, jam } from '@/lib/absensi'
+import { jam } from '@/lib/absensi'
 import { HARI, hariIniISO, formatPendek } from '@/lib/tanggal'
 import { seninDari, tambahHari } from '@/lib/shift'
 import LembarBawah from '@/components/LembarBawah.vue'

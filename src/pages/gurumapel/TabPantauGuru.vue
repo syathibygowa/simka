@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/gurumapel/TabPantauGuru.vue | v1.8 | 14.32.0: Pantauan harian dan Rekap periode menjadi tab tersendiri; posting jadwal hari ini ke WA; pengingat rekap jurnal per guru | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/gurumapel/TabPantauGuru.vue | v1.9 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Pantauan guru mapel (admin, superadmin, pimpinan sesuai cakupannya):
 //   Harian  : tanggal dengan tombol sebelum/sesudah; statistik jam pelajaran (terjadwal, terlaksana, belum diisi, tidak
@@ -10,7 +10,7 @@
 //   Periode: Ingatkan guru via WA (jurnal terisi dan yang belum diisi per guru) dan laporan rekap ke grup.
 import { ref, computed, watch, onMounted } from 'vue'
 import * as XLSX from 'xlsx'
-import { PhCaretLeft, PhCaretRight, PhCalendarCheck, PhChartBar, PhChalkboardTeacher, PhCheckCircle, PhHourglassMedium, PhXCircle, PhWhatsappLogo, PhPrinter, PhFileXls, PhMagnifyingGlass } from '@phosphor-icons/vue'
+import { PhCaretLeft, PhCaretRight, PhChalkboardTeacher, PhCheckCircle, PhHourglassMedium, PhXCircle, PhWhatsappLogo, PhPrinter, PhFileXls, PhMagnifyingGlass } from '@phosphor-icons/vue'
 import { useJadwal } from '@/stores/jadwal'
 import { useLembaga } from '@/stores/lembaga'
 import { useSesi } from '@/stores/sesi'

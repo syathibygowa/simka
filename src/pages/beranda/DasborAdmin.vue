@@ -1,14 +1,9 @@
-<!-- SIMKA PRO | src/pages/beranda/DasborAdmin.vue | v1.18 | 14.38.8: tur panduan: ikon kompas berpenanda, sorotan langkah demi langkah | 12/12/2026 -->
+<!-- SIMKA PRO | src/pages/beranda/DasborAdmin.vue | v1.19 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import {
-  PhUsersThree, PhHourglass, PhUserCircleDashed, PhGenderMale, PhGenderFemale, PhPulse,
-  PhUserCheck, PhPrinter, PhLightning, PhCaretRight, PhSealCheck, PhChartBar,
-  PhFileText, PhCalendarCheck, PhFolderOpen,
-} from '@phosphor-icons/vue'
+import { PhUsersThree, PhUserCheck, PhPrinter, PhLightning, PhSealCheck, PhChartBar, PhFileText, PhCalendarCheck, PhFolderOpen } from '@phosphor-icons/vue'
 import { useStatistik } from '@/stores/statistik'
 import { usePegawai } from '@/stores/pegawai'
-import { formatPendek } from '@/lib/tanggal'
 import Sapaan from './Sapaan.vue'
 import BannerBeranda from '@/components/BannerBeranda.vue'
 import MenuUtama from '@/components/MenuUtama.vue'
@@ -17,18 +12,13 @@ import { PhSparkle } from '@phosphor-icons/vue'
 import GrafikPeriodik from './GrafikPeriodik.vue'
 import RingkasanPribadi from './RingkasanPribadi.vue'
 import { useBeranda } from '@/stores/beranda'
-import IndikatorLangsung from './IndikatorLangsung.vue'
-import SebaranBidang from './SebaranBidang.vue'
 import TugasHariIni from '@/components/TugasHariIni.vue'
 import AksiCepat from './AksiCepat.vue'
-import KartuStatistik from '@/components/KartuStatistik.vue'
-import KartuPenilaianBeranda from '@/components/KartuPenilaianBeranda.vue'
 import TombolAksi from '@/components/TombolAksi.vue'
 import LembarBawah from '@/components/LembarBawah.vue'
 
 const stat = useStatistik(); const br = useBeranda(); const peg = usePegawai()
-const d = computed(() => stat.data || {}); const ch = computed(() => stat.berubah)
-const menunggu = computed(() => peg.daftar.filter((p) => p.status_akun === 'menunggu'))
+const d = computed(() => stat.data || {})
 const lembar = ref(false)
 onMounted(() => { if (!peg.daftar.length) peg.muat() })
 const AKSI = [

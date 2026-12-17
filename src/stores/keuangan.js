@@ -1,4 +1,4 @@
-// SIMKA PRO | src/stores/keuangan.js | v1.3 | 14.7.0: rekening/kas, transaksi lain, pindah dana, buku kas, laporan, bebas tunggakan | 18/10/2026
+// SIMKA PRO | src/stores/keuangan.js | v1.4 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Menu Keuangan (Blueprint Bagian 37). Hak dihitung server (hak_keuangan): superadmin dan pegawai yang ditunjuk
 // superadmin untuk "keuangan" (Hak Akses → Fitur sensitif). Jabatan Bendahara Wustha/SMA tidak otomatis berhak.
 // Semua penulisan lewat fungsi server; mode demo memakai lib/demoKeuangan.
@@ -14,7 +14,7 @@ async function rpc(nama, args) {
 }
 const D = (f, ...a) => Promise.resolve().then(() => f(...a))
 
-export const PENGATURAN_KEUANGAN = { rekening: [], jatuh_tempo_hari: 10, batas_surat_hari: 7, pengingat_hari: 3, catatan_kuitansi: '', catatan_tagihan: '', catatan_bebas: '', kategori_keluar: [], kategori_masuk: [] }
+const PENGATURAN_KEUANGAN = { rekening: [], jatuh_tempo_hari: 10, batas_surat_hari: 7, pengingat_hari: 3, catatan_kuitansi: '', catatan_tagihan: '', catatan_bebas: '', kategori_keluar: [], kategori_masuk: [] }
 
 export const useKeuangan = defineStore('keuangan', {
   state: () => ({ hak: {}, hakDimuat: false, pengaturan: { ...PENGATURAN_KEUANGAN }, jenis: [], jenisDimuat: false, akun: [] }),

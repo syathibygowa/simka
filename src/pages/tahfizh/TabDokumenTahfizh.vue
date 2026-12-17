@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/tahfizh/TabDokumenTahfizh.vue | v1.5 | 14.30.0: label saringan yang sudah jelas disembunyikan (hemat ruang) | 29/10/2026 -->
+<!-- SIMKA PRO | src/pages/tahfizh/TabDokumenTahfizh.vue | v1.6 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Tab Dokumen pada menu Tahfizh:
 //   Dokumen terbit : suket ujian kenaikan juz, sertifikat hafalan, Sertifikat Tahfizhul Quran (kartu statistik, saringan, cetak, cabut)
@@ -22,9 +22,6 @@ import CetakDokumenTahfizh from './CetakDokumenTahfizh.vue'
 import { useSesi } from '@/stores/sesi'
 import PilihLogo from '@/components/PilihLogo.vue'
 import { useLembaga } from '@/stores/lembaga'
-import { MODE_DEMO } from '@/lib/supabase'
-import { unggahSupabase, alamatAset } from '@/lib/penyimpanan'
-import logoLokal from '@/assets/logo-pondok.png'
 import LembarTerbitTahfizh from './LembarTerbitTahfizh.vue'
 import TombolWA from '@/components/TombolWA.vue'
 import { ttdUnik } from '@/lib/aturanCetak'
@@ -101,19 +98,7 @@ async function cetakCalon(s) { const d = daftar.value.find((x) => x.id === s.dok
 
 // ---------- Pengaturan sertifikat ----------
 const lembarAtur = ref(false); const atur = ref({ ...PENGATURAN_SERTIFIKAT })
-const sesi = useSesi(); const lembaga = useLembaga(); const mengunggah = ref('')
-const pratinjauLogo = (k) => lembaga.urlLogo(atur.value[k] || (k === 'logo_kanan' ? 'logo:pondok' : '')) || logoLokal
-async function unggahLogo(e, k) {
-  const b = e.target.files?.[0]; e.target.value = ''
-  if (!b) return
-  if (b.size > 1024 * 1024) return ui.toast('Ukuran logo paling besar 1 MB.', 'galat')
-  mengunggah.value = k
-  try {
-    if (MODE_DEMO) atur.value[k] = URL.createObjectURL(b)
-    else { const { url } = await unggahSupabase(b, { bucket: 'publik', path: `sertifikat/logo-${k}-${Date.now()}.${(b.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`, kategori: 'logo', publik: true }); atur.value[k] = url }
-    ui.toast('Logo terunggah. Simpan pengaturan untuk memakainya.')
-  } catch (er) { ui.toast(er.message, 'galat') } finally { mengunggah.value = '' }
-}
+const sesi = useSesi(); const lembaga = useLembaga()
 const contohKepala = computed(() => { const up = (v) => String(v || '').toUpperCase(); const p = up(lembaga.identitas?.nama_lengkap); const i = p.indexOf(' IMAM ')
   return { baris1: 'Kosong: ' + up(lembaga.identitas?.nama_yayasan || lembaga.kop('yayasan')?.nama_lembaga || 'nama yayasan'), baris2: 'Kosong: ' + (i > 0 ? p.slice(0, i) : p), baris3: i > 0 ? 'Kosong: ' + p.slice(i + 1) : '' } })
 async function bukaAtur() { lembaga.muat(); try { atur.value = await tz.pengaturanSertifikat(); lembarAtur.value = true } catch (e) { ui.toast(e.message, 'galat') } }

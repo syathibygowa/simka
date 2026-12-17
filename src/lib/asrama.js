@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/asrama.js | v1.0 | 14.35.0: peran sesi asrama (wajib/opsional), pengontrolan kamar, laporan WA sesi | 30/10/2026
+// SIMKA PRO | src/lib/asrama.js | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Sesi asrama mengikuti pola presensi musyrif. Setiap sesi berperan:
 //   wajib    → absensi santri wajib diisi
 //   opsional → musyrif tetap mengontrol kamar; absensi santri boleh diisi, tidak wajib
@@ -23,18 +23,12 @@ export const KEADAAN = {
   lewat: { n: 'Sudah lewat', w: 'rekap' },
 }
 
-/** Ringkasan satu sesi untuk kartu: { absenWajibBelum, kontrolBelum }. */
-export function statusSesiAsrama(s, kini = new Date()) {
-  const k = keadaanSesi(s, kini)
-  return { keadaan: k, absenBelum: s.mode === 'wajib' && !s.absensi && k !== 'belum_buka', kontrolBelum: !s.kontrol && k !== 'belum_buka' }
-}
-
 const salam = "Assalamu'alaikum warahmatullahi wabarakatuh."
 const penutup = 'Jazakumullahu khairan.'
 const jam = (t) => String(t || '').slice(0, 5).replace(':', '.')
 
 /** Baris laporan satu sesi. format: 'lengkap' (internal: nama dan keterangan) | 'ringkas' (angka saja, tanpa alasan pribadi). */
-export function barisSesi(s, jumlahSantri, format = 'lengkap') {
+function barisSesi(s, jumlahSantri, format = 'lengkap') {
   const b = [`*${s.nama}* (${jam(s.jam_mulai)}–${jam(s.jam_selesai)} WITA)${s.mode === 'opsional' ? ' — sesi kontrol' : ''}`]
   const a = s.absensi
   if (a) {

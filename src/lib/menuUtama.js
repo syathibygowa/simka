@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/menuUtama.js | v1.1 | 14.38.9: urutan terpisah untuk admin (layanan dan verifikasi) dan pimpinan (pantauan) | 12/12/2026
+// SIMKA PRO | src/lib/menuUtama.js | v1.2 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Menu Utama beranda: tombol tupoksi lebih dulu (menuCepat), lalu menu lain yang terbuka bagi akun itu sesuai Hak Akses,
 // diurutkan menurut kebiasaan pakai. Paling banyak 24 tombol (2 halaman × 12). Daftar lengkap ada di halaman Semua menu.
 import { menuCepat } from './menuCepat'
@@ -13,7 +13,7 @@ const URUT_ADMIN = ['vervalpresensi', 'pengajuan', 'pegawai', 'datapresensi', 'v
   'pengumuman', 'agenda', 'rapat', 'santri', 'izinsantri', 'berkas', 'gaji', 'keuangan', 'hakakses', 'organisasi', 'pengaturan', 'auditlog']
 const URUT_PEGAWAI = ['pengumuman', 'agenda', 'rapat', 'jadwalpelajaran', 'penilaian', 'izinsantri', 'disiplin', 'prestasi', 'santri', 'absensisantri',
   'kelompoksantri', 'statistiksantri', 'jadwalshift']
-export const MAKS_MENU_UTAMA = 24
+const MAKS_MENU_UTAMA = 24
 
 /** @param sesi store sesi (useSesi) */
 export function daftarMenuUtama(sesi) {

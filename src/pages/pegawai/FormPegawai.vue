@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/pegawai/FormPegawai.vue | v1.0 | Fase 1 – Data pegawai | 03/10/2026 -->
+<!-- SIMKA PRO | src/pages/pegawai/FormPegawai.vue | v1.1 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Tambah dan ubah data pegawai lengkap (Bagian 8 blueprint).
 import { ref, computed, onMounted } from 'vue'
@@ -7,7 +7,6 @@ import { PhFloppyDisk, PhIdentificationCard, PhBriefcase, PhPhone, PhInfo } from
 import { usePegawai } from '@/stores/pegawai'
 import { useOrganisasi } from '@/stores/organisasi'
 import { useUI } from '@/stores/ui'
-import { hariIniISO, formatPanjang } from '@/lib/tanggal'
 import { STATUS_PEGAWAI, KATEGORI_HONORER, PENDIDIKAN, STATUS_KELUARGA, LEVEL_MUHAFFIZH, KEAKTIFAN, masaKerja } from '@/lib/kepegawaian'
 import InputTanggal from '@/components/InputTanggal.vue'
 

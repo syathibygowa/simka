@@ -1,13 +1,9 @@
-// SIMKA PRO | src/lib/menu.js | v4.9 | 14.38.7: urutan navigasi bawah kembali (Beranda, Jurnal, Presensi, Menu, Profil); dasbor admin dirampingkan | 12/12/2026
+// SIMKA PRO | src/lib/menu.js | v4.10 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Daftar menu SIMKA PRO, dikelompokkan: Utama, Presensi, Layanan Pegawai (milik setiap pegawai),
 // Kepegawaian (pengelolaan data), Santri, Fungsional, Layanan, Administrasi, Sistem. Setiap menu memiliki ikon Phosphor (duotone) dan
 // warna sendiri (kelas .w-* di token.css). "fase" menandai menu yang dibangun
 // pada fase berikutnya; menu tersebut tampil dengan lencana fase.
-import {
-  PhHouse, PhFingerprint, PhUsersThree, PhStudent, PhBookOpenText, PhFileText, PhFirstAidKit,
-  PhShieldCheck, PhChartBar, PhEnvelopeSimple, PhWallet, PhMegaphone, PhKey, PhGearSix, PhBell,
-  PhFiles, PhUserCircle, PhSquaresFour, PhUserCheck, PhNotebook, PhIdentificationCard, PhTreeStructure, PhCoins, PhCashRegister, PhMapPinArea, PhCalendarStar, PhSealCheck, PhChartLineUp, PhClockCounterClockwise, PhFolderOpen, PhCalendarCheck, PhUsersFour, PhClockCountdown, PhChalkboardTeacher, PhCheckSquareOffset, PhMedal, PhCalendarDots, PhChartPieSlice, PhCalendarPlus, PhBuildings, PhSignOut, PhListMagnifyingGlass, PhChalkboard, PhPresentationChart, PhExam, PhTrophy, PhGavel, PhGraduationCap, PhArchive, PhPresentation,
-} from '@phosphor-icons/vue'
+import { PhHouse, PhFingerprint, PhUsersThree, PhStudent, PhBookOpenText, PhFileText, PhFirstAidKit, PhShieldCheck, PhEnvelopeSimple, PhWallet, PhMegaphone, PhKey, PhGearSix, PhBell, PhFiles, PhUserCircle, PhSquaresFour, PhUserCheck, PhNotebook, PhTreeStructure, PhCoins, PhCashRegister, PhMapPinArea, PhCalendarStar, PhSealCheck, PhClockCounterClockwise, PhFolderOpen, PhCalendarCheck, PhUsersFour, PhClockCountdown, PhChalkboardTeacher, PhCheckSquareOffset, PhMedal, PhCalendarDots, PhChartPieSlice, PhCalendarPlus, PhBuildings, PhSignOut, PhListMagnifyingGlass, PhChalkboard, PhPresentationChart, PhExam, PhTrophy, PhGavel, PhGraduationCap, PhArchive, PhPresentation } from '@phosphor-icons/vue'
 
 // Aturan tampil setiap menu (v4.0, 14.0.0) — semuanya dapat diatur superadmin di Hak Akses:
 //   fitur/min : kode fitur di Hak Akses dan tingkat minimal untuk membuka menu (bawaan 1 = Lihat)
@@ -18,7 +14,7 @@ import {
 //   sensitif  : gaji/tunjangan/keuangan, mengikuti tab Fitur sensitif (fungsi hak)
 const kel = (c, ...j) => (c.jenisKelompok || []).some((x) => j.includes(x))
 const t = (c, f) => Number(c.fitur?.[f] ?? 0)
-export const MENU = [
+const MENU = [
   // Utama
   { kode: 'beranda',    nama: 'Beranda',         ikon: PhHouse,          warna: 'beranda',    ke: '/',                  grup: 'Utama', kunci: 'semua' },
   { kode: 'notifikasi', nama: 'Notifikasi',      ikon: PhBell,           warna: 'notifikasi', ke: '/notifikasi',        grup: 'Utama', kunci: 'semua' },

@@ -1,4 +1,4 @@
-// SIMKA PRO | src/lib/slidePantauan.js | v1.9 | 14.38.12: status bahaya (Absen, Ditolak, Hapus, Penting) memakai warna merah tetap, tidak ikut tema | 16/12/2026
+// SIMKA PRO | src/lib/slidePantauan.js | v1.10 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026
 // Penyusun slide Layar Pantauan dari muatan pantauan_langsung(): setiap slide berisi kartu statistik (dengan daftar
 // nama untuk detail admin/superadmin) dan grafik (batang/lingkaran). Saringan: jenis kelamin, jenjang, bidang.
 // Urutan slide: lihat URUT di akhir susunSlide (Pondok di depan).
@@ -752,7 +752,7 @@ export function susunSlide(d, f, x = {}) {
  * x = { presensi: statistik_presensi(), kelola: ringkasan_beranda().kelola, santri: statistik_santri(), tahfizh: ringkasan_tahfizh_beranda() }
  * Slide dilewati bila datanya tidak tersedia (mis. bukan admin).
  */
-export function slideBeranda(x = {}, d = {}, f = {}) {
+function slideBeranda(x = {}, d = {}, f = {}) {
   const hasil = []; const n = (v) => Number(v) || 0
 
   // Presensi pegawai per sesi kerja
@@ -872,7 +872,7 @@ const barisKinerja = (p) => ({ niy: p.niy || '–', nama: p.nama, jabatan: p.jab
 const ketRumus = () => INDIKATOR.map((x, i) => `${i + 1}) ${x.n} = ${x.rumus}.`)
 
 /** Slide indikator kinerja bidang. k = olah(kinerja_bidang(mulai, selesai)) */
-export function slideKinerja(k) {
+function slideKinerja(k) {
   const periode = `${tglPendek(k.mulai)} s.d. ${tglPendek(k.selesai)}`
   const bidang = k.bidang.filter((b) => b.skor != null || b.pegawai)
   const urut = [...bidang].sort((a, b) => (b.skor ?? -1) - (a.skor ?? -1))

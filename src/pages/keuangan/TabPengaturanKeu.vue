@@ -1,4 +1,4 @@
-<!-- SIMKA PRO | src/pages/keuangan/TabPengaturanKeu.vue | v1.4 | 14.7.0: rekening dan kas (saldo awal), kategori pengeluaran/pemasukan, catatan surat bebas tunggakan | 18/10/2026 -->
+<!-- SIMKA PRO | src/pages/keuangan/TabPengaturanKeu.vue | v1.5 | 14.38.18: perapian: kode tak terpakai dihapus | 17/12/2026 -->
 <script setup>
 // Pengaturan keuangan santri (satu tab, tiga bagian):
 //   Jenis biaya : kode, nama, siklus (bulanan/semesteran/tahunan/sekali), nominal standar, tarif khusus per jenjang/tingkat,
@@ -8,7 +8,7 @@
 //   Ketentuan   : rekening dan kas (14.7.0: saldo awal, tampil di surat/WA wali), tanggal jatuh tempo bulanan, batas surat tagihan,
 //                 pengingat jatuh tempo, catatan kuitansi, surat tagihan, dan surat bebas tunggakan, kategori pengeluaran/pemasukan lain.
 import { ref, computed, onMounted, watch } from 'vue'
-import { PhPlus, PhPencilSimple, PhTrash, PhFloppyDisk, PhInvoice, PhPercent, PhListChecks, PhMagnifyingGlass, PhBank } from '@phosphor-icons/vue'
+import { PhPlus, PhPencilSimple, PhTrash, PhFloppyDisk, PhInvoice, PhPercent, PhListChecks, PhMagnifyingGlass } from '@phosphor-icons/vue'
 import { useKeuangan } from '@/stores/keuangan'
 import { useUI } from '@/stores/ui'
 import { formatPendek } from '@/lib/tanggal'
@@ -55,7 +55,7 @@ onMounted(isiKetentuan)
 async function simpanKetentuan() {
   proses.value = true
   const baris = (t) => String(t || '').split('\n').map((x) => x.trim()).filter((x) => x.length >= 3)
-  const { rekening, ...isi } = fk.value
+  const { rekening: _rekening, ...isi } = fk.value
   try { await keu.simpanPengaturan({ ...isi, kategori_keluar: baris(fk.value.kategori_keluar), kategori_masuk: baris(fk.value.kategori_masuk) }); isiKetentuan(); ui.toast('Ketentuan keuangan disimpan.') }
   catch (e) { ui.toast(e.message, 'galat') } finally { proses.value = false }
 }
